@@ -1,0 +1,27 @@
+obj
+bin
+.idea
+appsettings.json
+
+# Visual Studio / Rider / VSCode
+.vs/
+.idea/
+.vscode/
+
+# Build outputs
+bin/
+obj/
+
+# User and temp files
+*.user
+*.suo
+*.userosscache
+*.userprefs
+*.log
+
+# Databases
+*.db
+db.db
+
+# VS specific index folders
+.vs/**/FileContentIndex/
