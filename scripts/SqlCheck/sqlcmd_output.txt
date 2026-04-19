@@ -1,0 +1,13 @@
+name                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------
+master                                                                                                                          
+tempdb                                                                                                                          
+model                                                                                                                           
+msdb                                                                                                                            
+db                                                                                                                              
+myapp_database                                                                                                                  
+Bulky                                                                                                                           
+InventoryDB                                                                                                                     
+hospitality                                                                                                                     
+
+(9 rows affected)

@@ -15,15 +15,19 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Swashbuckle.AspNetCore.SwaggerUI;
+using Microsoft.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
 Console.WriteLine("initializing");
 
+
 // Add services to the container.
 
 builder.Services.AddControllers();
+
 builder.Services.AddEndpointsApiExplorer();
+
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddValidatorsFromAssemblies(AppDomain.CurrentDomain.GetAssemblies());
@@ -32,18 +36,41 @@ builder.Services.AddValidatorsFromAssemblies(AppDomain.CurrentDomain.GetAssembli
 var mapper = new MapperConfiguration(configuration =>
 {
     configuration.CreateMap<PostProductDTO, Product>();
+    // Booking related mappings (DTO -> Domain) if needed in the future
 }).CreateMapper();
 builder.Services.AddSingleton(mapper);
 
-builder.Services.AddDbContext<DatabaseContext>(options => options.UseSqlite(
-    "Data source=db.db"
-    ));
+// Configure EF Core provider based on configuration. If no SQL Server connection is provided,
+// fall back to the existing SQLite file-based DB for local/dev convenience.
+var sqlServerConn = builder.Configuration.GetConnectionString("DefaultConnection");
+// Log connection strings to help diagnose which connection string will be used at startup
+Console.WriteLine("Configuration: DefaultConnection = '" + (sqlServerConn ?? "(null)") + "'");
+// Also dump any ConnectionStrings section entries
+var csSection = builder.Configuration.GetSection("ConnectionStrings");
+if (csSection.Exists())
+{
+    foreach (var child in csSection.GetChildren())
+    {
+        Console.WriteLine($"ConnectionStrings:{child.Key} = '{child.Value}'");
+    }
+}
+if (!string.IsNullOrWhiteSpace(sqlServerConn))
+{
+    builder.Services.AddDbContext<DatabaseContext>(options => options.UseSqlServer(sqlServerConn));
+}
+else
+{
+    builder.Services.AddDbContext<DatabaseContext>(options => options.UseSqlite("Data source=db.db"));
+}
 
 builder.Services.Configure<AppSettings>(builder.Configuration.GetSection("AppSettings"));
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
+// Booking services and repositories
+builder.Services.AddScoped<Application.Interfaces.IBookingRepository, BookingRepository>();
+builder.Services.AddScoped<Application.Interfaces.IBookingService, BookingService>();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
 {
     options.TokenValidationParameters = new TokenValidationParameters
@@ -70,6 +97,14 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 
+}
+
+// Ensure database is created at startup. This will create the SQLite file or the SQL Server database schema
+// when the application starts so CRUD operations work without requiring manual migration steps.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+    db.Database.EnsureCreated();
 }
 
 app.UseCors(options =>
