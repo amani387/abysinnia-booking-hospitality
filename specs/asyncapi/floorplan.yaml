@@ -1,0 +1,62 @@
+asyncapi: 2.6.0
+info:
+  title: Floor Plan Live Updates
+  version: 1.0.0
+  description: >
+    Real-time events for room/table status changes.
+    Implemented via Supabase Realtime (Postgres changes + broadcast channels).
+
+servers:
+  production:
+    url: wss://{supabaseProject}.supabase.co/realtime/v1
+    protocol: wss
+    description: Supabase Realtime (subscribe from web/mobile clients)
+    variables:
+      supabaseProject:
+        default: your-project-ref
+
+channels:
+  floorplan/{propertyId}:
+    description: Live updates for a specific property's floor plan
+    parameters:
+      propertyId:
+        schema:
+          type: string
+    publish:
+      summary: Server sends room status changes
+      message:
+        name: RoomStatusChanged
+        payload:
+          type: object
+          required: [roomId, newStatus]
+          properties:
+            roomId:
+              type: string
+            newStatus:
+              type: string
+              enum: [available, booked, pending, offline]
+            timestamp:
+              type: string
+              format: date-time
+
+  booking/{bookingId}:
+    description: Real-time updates for a single booking
+    parameters:
+      bookingId:
+        schema:
+          type: string
+    publish:
+      summary: Notifications for the user
+      message:
+        name: BookingNotification
+        payload:
+          type: object
+          properties:
+            type:
+              type: string
+              enum: [lockExpired, paymentConfirmed, cancelled, refunded]
+            message:
+              type: string
+            timestamp:
+              type: string
+              format: date-time

@@ -1,0 +1,34 @@
+# Horizon Ethio — design system (source of truth for UI)
+# Derived from Google Stitch project + brand guidelines
+
+name: Horizon Ethio
+brand: AbyssiniaBooking
+
+colors:
+  background: '#0b1326'
+  surface: '#171f33'
+  surface-container: '#171f33'
+  surface-container-high: '#222a3d'
+  surface-container-low: '#131b2e'
+  on-surface: '#dae2fd'
+  on-surface-variant: '#bdc8d1'
+  outline: '#87929a'
+  primary: '#8ed5ff'
+  primary-container: '#38bdf8'
+  on-primary-container: '#004965'
+  on-primary: '#00354a'
+  secondary: '#4ae176'
+  status-available: '#22c55e'
+  status-pending: '#eab308'
+  status-booked: '#ef4444'
+  status-offline: '#9ca3af'
+
+typography:
+  display: Geist
+  body: Inter
+  amharic: 'Noto Sans Ethiopic'
+
+shapes:
+  card-radius: 12px
+  button-radius: 8px
+  badge-radius: 9999px

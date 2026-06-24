@@ -1,27 +1,42 @@
-obj
-bin
-.idea
-appsettings.json
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
 
-# Visual Studio / Rider / VSCode
-.vs/
-.idea/
-.vscode/
+# Build
+dist/
+.next/
+out/
+build/
+*.tsbuildinfo
 
-# Build outputs
-bin/
-obj/
+# Environment
+.env
+.env.local
+.env.*.local
+apps/api/.env
+apps/web/.env.local
 
-# User and temp files
-*.user
-*.suo
-*.userosscache
-*.userprefs
+# Logs
+npm-debug.log*
 *.log
 
-# Databases
-*.db
-db.db
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+.vs/
+*.swp
 
-# VS specific index folders
-.vs/**/FileContentIndex/
+# Cursor / local tooling
+.agents/
+skills-lock.json
+
+# Supabase
+supabase/.temp/
+.branches/
+
+# Legacy .NET (removed)
+obj/
+bin/
+*.db

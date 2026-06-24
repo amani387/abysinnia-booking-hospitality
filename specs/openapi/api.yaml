@@ -1,0 +1,1121 @@
+openapi: 3.1.0
+info:
+  title: Ethiopia Booking Platform API
+  version: 1.0.0
+  description: >
+    Interactive floor-map based booking for Hotels, Guest Houses, and Restaurants.
+    Supports real-time room/table locking, Telebirr/M-Pesa payments (placeholder), and multi-language.
+
+servers:
+  - url: http://localhost:4000
+    description: Local development
+  - url: https://api.yourdomain.com
+    description: Production (VPS)
+
+tags:
+  - name: Health
+  - name: Auth
+  - name: Search
+  - name: Properties
+  - name: Bookings
+  - name: Payments
+  - name: Merchant
+  - name: Admin
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      tags: [Health]
+      security: []
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    example: ok
+
+  /v1/auth/register:
+    post:
+      summary: Register a new user (Guest or Merchant)
+      tags: [Auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '409':
+          description: Email/phone already exists
+
+  /v1/auth/login:
+    post:
+      summary: Login and receive JWT tokens
+      tags: [Auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Authentication tokens
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+
+  /v1/properties/search:
+    get:
+      summary: Search properties by location, date, category
+      tags: [Search]
+      security: []
+      parameters:
+        - name: subcity
+          in: query
+          schema:
+            type: string
+          example: Bole
+        - name: lat
+          in: query
+          schema:
+            type: number
+        - name: lng
+          in: query
+          schema:
+            type: number
+        - name: checkIn
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: checkOut
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [stay, dine]
+        - name: guests
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of matching properties
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PropertySummary'
+
+  /v1/properties/{propertyId}:
+    get:
+      summary: Get full property details including interactive floor plan
+      tags: [Properties]
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/propertyId'
+      responses:
+        '200':
+          description: Property detail with floor plan and live room statuses
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PropertyDetail'
+
+  /v1/bookings/lock:
+    post:
+      summary: Lock a room/table for 10 minutes before payment
+      tags: [Bookings]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LockRequest'
+      responses:
+        '200':
+          description: Lock successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LockResponse'
+        '409':
+          description: Room/table already booked or locked
+
+  /v1/bookings/locks/{lockId}:
+    get:
+      summary: Check lock status
+      tags: [Bookings]
+      parameters:
+        - $ref: '#/components/parameters/lockId'
+      responses:
+        '200':
+          description: Lock status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LockResponse'
+    delete:
+      summary: Manually release a lock (cancels before payment)
+      tags: [Bookings]
+      parameters:
+        - $ref: '#/components/parameters/lockId'
+      responses:
+        '204':
+          description: Lock released
+
+  /v1/bookings:
+    post:
+      summary: Confirm booking after successful payment
+      tags: [Bookings]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [lockId, paymentId]
+              properties:
+                lockId:
+                  type: string
+                paymentId:
+                  type: string
+      responses:
+        '201':
+          description: Booking confirmed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingResponse'
+    get:
+      summary: List current user's bookings
+      tags: [Bookings]
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [upcoming, past, cancelled]
+      responses:
+        '200':
+          description: List of bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BookingSummary'
+
+  /v1/bookings/{bookingId}:
+    get:
+      summary: Get single booking detail
+      tags: [Bookings]
+      parameters:
+        - $ref: '#/components/parameters/bookingId'
+      responses:
+        '200':
+          description: Booking detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingDetail'
+
+  /v1/bookings/{bookingId}/cancel:
+    post:
+      summary: Cancel a booking and process refund (if applicable)
+      tags: [Bookings]
+      parameters:
+        - $ref: '#/components/parameters/bookingId'
+      responses:
+        '200':
+          description: Cancellation processed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CancellationResponse'
+
+  /v1/payments/initiate:
+    post:
+      summary: Initiate a payment for a locked booking
+      tags: [Payments]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentInitiateRequest'
+      responses:
+        '200':
+          description: Payment initiated (redirect or push details)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentInitiateResponse'
+
+  /v1/payments/mock/confirm:
+    post:
+      summary: Confirm a placeholder payment (development / demo only)
+      description: >
+        Simulates a successful gateway callback until real Telebirr/M-Pesa integration is available.
+        Disabled in production when PAYMENT_MOCK_ENABLED=false.
+      tags: [Payments]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [paymentId]
+              properties:
+                paymentId:
+                  type: string
+                outcome:
+                  type: string
+                  enum: [success, failed]
+                  default: success
+      responses:
+        '200':
+          description: Mock payment processed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  paymentId:
+                    type: string
+                  status:
+                    type: string
+                    enum: [completed, failed]
+
+  /v1/payments/callback/{gateway}:
+    post:
+      summary: Webhook for payment gateway status updates
+      tags: [Payments]
+      security: []
+      parameters:
+        - name: gateway
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [telebirr, mpesa, ethiopay, card]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/TelebirrCallback'
+                - $ref: '#/components/schemas/CardCallback'
+      responses:
+        '200':
+          description: Callback acknowledged
+
+  /v1/auth/me:
+    get:
+      summary: Current user profile and merchant verification status
+      tags: [Auth]
+      responses:
+        '200':
+          description: Profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeResponse'
+
+  /v1/merchant/apply:
+    post:
+      summary: Submit merchant partner application
+      tags: [Merchant]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantApplyRequest'
+      responses:
+        '201':
+          description: Application submitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantVerificationResponse'
+
+  /v1/merchant/verification:
+    get:
+      summary: Get current merchant verification status
+      tags: [Merchant]
+      responses:
+        '200':
+          description: Verification status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantVerificationResponse'
+
+  /v1/merchant/dashboard:
+    get:
+      summary: Merchant dashboard aggregates
+      tags: [Merchant]
+      responses:
+        '200':
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantDashboard'
+
+  /v1/merchant/properties:
+    get:
+      summary: List merchant-owned properties
+      tags: [Merchant]
+      parameters:
+        - name: filter
+          in: query
+          schema:
+            type: string
+            enum: [all, live, draft, pending]
+      responses:
+        '200':
+          description: Property list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MerchantPropertySummary'
+    post:
+      summary: Create a draft property
+      tags: [Merchant]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantPropertyInput'
+      responses:
+        '201':
+          description: Property created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantPropertyDetail'
+
+  /v1/merchant/properties/{propertyId}:
+    get:
+      summary: Get merchant property detail
+      tags: [Merchant]
+      parameters:
+        - $ref: '#/components/parameters/propertyId'
+      responses:
+        '200':
+          description: Property detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantPropertyDetail'
+    patch:
+      summary: Update a draft property
+      tags: [Merchant]
+      parameters:
+        - $ref: '#/components/parameters/propertyId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantPropertyInput'
+      responses:
+        '200':
+          description: Updated property
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantPropertyDetail'
+
+  /v1/merchant/properties/{propertyId}/submit:
+    post:
+      summary: Submit property for platform review
+      tags: [Merchant]
+      parameters:
+        - $ref: '#/components/parameters/propertyId'
+      responses:
+        '200':
+          description: Submitted for review
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantPropertyDetail'
+
+  /v1/merchant/properties/{propertyId}/floor-plan:
+    put:
+      summary: Upload SVG floor plan and room mappings
+      tags: [Merchant]
+      parameters:
+        - $ref: '#/components/parameters/propertyId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FloorPlanUpsertRequest'
+      responses:
+        '200':
+          description: Floor plan saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantPropertyDetail'
+
+  /v1/merchant/bookings:
+    get:
+      summary: List bookings for merchant properties
+      tags: [Merchant]
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [upcoming, today, past, cancelled]
+        - name: q
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MerchantBookingRow'
+
+  /v1/admin/verifications:
+    get:
+      summary: List pending merchant applications
+      tags: [Admin]
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, approved, rejected]
+            default: pending
+      responses:
+        '200':
+          description: Verification queue
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdminVerificationRow'
+
+  /v1/admin/verifications/{verificationId}/approve:
+    post:
+      summary: Approve a merchant application
+      tags: [Admin]
+      parameters:
+        - name: verificationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Approved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantVerificationResponse'
+
+  /v1/admin/verifications/{verificationId}/reject:
+    post:
+      summary: Reject a merchant application
+      tags: [Admin]
+      parameters:
+        - name: verificationId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+      responses:
+        '200':
+          description: Rejected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantVerificationResponse'
+
+  /v1/admin/properties:
+    get:
+      summary: Properties pending platform approval
+      tags: [Admin]
+      responses:
+        '200':
+          description: Pending properties
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MerchantPropertySummary'
+
+  /v1/admin/properties/{propertyId}/approve:
+    post:
+      summary: Approve a property for guest search
+      tags: [Admin]
+      parameters:
+        - $ref: '#/components/parameters/propertyId'
+      responses:
+        '200':
+          description: Property live
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantPropertyDetail'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    propertyId:
+      name: propertyId
+      in: path
+      required: true
+      schema:
+        type: string
+    lockId:
+      name: lockId
+      in: path
+      required: true
+      schema:
+        type: string
+    bookingId:
+      name: bookingId
+      in: path
+      required: true
+      schema:
+        type: string
+
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [email, password, fullName, role]
+      properties:
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        password:
+          type: string
+          minLength: 8
+        fullName:
+          type: string
+        role:
+          type: string
+          enum: [guest, merchant]
+
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        fullName:
+          type: string
+        role:
+          type: string
+
+    TokenResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        expiresIn:
+          type: integer
+
+    PropertySummary:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+        subcity:
+          type: string
+        thumbnailUrl:
+          type: string
+        rating:
+          type: number
+        priceFrom:
+          type: number
+        isLive:
+          type: boolean
+          description: Real-time inventory available
+
+    PropertyDetail:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        images:
+          type: array
+          items:
+            type: string
+        floorPlans:
+          type: array
+          items:
+            $ref: '#/components/schemas/FloorPlan'
+        cancellationPolicy:
+          type: string
+
+    FloorPlan:
+      type: object
+      properties:
+        planId:
+          type: string
+        svgContent:
+          type: string
+          description: Raw SVG string
+        rooms:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoomStatus'
+
+    RoomStatus:
+      type: object
+      properties:
+        roomId:
+          type: string
+        zoneId:
+          type: string
+          description: SVG element ID to highlight
+        name:
+          type: string
+        capacity:
+          type: integer
+        price:
+          type: number
+        status:
+          type: string
+          enum: [available, booked, pending, offline]
+        amenities:
+          type: array
+          items:
+            type: string
+
+    LockRequest:
+      type: object
+      required: [propertyId, roomId, checkIn, checkOut]
+      properties:
+        propertyId:
+          type: string
+        roomId:
+          type: string
+        checkIn:
+          type: string
+          format: date-time
+        checkOut:
+          type: string
+          format: date-time
+        guests:
+          type: integer
+
+    LockResponse:
+      type: object
+      properties:
+        lockId:
+          type: string
+        expiresAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [active, expired, used, released]
+
+    PaymentInitiateRequest:
+      type: object
+      required: [lockId, paymentMethod, amount]
+      properties:
+        lockId:
+          type: string
+        paymentMethod:
+          type: string
+          enum: [telebirr, mpesa, ethiopay, card]
+        amount:
+          type: number
+        currency:
+          type: string
+          default: ETB
+
+    PaymentInitiateResponse:
+      type: object
+      properties:
+        paymentId:
+          type: string
+        redirectUrl:
+          type: string
+          description: For card payments
+        instructions:
+          type: string
+          description: For mobile money push
+        mode:
+          type: string
+          enum: [mock, live]
+          description: mock until real gateways are integrated
+
+    BookingResponse:
+      type: object
+      properties:
+        bookingId:
+          type: string
+        status:
+          type: string
+        checkIn:
+          type: string
+          format: date-time
+        checkOut:
+          type: string
+          format: date-time
+        room:
+          $ref: '#/components/schemas/RoomStatus'
+
+    BookingSummary:
+      type: object
+      properties:
+        bookingId:
+          type: string
+        propertyName:
+          type: string
+        roomName:
+          type: string
+        checkIn:
+          type: string
+          format: date-time
+        status:
+          type: string
+
+    BookingDetail:
+      allOf:
+        - $ref: '#/components/schemas/BookingSummary'
+        - type: object
+          properties:
+            checkOut:
+              type: string
+              format: date-time
+            paymentStatus:
+              type: string
+            refundStatus:
+              type: string
+
+    CancellationResponse:
+      type: object
+      properties:
+        bookingId:
+          type: string
+        refundAmount:
+          type: number
+        refundMethod:
+          type: string
+
+    TelebirrCallback:
+      type: object
+      properties:
+        paymentId:
+          type: string
+        status:
+          type: string
+          enum: [success, failed]
+        transactionId:
+          type: string
+
+    CardCallback:
+      type: object
+      properties:
+        paymentId:
+          type: string
+        status:
+          type: string
+        gatewayReference:
+          type: string
+
+    MeResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        fullName:
+          type: string
+        role:
+          type: string
+          enum: [guest, merchant, admin]
+        merchantVerification:
+          $ref: '#/components/schemas/MerchantVerificationResponse'
+
+    MerchantApplyRequest:
+      type: object
+      required: [legalName, category, subcity, phone]
+      properties:
+        legalName:
+          type: string
+        tradeName:
+          type: string
+        category:
+          type: string
+          enum: [hotel, apartment, guesthouse, restaurant]
+        roomCount:
+          type: integer
+        subcity:
+          type: string
+        phone:
+          type: string
+        documents:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                type: string
+              fileName:
+                type: string
+
+    MerchantVerificationResponse:
+      type: object
+      properties:
+        verificationId:
+          type: string
+        refId:
+          type: string
+        status:
+          type: string
+          enum: [none, pending, approved, rejected]
+        legalName:
+          type: string
+        tradeName:
+          type: string
+        submittedAt:
+          type: string
+          format: date-time
+
+    MerchantDashboard:
+      type: object
+      properties:
+        totalBookings:
+          type: integer
+        revenueMtd:
+          type: number
+        occupancyRate:
+          type: number
+        pendingActions:
+          type: integer
+
+    MerchantPropertySummary:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+        subcity:
+          type: string
+        priceFrom:
+          type: number
+        listingStatus:
+          type: string
+          enum: [draft, pending, live]
+        roomCount:
+          type: integer
+        submittedForReview:
+          type: boolean
+        isApproved:
+          type: boolean
+
+    MerchantPropertyInput:
+      type: object
+      required: [name, category, subcity]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+          enum: [stay, dine]
+        propertyType:
+          type: string
+          enum: [hotel, apartment, guesthouse, restaurant]
+        subcity:
+          type: string
+        specificArea:
+          type: string
+        priceFrom:
+          type: number
+        cancellationPolicy:
+          type: string
+          enum: [flexible, moderate, non_refundable]
+        thumbnailUrl:
+          type: string
+        images:
+          type: array
+          items:
+            type: string
+
+    MerchantPropertyDetail:
+      allOf:
+        - $ref: '#/components/schemas/MerchantPropertySummary'
+        - type: object
+          properties:
+            description:
+              type: string
+            images:
+              type: array
+              items:
+                type: string
+            floorPlans:
+              type: array
+              items:
+                $ref: '#/components/schemas/FloorPlan'
+            rooms:
+              type: array
+              items:
+                $ref: '#/components/schemas/RoomStatus'
+
+    FloorPlanUpsertRequest:
+      type: object
+      required: [svgContent, rooms]
+      properties:
+        planName:
+          type: string
+        svgContent:
+          type: string
+        rooms:
+          type: array
+          items:
+            type: object
+            required: [zoneId, name, price]
+            properties:
+              zoneId:
+                type: string
+              name:
+                type: string
+              capacity:
+                type: integer
+              price:
+                type: number
+              amenities:
+                type: array
+                items:
+                  type: string
+              isActive:
+                type: boolean
+
+    MerchantBookingRow:
+      type: object
+      properties:
+        bookingId:
+          type: string
+        refNumber:
+          type: string
+        guestName:
+          type: string
+        propertyId:
+          type: string
+        propertyName:
+          type: string
+        roomName:
+          type: string
+        checkIn:
+          type: string
+          format: date-time
+        checkOut:
+          type: string
+          format: date-time
+        status:
+          type: string
+        amount:
+          type: number
+        paymentMethod:
+          type: string
+
+    AdminVerificationRow:
+      type: object
+      properties:
+        verificationId:
+          type: string
+        refId:
+          type: string
+        userId:
+          type: string
+        legalName:
+          type: string
+        tradeName:
+          type: string
+        subcity:
+          type: string
+        category:
+          type: string
+        status:
+          type: string
+        submittedAt:
+          type: string
+          format: date-time
+        riskLevel:
+          type: string
+          enum: [low, new, flagged]

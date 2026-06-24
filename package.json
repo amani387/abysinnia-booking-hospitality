@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/package.json",
+  "name": "ethiopia-booking-platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "spec:validate": "swagger-cli validate specs/openapi/api.yaml",
+    "spec:generate": "openapi-typescript specs/openapi/api.yaml -o packages/api-types/src/generated.ts",
+    "postinstall": "npm run spec:generate",
+    "dev:api": "npm run dev -w @ethiopia-booking/api",
+    "dev:web": "npm run dev -w @ethiopia-booking/web",
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev:api\" \"npm run dev:web\"",
+    "build": "npm run spec:generate && npm run build -w @ethiopia-booking/api-types && npm run build -w @ethiopia-booking/api && npm run build -w @ethiopia-booking/web",
+    "build:api": "npm run build -w @ethiopia-booking/api",
+    "build:web": "npm run build -w @ethiopia-booking/web"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-cli": "^4.0.4",
+    "concurrently": "^9.1.2",
+    "openapi-typescript": "^7.6.1"
+  },
+  "optionalDependencies": {
+    "@next/swc-win32-x64-msvc": "^15.2.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
