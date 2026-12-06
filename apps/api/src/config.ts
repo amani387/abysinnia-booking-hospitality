@@ -10,7 +10,13 @@ export const config = {
   supabaseJwtSecret: process.env.SUPABASE_JWT_SECRET ?? '',
   databaseUrl: process.env.DATABASE_URL ?? '',
   lockTtlMinutes: Number(process.env.LOCK_TTL_MINUTES ?? 10),
-  paymentMockEnabled: (process.env.PAYMENT_MOCK_ENABLED ?? 'true') === 'true',
+  // Where links in emails point (password reset). Defaults to the first allowed web origin.
+  webUrl: process.env.WEB_URL ?? (process.env.CORS_ORIGIN ?? 'http://localhost:3000').split(',')[0]!.trim(),
+  // Transactional email through Resend (https://resend.com). Unset: emails are printed to the API log.
+  resendApiKey: process.env.RESEND_API_KEY ?? '',
+  mailFrom: process.env.MAIL_FROM ?? 'Abyssinia Booking <no-reply@abyssiniabooking.com>',
+  // Mock payments confirm bookings without money changing hands: never on unless asked for in production.
+  paymentMockEnabled: (process.env.PAYMENT_MOCK_ENABLED ?? (process.env.NODE_ENV === 'production' ? 'false' : 'true')) === 'true',
   openApiSpecPath: fileURLToPath(new URL('../../../specs/openapi/api.yaml', import.meta.url)),
 };
 

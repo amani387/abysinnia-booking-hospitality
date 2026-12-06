@@ -32,3 +32,33 @@ shapes:
   card-radius: 12px
   button-radius: 8px
   badge-radius: 9999px
+
+# Guest dine floor only. Stay floors keep the dark SVG map above.
+dineFloor:
+  scene: isometric
+  canvas: '#f6f7f9'
+  floor: '#ffffff'
+  wall: '#e7edf3'
+  table: '#fbfcfe'
+  chair-available: '#3b82f6'
+  chair-booked: '#ef4444'
+  chair-pending: '#eab308'
+  chair-offline: '#cbd5e1'
+  selected: '#22c55e'
+  card: '#ffffff'
+  ink: '#0f172a'
+  muted: '#475569'
+
+# Guest landing and future guest pages. Same pigments as dineFloor.
+# The dark colors above stay on merchant and admin until a separate pass.
+guestLanding:
+  canvas: '#f6f7f9'
+  surface: '#ffffff'
+  hairline: '#e7edf3'
+  ink: '#0f172a'
+  muted: '#475569'
+  action: '#0f172a'
+  stayFree: '#3b82f6'
+  taken: '#ef4444'
+  selected: '#22c55e'
+  prompt: specs/design/guest-ui-prompt.md

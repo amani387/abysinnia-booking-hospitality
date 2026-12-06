@@ -1,5 +1,7 @@
 -- Demo data for local development and UI testing
 -- Run manually after migrations: psql or Supabase SQL Editor
+-- Bole Kitchen, the isometric dine floor, is inserted by
+-- supabase/migrations/20261023000000_dine_floor_layout.sql
 
 insert into public.businesses (
   id, name, description, category, subcity, thumbnail_url, rating, price_from,

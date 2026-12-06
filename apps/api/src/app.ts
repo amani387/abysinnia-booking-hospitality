@@ -24,7 +24,20 @@ export function createApp() {
     }),
   );
   app.use(cors({ origin: config.corsOrigin, credentials: true }));
-  app.use(express.json());
+  // Verification documents arrive base64-encoded (5 MB file ≈ 7 MB of JSON).
+  app.use(express.json({ limit: '8mb' }));
+
+  // One line per API call in development, so a failing screen can be traced to the request behind it.
+  if (config.nodeEnv !== 'production') {
+    app.use((req, res, next) => {
+      const started = Date.now();
+      res.on('finish', () => {
+        if (req.method === 'OPTIONS') return;
+        console.log(`${req.method} ${req.originalUrl.split('?')[0]} → ${res.statusCode} (${Date.now() - started} ms)`);
+      });
+      next();
+    });
+  }
 
   app.get('/health', (_req, res) => {
     res.json({ status: 'ok' });

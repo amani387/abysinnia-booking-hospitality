@@ -66,17 +66,66 @@ export interface paths {
                 };
             };
             responses: {
-                /** @description User created */
+                /** @description User created; a 6-digit verification code was emailed */
                 201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["UserResponse"];
+                        "application/json": components["schemas"]["RegisterResponse"];
                     };
                 };
-                /** @description Email/phone already exists */
+                /** @description Email already registered (code EMAIL_TAKEN) */
                 409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Exchange a refresh token for a new access token */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        refreshToken: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description New tokens */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TokenResponse"];
+                    };
+                };
+                /** @description The refresh token is invalid or was already used */
+                401: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -113,6 +162,72 @@ export interface paths {
                         /** Format: email */
                         email: string;
                         password: string;
+                        /** @enum {string} */
+                        portal?: "guest" | "merchant" | "admin";
+                    };
+                };
+            };
+            responses: {
+                /** @description Tokens, or an admin two-step challenge (mfaRequired) */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["LoginResponse"];
+                    };
+                };
+                /** @description Wrong email or password (code INVALID_CREDENTIALS) */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description EMAIL_NOT_VERIFIED, ACCOUNT_SUSPENDED or NOT_ADMIN */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Too many failed attempts (code ACCOUNT_LOCKED, lockedUntil) */
+                423: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/mfa/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finish an admin sign-in with the authenticator code */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        challengeId: string;
+                        code: string;
                     };
                 };
             };
@@ -125,6 +240,200 @@ export interface paths {
                     content: {
                         "application/json": components["schemas"]["TokenResponse"];
                     };
+                };
+                /** @description Wrong or expired code */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/verify-email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm the email with the 6-digit code; signs the user in */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: email */
+                        email: string;
+                        code: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Authentication tokens */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TokenResponse"];
+                    };
+                };
+                /** @description CODE_INVALID or CODE_EXPIRED */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/verify-email/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a new verification code */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: email */
+                        email: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Code sent (the answer is the same whether or not the account exists) */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VerificationChallenge"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/password/forgot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Email a password-reset link */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: email */
+                        email: string;
+                        /** @enum {string} */
+                        locale?: "en" | "am";
+                    };
+                };
+            };
+            responses: {
+                /** @description Accepted (the answer never reveals whether the account exists) */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MessageResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/password/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Set a new password with the token from the reset link */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        token: string;
+                        password: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Password updated */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Link invalid or expired (code RESET_INVALID) */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -186,10 +495,18 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get full property details including interactive floor plan */
+        /**
+         * Get full property details including interactive floor plan
+         * @description Stay floors return scene "svg" and svgContent. Dine floors return scene "isometric" with width, depth, and a layout (x, z, rotation, shape, seats) on every room. The guest draws each table from that layout. Blue chairs are available, red are booked, amber are pending. Selecting an available table uses the existing reservation lock. This response does not include an order cart.
+         */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    /** @description Stay or reservation start. Used to mark rooms booked or pending for this window. */
+                    checkIn?: string;
+                    /** @description Stay or reservation end. */
+                    checkOut?: string;
+                };
                 header?: never;
                 path: {
                     propertyId: components["parameters"]["propertyId"];
@@ -673,6 +990,56 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/merchant/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload one verification document (trade licence, TIN certificate or owner ID)
+         * @description The file is sent base64-encoded and stored in a private bucket. The response is the reference to put in the application's documents list. PDF, JPEG, PNG or WebP, up to 5 MB.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["MerchantDocumentUpload"];
+                };
+            };
+            responses: {
+                /** @description Stored document reference */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MerchantDocument"];
+                    };
+                };
+                /** @description Unsupported file type, empty file or file over 5 MB */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/merchant/verification": {
         parameters: {
             query?: never;
@@ -756,7 +1123,7 @@ export interface paths {
         get: {
             parameters: {
                 query?: {
-                    filter?: "all" | "live" | "draft" | "pending";
+                    filter?: "all" | "live" | "draft" | "pending" | "changes_requested";
                 };
                 header?: never;
                 path?: never;
@@ -917,7 +1284,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Upload SVG floor plan and room mappings */
+        /**
+         * Save a floor plan and its rooms
+         * @description scene "svg" keeps zone highlighting in svgContent (older stay floors). scene "isometric" places each table or bed from layout and ignores svgContent. Rooms are matched to stored rooms by zoneId, so a saved room keeps its roomId and its bookings. For a live listing the request is stored as a draft version instead, and only replaces the live map when an administrator approves it. A stored room missing from the request is removed, unless it has an active lock or a confirmed booking that has not ended; then the save is refused with 409.
+         */
         put: {
             parameters: {
                 query?: never;
@@ -942,10 +1312,72 @@ export interface paths {
                         "application/json": components["schemas"]["MerchantPropertyDetail"];
                     };
                 };
+                /** @description A room is invalid, or two rooms share a zoneId */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description A room being removed still has an active lock or an upcoming booking */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
             };
         };
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/merchant/properties/{propertyId}/floor-plan/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Discard the draft version of a live floor map
+         * @description The live floor map is untouched. Refused while the draft is waiting for review.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    propertyId: components["parameters"]["propertyId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Draft discarded */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MerchantPropertyDetail"];
+                    };
+                };
+                /** @description The draft is waiting for review */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -997,11 +1429,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List pending merchant applications */
+        /** List merchant applications by review status */
         get: {
             parameters: {
                 query?: {
-                    status?: "pending" | "approved" | "rejected";
+                    status?: "pending" | "approved" | "rejected" | "all";
                 };
                 header?: never;
                 path?: never;
@@ -1017,6 +1449,87 @@ export interface paths {
                     content: {
                         "application/json": components["schemas"]["AdminVerificationRow"][];
                     };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Review queue counts for the admin console */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Counts per status */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AdminSummary"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/verifications/{verificationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One merchant application with documents (signed links), payout details and audit trail */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    verificationId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Application detail */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AdminVerificationDetail"];
+                    };
+                };
+                /** @description Application not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1047,7 +1560,11 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["ApprovalNote"];
+                };
+            };
             responses: {
                 /** @description Approved */
                 200: {
@@ -1057,6 +1574,13 @@ export interface paths {
                     content: {
                         "application/json": components["schemas"]["MerchantVerificationResponse"];
                     };
+                };
+                /** @description The application is not pending */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1085,15 +1609,13 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            requestBody?: {
+            requestBody: {
                 content: {
-                    "application/json": {
-                        reason?: string;
-                    };
+                    "application/json": components["schemas"]["ReviewDecision"];
                 };
             };
             responses: {
-                /** @description Rejected */
+                /** @description Rejected; the merchant sees the reason and can fix and resubmit */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -1101,6 +1623,13 @@ export interface paths {
                     content: {
                         "application/json": components["schemas"]["MerchantVerificationResponse"];
                     };
+                };
+                /** @description The application is not pending */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1117,17 +1646,19 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Properties pending platform approval */
+        /** Listings by review status (pending by default) */
         get: {
             parameters: {
-                query?: never;
+                query?: {
+                    status?: "pending" | "live" | "changes_requested";
+                };
                 header?: never;
                 path?: never;
                 cookie?: never;
             };
             requestBody?: never;
             responses: {
-                /** @description Pending properties */
+                /** @description Listings */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -1165,7 +1696,11 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            requestBody?: never;
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["ApprovalNote"];
+                };
+            };
             responses: {
                 /** @description Property live */
                 200: {
@@ -1175,6 +1710,107 @@ export interface paths {
                     content: {
                         "application/json": components["schemas"]["MerchantPropertyDetail"];
                     };
+                };
+                /** @description The listing is not waiting for review */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/properties/{propertyId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A listing with its floor plan and spots, for review */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    propertyId: components["parameters"]["propertyId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Listing detail */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MerchantPropertyDetail"];
+                    };
+                };
+                /** @description Listing not found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/properties/{propertyId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a listing back to the merchant with the changes needed */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    propertyId: components["parameters"]["propertyId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ReviewDecision"];
+                };
+            };
+            responses: {
+                /** @description Listing returned to draft with the review note */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MerchantPropertyDetail"];
+                    };
+                };
+                /** @description The listing is not waiting for review */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1191,11 +1827,43 @@ export interface components {
         RegisterRequest: {
             /** Format: email */
             email: string;
+            /** @description Ethiopian mobile, +2519XXXXXXXX or +2517XXXXXXXX. Required for merchants. */
             phone?: string;
             password: string;
             fullName: string;
             /** @enum {string} */
             role: "guest" | "merchant";
+            /** @enum {string} */
+            preferredLanguage?: "en" | "am";
+            /** @enum {string} */
+            businessType?: "hotel" | "pension" | "restaurant" | "cafe" | "both";
+            subcity?: string;
+            /** @enum {boolean} */
+            acceptTerms: true;
+        };
+        RegisterResponse: {
+            user?: components["schemas"]["UserResponse"];
+            verification?: components["schemas"]["VerificationChallenge"];
+        };
+        VerificationChallenge: {
+            /** @description Masked address the code went to, e.g. sel***@gmail.com */
+            email?: string;
+            /** @description Seconds the code stays valid */
+            expiresIn?: number;
+            /** @description Seconds until another code can be requested */
+            resendAfter?: number;
+            /** @description Only outside production when no mail provider is configured */
+            devCode?: string;
+        };
+        LoginResponse: {
+            accessToken?: string;
+            refreshToken?: string;
+            expiresIn?: number;
+            mfaRequired?: boolean;
+            challengeId?: string;
+        };
+        MessageResponse: {
+            message?: string;
         };
         UserResponse: {
             id?: string;
@@ -1218,24 +1886,115 @@ export interface components {
             priceFrom?: number;
             /** @description Real-time inventory available */
             isLive?: boolean;
+            /** @description Spots free for the searched dates (only when checkIn and checkOut are given) */
+            freeSpots?: number;
+            /** @description Spots someone is paying for right now (only when checkIn and checkOut are given) */
+            heldSpots?: number;
         };
         PropertyDetail: {
             id?: string;
             name?: string;
             description?: string;
             images?: string[];
+            /** @enum {string} */
+            category?: "stay" | "dine";
+            subcity?: string;
+            specificArea?: string;
+            rating?: number;
+            thumbnailUrl?: string;
+            lat?: number;
+            lng?: number;
             floorPlans?: components["schemas"]["FloorPlan"][];
             cancellationPolicy?: string;
         };
+        /** @description Placement of one bookable spot (a dine table or a bed) on an isometric floor, in meters from the floor center. A table uses shape square, rect, or round. A bed uses shape single or double. Every spot is bookable on its own. */
+        TableLayout: {
+            /**
+             * @description Omitted means table, so layouts saved before beds existed still read.
+             * @default table
+             * @enum {string}
+             */
+            kind: "table" | "bed";
+            /** @description Optional group name, such as the hotel room a bed is in ("Room 101") or a dining zone ("Terrace"). Spots with the same area are drawn together on one tinted floor patch. */
+            area?: string;
+            /** @description Positive moves the table to the right. */
+            x: number;
+            /** @description Positive moves the table toward the back of the room. */
+            z: number;
+            /**
+             * @description Degrees clockwise around the vertical axis.
+             * @default 0
+             */
+            rotation: number;
+            /**
+             * @description square, rect, and round are tables. single and double are beds.
+             * @enum {string}
+             */
+            shape: "square" | "rect" | "round" | "single" | "double";
+            /** @description Seats at a table, or guests a bed sleeps (1 or 2). */
+            seats: number;
+            /** @description Index into the floor plan's floors (0 = ground floor). */
+            floor?: number;
+            /**
+             * Format: date
+             * @description First day the spot is closed for maintenance (inclusive).
+             */
+            blockedFrom?: string;
+            /**
+             * Format: date
+             * @description Last day the spot is closed for maintenance (inclusive).
+             */
+            blockedUntil?: string;
+        };
+        /** @description A walled room or zone drawn on the floor map, in meters from the floor center. */
+        FloorArea: {
+            id: string;
+            name: string;
+            /** @enum {string} */
+            type?: "room" | "hall" | "terrace" | "vip" | "bar" | "common";
+            /** @description Short tag shown on the map, such as Standard, Twin or Common Area. */
+            label?: string;
+            floor?: number;
+            x: number;
+            z: number;
+            width: number;
+            depth: number;
+        };
+        /** @description A fixed, non-bookable feature (door, window, reception desk, stairs, kitchen, restroom, plant). */
+        FloorFeature: {
+            id: string;
+            /** @enum {string} */
+            type: "door" | "window" | "reception" | "stairs" | "kitchen" | "restroom" | "plant";
+            floor?: number;
+            x: number;
+            z: number;
+            rotation?: number;
+        };
         FloorPlan: {
             planId?: string;
-            /** @description Raw SVG string */
+            /**
+             * @description svg highlights zones inside svgContent. isometric draws each table or bed from its room layout. New properties of any category use isometric; svg remains for older stay floors.
+             * @default svg
+             * @enum {string}
+             */
+            scene: "svg" | "isometric";
+            /** @description Floor width in meters. Used when scene is isometric. */
+            width?: number;
+            /** @description Floor depth in meters. Used when scene is isometric. */
+            depth?: number;
+            /** @description Raw SVG string. Ignored when scene is isometric. */
             svgContent?: string;
+            /** @description Floor names, in order. Spots, areas and features point at them by index. */
+            floors?: string[];
+            areas?: components["schemas"]["FloorArea"][];
+            features?: components["schemas"]["FloorFeature"][];
+            /** @description Published version of this floor map (1 for the first approval). */
+            version?: number;
             rooms?: components["schemas"]["RoomStatus"][];
         };
         RoomStatus: {
             roomId?: string;
-            /** @description SVG element ID to highlight */
+            /** @description SVG element ID to highlight. Stable table id when scene is isometric. */
             zoneId?: string;
             name?: string;
             capacity?: number;
@@ -1243,6 +2002,7 @@ export interface components {
             /** @enum {string} */
             status?: "available" | "booked" | "pending" | "offline";
             amenities?: string[];
+            layout?: components["schemas"]["TableLayout"];
         };
         LockRequest: {
             propertyId: string;
@@ -1264,7 +2024,8 @@ export interface components {
             lockId: string;
             /** @enum {string} */
             paymentMethod: "telebirr" | "mpesa" | "ethiopay" | "card";
-            amount: number;
+            /** @description Ignored. The server prices the reservation from the room price and dates. */
+            amount?: number;
             /** @default ETB */
             currency: string;
         };
@@ -1279,6 +2040,17 @@ export interface components {
              * @enum {string}
              */
             mode?: "mock" | "live";
+            /** @description Total charged in ETB, computed by the server */
+            amount?: number;
+            breakdown?: components["schemas"]["PriceBreakdown"];
+        };
+        PriceBreakdown: {
+            /** @description Nights for a stay, 1 for a table */
+            units?: number;
+            subtotal?: number;
+            serviceFee?: number;
+            vat?: number;
+            total?: number;
         };
         BookingResponse: {
             bookingId?: string;
@@ -1295,13 +2067,30 @@ export interface components {
             roomName?: string;
             /** Format: date-time */
             checkIn?: string;
-            status?: string;
-        };
-        BookingDetail: components["schemas"]["BookingSummary"] & {
             /** Format: date-time */
             checkOut?: string;
+            status?: string;
+            propertyId?: string;
+            /** @enum {string} */
+            category?: "stay" | "dine";
+            subcity?: string;
+            thumbnailUrl?: string;
+            /** @description Total paid in ETB */
+            amount?: number;
+            paymentMethod?: string;
+            /** @enum {string} */
+            cancellationPolicy?: "flexible" | "moderate" | "non_refundable";
+        };
+        BookingDetail: components["schemas"]["BookingSummary"] & {
             paymentStatus?: string;
             refundStatus?: string;
+            roomCapacity?: number;
+            /** @description Room or zone the spot is in, from the floor plan */
+            area?: string;
+            specificArea?: string;
+            lat?: number;
+            lng?: number;
+            breakdown?: components["schemas"]["PriceBreakdown"];
         };
         CancellationResponse: {
             bookingId?: string;
@@ -1325,6 +2114,13 @@ export interface components {
             fullName?: string;
             /** @enum {string} */
             role?: "guest" | "merchant" | "admin";
+            phone?: string;
+            /** @enum {string} */
+            preferredLanguage?: "en" | "am";
+            emailVerified?: boolean;
+            /** @enum {string} */
+            businessType?: "hotel" | "pension" | "restaurant" | "cafe" | "both";
+            subcity?: string;
             merchantVerification?: components["schemas"]["MerchantVerificationResponse"];
         };
         MerchantApplyRequest: {
@@ -1335,10 +2131,89 @@ export interface components {
             roomCount?: number;
             subcity: string;
             phone: string;
-            documents?: {
-                type?: string;
-                fileName?: string;
-            }[];
+            /** @description Street address inside the sub-city */
+            address?: string;
+            /** @description Short description guests will see (at least 20 characters) */
+            description?: string;
+            /** @description References returned by POST /v1/merchant/documents. Trade licence, TIN certificate and owner ID are all required. */
+            documents: components["schemas"]["MerchantDocument"][];
+            payout: components["schemas"]["PayoutDetails"];
+        };
+        /** @description What the merchant submitted (used to prefill a resubmission and for admin review) */
+        MerchantApplication: {
+            legalName?: string;
+            tradeName?: string;
+            category?: string;
+            roomCount?: number;
+            subcity?: string;
+            phone?: string;
+            address?: string;
+            description?: string;
+            documents?: components["schemas"]["MerchantDocument"][];
+            payout?: components["schemas"]["PayoutDetails"];
+        };
+        MerchantDocumentUpload: {
+            /** @enum {string} */
+            type: "tradeLicense" | "tinCertificate" | "ownerId";
+            fileName: string;
+            /** @enum {string} */
+            contentType: "application/pdf" | "image/jpeg" | "image/png" | "image/webp";
+            dataBase64: string;
+        };
+        MerchantDocument: {
+            /** @enum {string} */
+            type: "tradeLicense" | "tinCertificate" | "ownerId";
+            fileName?: string;
+            path: string;
+            contentType?: string;
+            size?: number;
+            /** Format: date-time */
+            uploadedAt?: string;
+            /** @description Short-lived signed link (admin detail only) */
+            url?: string;
+        };
+        PayoutDetails: {
+            bankName: string;
+            accountName: string;
+            accountNumber: string;
+            /**
+             * @description Bank account or Telebirr merchant wallet (defaults to bank)
+             * @enum {string}
+             */
+            method?: "bank" | "telebirr";
+        };
+        ReviewEvent: {
+            /** Format: date-time */
+            at?: string;
+            /** @enum {string} */
+            action?: "submitted" | "resubmitted" | "approved" | "rejected";
+            by?: string;
+            note?: string;
+            /** @description Listings only — the floor-map version the event refers to */
+            version?: number;
+            /** @description Documents the reviewer asked the merchant to replace */
+            flaggedDocuments?: ("tradeLicense" | "tinCertificate" | "ownerId")[];
+        };
+        ApprovalNote: {
+            /** @description Optional reviewer note kept on the audit trail */
+            note?: string;
+        };
+        ReviewDecision: {
+            reason: string;
+            /** @description Merchant applications only — documents that must be replaced before resubmitting */
+            flaggedDocuments?: ("tradeLicense" | "tinCertificate" | "ownerId")[];
+        };
+        AdminSummary: {
+            verifications?: {
+                pending?: number;
+                approved?: number;
+                rejected?: number;
+            };
+            properties?: {
+                pending?: number;
+                live?: number;
+                changesRequested?: number;
+            };
         };
         MerchantVerificationResponse: {
             verificationId?: string;
@@ -1349,12 +2224,36 @@ export interface components {
             tradeName?: string;
             /** Format: date-time */
             submittedAt?: string;
+            /** Format: date-time */
+            reviewedAt?: string;
+            /** @description Why the application was rejected (shown to the merchant) */
+            reviewNote?: string;
+            /** @description Documents the reviewer asked to replace on the last rejection */
+            flaggedDocuments?: ("tradeLicense" | "tinCertificate" | "ownerId")[];
+            application?: components["schemas"]["MerchantApplication"];
+            history?: components["schemas"]["ReviewEvent"][];
         };
         MerchantDashboard: {
             totalBookings?: number;
             revenueMtd?: number;
             occupancyRate?: number;
             pendingActions?: number;
+            /** @description Revenue for the same days of last month, to compare against revenueMtd */
+            revenueLastMonth?: number;
+            todayArrivals?: components["schemas"]["MerchantBookingRow"][];
+            /** @description What every spot is doing right now */
+            floorNow?: {
+                free?: number;
+                held?: number;
+                booked?: number;
+                offline?: number;
+            };
+            /** @description Confirmed revenue by check-in week, oldest first, last 6 weeks */
+            weeklyRevenue?: {
+                /** Format: date */
+                weekStart?: string;
+                amount?: number;
+            }[];
         };
         MerchantPropertySummary: {
             id?: string;
@@ -1363,10 +2262,16 @@ export interface components {
             subcity?: string;
             priceFrom?: number;
             /** @enum {string} */
-            listingStatus?: "draft" | "pending" | "live";
+            listingStatus?: "draft" | "pending" | "live" | "changes_requested";
             roomCount?: number;
             submittedForReview?: boolean;
             isApproved?: boolean;
+            /** Format: date-time */
+            submittedAt?: string;
+            /** @description Changes the admin asked for before the listing can go live */
+            reviewNote?: string;
+            ownerName?: string;
+            ownerEmail?: string;
         };
         MerchantPropertyInput: {
             name: string;
@@ -1388,10 +2293,36 @@ export interface components {
             images?: string[];
             floorPlans?: components["schemas"]["FloorPlan"][];
             rooms?: components["schemas"]["RoomStatus"][];
+            draft?: components["schemas"]["FloorPlanDraft"];
+            /** @description Listing review trail (submissions, approvals, send-backs), oldest first */
+            history?: components["schemas"]["ReviewEvent"][];
+            /** Format: date-time */
+            reviewedAt?: string;
+            /**
+             * @description A live listing is edited through a draft version. The live map keeps serving guests until an administrator approves the draft.
+             * @enum {string}
+             */
+            draftStatus?: "none" | "editing" | "pending" | "changes_requested";
+        };
+        FloorPlanDraft: components["schemas"]["FloorPlanUpsertRequest"] & {
+            /** @description The version number this draft will publish as. */
+            version?: number;
+            /** Format: date-time */
+            savedAt?: string;
         };
         FloorPlanUpsertRequest: {
             planName?: string;
+            /**
+             * @description Omit to keep the stored scene. svgContent may be an empty SVG when scene is isometric.
+             * @enum {string}
+             */
+            scene?: "svg" | "isometric";
+            width?: number;
+            depth?: number;
             svgContent: string;
+            floors?: string[];
+            areas?: components["schemas"]["FloorArea"][];
+            features?: components["schemas"]["FloorFeature"][];
             rooms: {
                 zoneId: string;
                 name: string;
@@ -1399,6 +2330,7 @@ export interface components {
                 price: number;
                 amenities?: string[];
                 isActive?: boolean;
+                layout?: components["schemas"]["TableLayout"];
             }[];
         };
         MerchantBookingRow: {
@@ -1424,11 +2356,24 @@ export interface components {
             tradeName?: string;
             subcity?: string;
             category?: string;
-            status?: string;
+            /** @enum {string} */
+            status?: "pending" | "approved" | "rejected";
             /** Format: date-time */
             submittedAt?: string;
+            /** Format: date-time */
+            reviewedAt?: string;
+            reviewNote?: string;
+            email?: string;
+            fullName?: string;
+            phone?: string;
+            roomCount?: number;
+            documentCount?: number;
             /** @enum {string} */
             riskLevel?: "low" | "new" | "flagged";
+        };
+        AdminVerificationDetail: components["schemas"]["AdminVerificationRow"] & {
+            application?: components["schemas"]["MerchantApplication"];
+            history?: components["schemas"]["ReviewEvent"][];
         };
     };
     responses: never;

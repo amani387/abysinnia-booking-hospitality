@@ -22,12 +22,14 @@ export function MerchantGate({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!authReady || !merchantReady) return;
 
-    if (!isLoggedIn && !isPublic) {
+    // The application needs an account too (uploads and the submission are tied to it).
+    if (!isLoggedIn) {
       router.replace(`/${locale}/login?portal=merchant`);
       return;
     }
 
-    if ((status === 'none' || status === 'rejected') && !isPublic && !isPendingPage) {
+    // A rejected merchant goes back to the application (with the reason), even from the status page.
+    if ((status === 'none' || status === 'rejected') && !isPublic) {
       router.replace(`/${locale}/merchant/apply`);
       return;
     }
@@ -37,8 +39,9 @@ export function MerchantGate({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    if (status === 'approved' && isPendingPage) {
-      router.replace(`/${locale}/merchant`);
+    // Approval lands on the welcome page (from the status page, or a stale link to the application).
+    if (status === 'approved' && (isPendingPage || isPublic)) {
+      router.replace(`/${locale}/merchant/welcome`);
     }
   }, [authReady, merchantReady, isLoggedIn, status, isPublic, isPendingPage, locale, router]);
 

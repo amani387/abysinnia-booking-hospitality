@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Validate OpenAPI spec
+        run: npm run spec:validate
+      - name: Generated types are up to date
+        run: |
+          npm run spec:generate
+          git diff --exit-code packages/api-types/src/generated.ts
+      - run: npm run build -w @ethiopia-booking/api-types
+      - name: Type-check API
+        run: npm run typecheck -w @ethiopia-booking/api
+      - name: Unit tests
+        run: npm test -w @ethiopia-booking/api
+      - name: Type-check web
+        run: npx tsc --noEmit -p apps/web

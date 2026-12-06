@@ -1,0 +1,138 @@
+/* Merchant "nothing here yet" cards (My Properties, empty floor map). */
+.mp-empty {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+.mp-empty__card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border: 1px solid #ece0d9;
+  border-radius: 12px;
+  background: #fff;
+  color: #1e1b19;
+}
+.mp-empty__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+.mp-empty__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #fdeee6;
+  color: #903f00;
+}
+.mp-empty__icon .msi {
+  font-size: 24px;
+}
+.mp-empty__tag {
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #f4ece8;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #564338;
+}
+.mp-empty__card h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+.mp-empty__card p {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #564338;
+}
+.mp-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid #ece0d9;
+}
+.mp-empty__card > p + .mp-empty__actions {
+  margin-top: 22px;
+}
+.mp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid #b45309;
+  border-radius: 6px;
+  background: #b45309;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.mp-btn:hover {
+  background: #9a4708;
+}
+.mp-btn--ghost {
+  border-color: #ddc1b3;
+  background: #fff;
+  color: #1e1b19;
+}
+.mp-btn--ghost:hover {
+  background: #faf2ee;
+}
+.mp-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px solid #ece0d9;
+  border-radius: 12px;
+  background: #f4ece8;
+  color: #1e1b19;
+}
+.mp-strip__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #c9f5d4;
+  color: #0d6b35;
+}
+.mp-strip strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.mp-strip small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: #564338;
+}
+.mp-strip > span:last-child {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 500;
+  color: #564338;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .mp-empty {
+    grid-template-columns: 1fr;
+  }
+  .mp-strip > span:last-child {
+    display: none;
+  }
+}
+

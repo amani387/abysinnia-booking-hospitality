@@ -1,23 +1,47 @@
 'use client';
 
-import type { BookingDetail, CancellationResponse } from '@ethiopia-booking/api-types';
-import { useTranslations } from 'next-intl';
+import type { BookingDetail } from '@ethiopia-booking/api-types';
 import Link from 'next/link';
-import { useParams, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { SiteFooter } from '@/components/SiteFooter';
-import { SiteHeader } from '@/components/SiteHeader';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { Suspense, useEffect, useState } from 'react';
+import { GuestChrome } from '@/components/GuestChrome';
+import { EmptyState, Icon, PriceRows, VerifiedBadge } from '@/components/guest/ui';
 import { api, getToken } from '@/lib/api-client';
+import { useAuth } from '@/lib/auth';
+import { formatEthiopian } from '@/lib/ethiopianDate';
+import { bookingRef, clockTime, directionsUrl, etb, formatDate, freeCancellationUntil } from '@/lib/guestFormat';
 
 export default function BookingDetailPage() {
-  const t = useTranslations('bookings');
+  return (
+    <Suspense
+      fallback={
+        <GuestChrome>
+          <div className="g-wrap g-confirm">
+            <div className="g-skel" style={{ height: 360 }} />
+          </div>
+        </GuestChrome>
+      }
+    >
+      <BookingDetailContent />
+    </Suspense>
+  );
+}
+
+function BookingDetailContent() {
+  const t = useTranslations('guest.booking');
+  const tv = useTranslations('guest.venue');
+  const tc = useTranslations('guest.checkout');
   const { locale, bookingId } = useParams<{ locale: string; bookingId: string }>();
+  const isNew = useSearchParams().get('new') === '1';
   const router = useRouter();
+  const { email } = useAuth();
   const [booking, setBooking] = useState<BookingDetail | null>(null);
-  const [cancelResult, setCancelResult] = useState<CancellationResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [missing, setMissing] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+  const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const token = getToken();
@@ -25,26 +49,21 @@ export default function BookingDetailPage() {
       router.replace(`/${locale}/login`);
       return;
     }
-
     api
       .getBooking(bookingId, token)
       .then(setBooking)
-      .catch(() => setError('Booking not found'))
-      .finally(() => setLoading(false));
+      .catch(() => setMissing(true));
   }, [bookingId, locale, router]);
 
-  async function handleCancel() {
+  async function cancel() {
     const token = getToken();
-    if (!token || !bookingId) return;
-    if (!window.confirm(t('cancelConfirm'))) return;
-
+    if (!token || !bookingId || !window.confirm(t('cancelConfirm'))) return;
     setCancelling(true);
     setError('');
     try {
       const result = await api.cancelBooking(bookingId, token);
-      setCancelResult(result);
-      const updated = await api.getBooking(bookingId, token);
-      setBooking(updated);
+      setNotice(t('refund', { amount: etb(result.refundAmount) }));
+      setBooking(await api.getBooking(bookingId, token));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Cancellation failed');
     } finally {
@@ -52,101 +71,223 @@ export default function BookingDetailPage() {
     }
   }
 
-  if (loading) {
+  function copyRef() {
+    void navigator.clipboard?.writeText(bookingRef(bookingId)).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    });
+  }
+
+  if (missing) {
     return (
-      <div className="page">
-        <SiteHeader />
-        <main className="section container">
-          <div className="skeleton" style={{ height: 200, borderRadius: 'var(--radius-lg)' }} />
-        </main>
-      </div>
+      <GuestChrome>
+        <div className="g-wrap g-confirm">
+          <EmptyState
+            icon="search_off"
+            title={t('notFound')}
+            action={
+              <Link href={`/${locale}/bookings`} className="g-btn">
+                {t('myBookings')}
+              </Link>
+            }
+          />
+        </div>
+      </GuestChrome>
     );
   }
 
   if (!booking) {
     return (
-      <div className="page">
-        <SiteHeader />
-        <main className="section container">
-          <div className="alert alert--error">{error || 'Not found'}</div>
-          <Link href={`/${locale}/bookings`} className="back-link mt-2">
-            ← {t('title')}
-          </Link>
-        </main>
-      </div>
+      <GuestChrome>
+        <div className="g-wrap g-confirm">
+          <div className="g-skel" style={{ height: 120, marginBottom: 20 }} />
+          <div className="g-skel" style={{ height: 300 }} />
+        </div>
+      </GuestChrome>
     );
   }
 
-  const canCancel = booking.status === 'confirmed';
+  const kind = booking.category === 'dine' ? 'dine' : 'stay';
+  const checkIn = booking.checkIn ?? '';
+  const checkOut = booking.checkOut ?? checkIn;
+  const cancelled = booking.status === 'cancelled';
+  const finished = !cancelled && Date.parse(checkOut) < Date.now();
+  const started = Date.parse(checkIn) <= Date.now();
+  const freeUntil = freeCancellationUntil(checkIn, booking.cancellationPolicy);
+  const methodName = booking.paymentMethod ? tc(`methods.${booking.paymentMethod}` as 'methods.telebirr') : '';
+  const place = [booking.subcity, booking.specificArea].filter(Boolean).join(', ');
+
+  const title = cancelled ? t('cancelledTitle') : finished ? t('pastTitle') : isNew ? t('confirmed') : t('detail');
+  const icon = cancelled ? 'event_busy' : finished ? 'task_alt' : 'check_circle';
 
   return (
-    <div className="page">
-      <SiteHeader />
-      <main className="section">
-        <div className="container container--narrow">
-          <Link href={`/${locale}/bookings`} className="back-link">
-            ← {t('title')}
-          </Link>
-
-          <div className="card mt-2" style={{ padding: '1.75rem' }}>
-            <p className="section-label">{t('detail')}</p>
-            <h1 className="page-title" style={{ fontSize: '1.5rem' }}>
-              {booking.propertyName}
-            </h1>
-            <p className="text-muted">{booking.roomName}</p>
-
-            <dl className="detail-list mt-2">
-              <div className="detail-list__row">
-                <dt>{t('checkIn')}</dt>
-                <dd>{booking.checkIn ? new Date(booking.checkIn).toLocaleString(locale) : '—'}</dd>
-              </div>
-              {'checkOut' in booking && (booking as { checkOut?: string }).checkOut && (
-                <div className="detail-list__row">
-                  <dt>{t('checkOut')}</dt>
-                  <dd>{new Date((booking as { checkOut: string }).checkOut).toLocaleString(locale)}</dd>
-                </div>
-              )}
-              <div className="detail-list__row">
-                <dt>{t('status')}</dt>
-                <dd>
-                  <span className={`badge badge--status badge--${booking.status}`}>{booking.status}</span>
-                </dd>
-              </div>
-              <div className="detail-list__row">
-                <dt>{t('payment')}</dt>
-                <dd>{booking.paymentStatus}</dd>
-              </div>
-              {booking.refundStatus && booking.refundStatus !== 'none' && (
-                <div className="detail-list__row">
-                  <dt>{t('refund')}</dt>
-                  <dd>{booking.refundStatus}</dd>
-                </div>
-              )}
-            </dl>
-
-            {cancelResult && (
-              <div className="alert alert--success mt-2">
-                {t('cancelledMessage', { amount: (cancelResult.refundAmount ?? 0).toLocaleString() })}
-              </div>
-            )}
-
-            {error && <div className="alert alert--error mt-2">{error}</div>}
-
-            {canCancel && (
-              <button
-                type="button"
-                className="btn btn--ghost btn--block mt-2"
-                onClick={handleCancel}
-                disabled={cancelling}
-                style={{ borderColor: 'rgba(196, 92, 92, 0.4)', color: '#e8a0a0' }}
-              >
-                {cancelling ? t('cancelling') : t('cancel')}
-              </button>
-            )}
+    <GuestChrome>
+      <div className="g-wrap g-confirm">
+        <div className="g-confirm__hero">
+          <span className={`g-confirm__icon${cancelled || finished ? ' g-confirm__icon--muted' : ''}`}>
+            <Icon name={icon} />
+          </span>
+          <h1>{title}</h1>
+          {isNew && !cancelled && email && <p>{t('savedTo', { email })}</p>}
+          <div className="g-ref">
+            {t('ref')} <strong>{bookingRef(booking.bookingId)}</strong>
+            <button type="button" onClick={copyRef} aria-label={t('copy')} title={copied ? t('copied') : t('copy')}>
+              <Icon name={copied ? 'check' : 'content_copy'} />
+            </button>
           </div>
         </div>
-      </main>
-      <SiteFooter />
-    </div>
+
+        {notice && (
+          <p className="g-alert g-alert--ok" style={{ marginBottom: 20 }}>
+            <Icon name="check_circle" />
+            {notice}
+          </p>
+        )}
+        {error && (
+          <p className="g-alert g-alert--error" role="alert" style={{ marginBottom: 20 }}>
+            <Icon name="error" />
+            {error}
+          </p>
+        )}
+
+        <div className="g-confirm__grid">
+          <section className="g-card g-card__body">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <h2 style={{ fontSize: 20, fontWeight: 600 }}>
+                {booking.propertyId ? (
+                  <Link href={`/${locale}/properties/${booking.propertyId}`}>{booking.propertyName}</Link>
+                ) : (
+                  booking.propertyName
+                )}
+              </h2>
+              <VerifiedBadge label={tv('verified')} />
+            </div>
+            {place && (
+              <p style={{ display: 'flex', gap: 6, alignItems: 'center', color: 'var(--g-muted)', marginTop: 4 }}>
+                <Icon name="location_on" />
+                {place}, Addis Ababa
+              </p>
+            )}
+            <hr className="g-divider" />
+            <p className="g-kicker">{t('reserved', { kind })}</p>
+            <p style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 6, fontWeight: 500, fontSize: 15 }}>
+              <Icon name={kind === 'stay' ? 'bed' : 'table_restaurant'} />
+              {booking.roomName}
+              {booking.area && !booking.roomName?.startsWith(booking.area) ? ` · ${booking.area}` : ''}
+              {booking.roomCapacity ? ` · ${t('sleeps', { count: booking.roomCapacity })}` : ''}
+            </p>
+            <hr className="g-divider" />
+            <div className="g-tiles" style={kind === 'dine' ? { gridTemplateColumns: '1fr' } : undefined}>
+              <div className="g-tile">
+                <small>
+                  <Icon name="login" />
+                  {kind === 'stay' ? t('checkIn') : t('reservation')}
+                </small>
+                <strong>{formatDate(checkIn, locale)}</strong>
+                <span>
+                  {formatEthiopian(checkIn.slice(0, 10), locale)} · {clockTime(checkIn)}
+                </span>
+              </div>
+              {kind === 'stay' && (
+                <div className="g-tile">
+                  <small>
+                    <Icon name="logout" />
+                    {t('checkOut')}
+                  </small>
+                  <strong>{formatDate(checkOut, locale)}</strong>
+                  <span>
+                    {formatEthiopian(checkOut.slice(0, 10), locale)} · {clockTime(checkOut)}
+                  </span>
+                </div>
+              )}
+            </div>
+          </section>
+
+          <section className="g-card g-card__body">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+              <h2 style={{ fontSize: 18, fontWeight: 600 }}>{t('receipt')}</h2>
+              {cancelled ? (
+                <span className="g-pill g-pill--muted">{t('status.cancelled')}</span>
+              ) : (
+                <span className="g-pill g-pill--ok">
+                  <Icon name="check_circle" />
+                  {methodName ? t('paidVia', { method: methodName }) : t('paid')}
+                </span>
+              )}
+            </div>
+            {booking.breakdown ? (
+              <PriceRows
+                price={{
+                  units: booking.breakdown.units ?? 1,
+                  subtotal: booking.breakdown.subtotal ?? 0,
+                  serviceFee: booking.breakdown.serviceFee ?? 0,
+                  vat: booking.breakdown.vat ?? 0,
+                  total: booking.amount ?? booking.breakdown.total ?? 0,
+                }}
+                line={
+                  kind === 'stay'
+                    ? `${booking.roomName} (${tc('nights', { count: booking.breakdown.units ?? 1 })})`
+                    : booking.roomName ?? ''
+                }
+                totalLabel={methodName ? t('paidVia', { method: methodName }) : t('paid')}
+              />
+            ) : (
+              <div className="g-price">
+                <div className="g-price__row g-price__row--total" style={{ marginTop: 0, borderTop: 0, paddingTop: 0 }}>
+                  <span>{t('paid')}</span>
+                  <span>{etb(booking.amount)}</span>
+                </div>
+              </div>
+            )}
+            {!cancelled && (
+              <p className="g-hint" style={{ display: 'flex', gap: 6, alignItems: 'flex-start', marginTop: 14 }}>
+                <Icon name="info" />
+                {freeUntil
+                  ? t('freeUntil', {
+                      date: freeUntil.toLocaleString(locale === 'am' ? 'am-ET' : 'en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        timeZone: 'UTC',
+                      }),
+                    })
+                  : t('noRefund')}
+              </p>
+            )}
+          </section>
+        </div>
+
+        <div className="g-actions">
+          <a
+            className="g-btn g-btn--ghost"
+            href={directionsUrl(booking.propertyName, booking.subcity, booking.lat, booking.lng)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Icon name="directions" />
+            {t('directions')}
+          </a>
+          <button type="button" className="g-btn g-btn--ghost" onClick={() => window.print()}>
+            <Icon name="download" />
+            {t('download')}
+          </button>
+          {!cancelled && !started && (
+            <button type="button" className="g-btn g-btn--danger" onClick={() => void cancel()} disabled={cancelling}>
+              {cancelling ? t('cancelling') : t('cancel')}
+            </button>
+          )}
+          <div className="g-actions__right">
+            <Link href={`/${locale}`} className="g-btn g-btn--link">
+              {t('home')}
+            </Link>
+            <Link href={`/${locale}/bookings`} className="g-btn">
+              {t('myBookings')}
+              <Icon name="arrow_forward" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </GuestChrome>
   );
 }

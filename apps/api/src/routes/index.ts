@@ -2,25 +2,83 @@ import { Router } from 'express';
 import { param } from '../lib/params.js';
 import type { RegisterRequest } from '@ethiopia-booking/api-types';
 import { requireAuth } from '../middleware/auth.js';
+import { rateLimit } from '../middleware/rateLimit.js';
+import * as authService from '../services/authService.js';
 import * as bookingService from '../services/bookingService.js';
 import * as merchantService from '../services/merchantService.js';
+import * as reviewService from '../services/reviewService.js';
 
 export const apiRouter = Router();
 
-apiRouter.post('/v1/auth/register', async (req, res, next) => {
+const authLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 30, message: 'Too many attempts. Try again in a few minutes.' });
+
+apiRouter.post('/v1/auth/register', authLimit, async (req, res, next) => {
   try {
-    const result = await bookingService.registerUser(req.body as RegisterRequest);
+    const result = await authService.register(req.body as RegisterRequest);
     res.status(201).json(result);
   } catch (err) {
     next(err);
   }
 });
 
-apiRouter.post('/v1/auth/login', async (req, res, next) => {
+apiRouter.post('/v1/auth/refresh', authLimit, async (req, res, next) => {
   try {
-    const { email, password } = req.body as { email: string; password: string };
-    const result = await bookingService.loginUser(email, password);
-    res.json(result);
+    const { refreshToken } = req.body as { refreshToken: string };
+    res.json(await bookingService.refreshSession(refreshToken));
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.post('/v1/auth/login', authLimit, async (req, res, next) => {
+  try {
+    const { email, password, portal } = req.body as { email: string; password: string; portal?: string };
+    res.json(await authService.login(email, password, portal));
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.post('/v1/auth/mfa/verify', authLimit, async (req, res, next) => {
+  try {
+    const { challengeId, code } = req.body as { challengeId: string; code: string };
+    res.json(await authService.verifyMfa(challengeId, code));
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.post('/v1/auth/verify-email', authLimit, async (req, res, next) => {
+  try {
+    const { email, code } = req.body as { email: string; code: string };
+    res.json(await authService.verifyEmail(email, code));
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.post('/v1/auth/verify-email/resend', authLimit, async (req, res, next) => {
+  try {
+    res.json(await authService.resendVerification((req.body as { email: string }).email));
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.post('/v1/auth/password/forgot', authLimit, async (req, res, next) => {
+  try {
+    const { email, locale } = req.body as { email: string; locale?: string };
+    res.status(202).json(await authService.forgotPassword(email, locale));
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.post('/v1/auth/password/reset', authLimit, async (req, res, next) => {
+  try {
+    const { token, password } = req.body as { token: string; password: string };
+    await authService.resetPassword(token, password);
+    res.status(204).end();
   } catch (err) {
     next(err);
   }
@@ -37,7 +95,17 @@ apiRouter.get('/v1/auth/me', requireAuth, async (req, res, next) => {
 
 apiRouter.post('/v1/merchant/apply', requireAuth, async (req, res, next) => {
   try {
-    const result = await merchantService.applyMerchant(req.user!.id, req.body);
+    await authService.assertEmailVerified(req.user!.id);
+    const result = await reviewService.applyMerchant(req.user!.id, req.body);
+    res.status(201).json(result);
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.post('/v1/merchant/documents', requireAuth, async (req, res, next) => {
+  try {
+    const result = await reviewService.uploadMerchantDocument(req.user!.id, req.body);
     res.status(201).json(result);
   } catch (err) {
     next(err);
@@ -46,7 +114,7 @@ apiRouter.post('/v1/merchant/apply', requireAuth, async (req, res, next) => {
 
 apiRouter.get('/v1/merchant/verification', requireAuth, async (req, res, next) => {
   try {
-    const result = await merchantService.getVerificationForUser(req.user!.id);
+    const result = await reviewService.getVerificationForUser(req.user!.id);
     res.json(result);
   } catch (err) {
     next(err);
@@ -64,7 +132,7 @@ apiRouter.get('/v1/merchant/dashboard', requireAuth, async (req, res, next) => {
 
 apiRouter.get('/v1/merchant/properties', requireAuth, async (req, res, next) => {
   try {
-    const filter = req.query.filter as 'all' | 'live' | 'draft' | 'pending' | undefined;
+    const filter = req.query.filter as Parameters<typeof merchantService.listMerchantProperties>[1];
     const result = await merchantService.listMerchantProperties(req.user!.id, filter);
     res.json(result);
   } catch (err) {
@@ -121,6 +189,14 @@ apiRouter.put('/v1/merchant/properties/:propertyId/floor-plan', requireAuth, asy
   }
 });
 
+apiRouter.delete('/v1/merchant/properties/:propertyId/floor-plan/draft', requireAuth, async (req, res, next) => {
+  try {
+    res.json(await merchantService.discardFloorPlanDraft(req.user!.id, param(req.params.propertyId)));
+  } catch (err) {
+    next(err);
+  }
+});
+
 apiRouter.get('/v1/merchant/bookings', requireAuth, async (req, res, next) => {
   try {
     const status = req.query.status as 'upcoming' | 'today' | 'past' | 'cancelled' | undefined;
@@ -132,11 +208,26 @@ apiRouter.get('/v1/merchant/bookings', requireAuth, async (req, res, next) => {
   }
 });
 
+apiRouter.get('/v1/admin/summary', requireAuth, async (req, res, next) => {
+  try {
+    res.json(await reviewService.getAdminSummary(req.user!.id));
+  } catch (err) {
+    next(err);
+  }
+});
+
 apiRouter.get('/v1/admin/verifications', requireAuth, async (req, res, next) => {
   try {
-    const status = (req.query.status as 'pending' | 'approved' | 'rejected') ?? 'pending';
-    const result = await merchantService.listAdminVerifications(req.user!.id, status);
-    res.json(result);
+    const status = (req.query.status as Parameters<typeof reviewService.listAdminVerifications>[1]) ?? 'pending';
+    res.json(await reviewService.listAdminVerifications(req.user!.id, status));
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.get('/v1/admin/verifications/:verificationId', requireAuth, async (req, res, next) => {
+  try {
+    res.json(await reviewService.getAdminVerification(req.user!.id, param(req.params.verificationId)));
   } catch (err) {
     next(err);
   }
@@ -144,8 +235,8 @@ apiRouter.get('/v1/admin/verifications', requireAuth, async (req, res, next) => 
 
 apiRouter.post('/v1/admin/verifications/:verificationId/approve', requireAuth, async (req, res, next) => {
   try {
-    const result = await merchantService.approveVerification(req.user!.id, param(req.params.verificationId));
-    res.json(result);
+    const { note } = (req.body ?? {}) as { note?: string };
+    res.json(await reviewService.approveVerification(req.user!.id, param(req.params.verificationId), note));
   } catch (err) {
     next(err);
   }
@@ -153,9 +244,10 @@ apiRouter.post('/v1/admin/verifications/:verificationId/approve', requireAuth, a
 
 apiRouter.post('/v1/admin/verifications/:verificationId/reject', requireAuth, async (req, res, next) => {
   try {
-    const { reason } = req.body as { reason?: string };
-    const result = await merchantService.rejectVerification(req.user!.id, param(req.params.verificationId), reason);
-    res.json(result);
+    const { reason, flaggedDocuments } = req.body as { reason: string; flaggedDocuments?: unknown };
+    res.json(
+      await reviewService.rejectVerification(req.user!.id, param(req.params.verificationId), reason, flaggedDocuments),
+    );
   } catch (err) {
     next(err);
   }
@@ -163,8 +255,16 @@ apiRouter.post('/v1/admin/verifications/:verificationId/reject', requireAuth, as
 
 apiRouter.get('/v1/admin/properties', requireAuth, async (req, res, next) => {
   try {
-    const result = await merchantService.listPendingProperties(req.user!.id);
-    res.json(result);
+    const status = (req.query.status as Parameters<typeof reviewService.listAdminProperties>[1]) ?? 'pending';
+    res.json(await reviewService.listAdminProperties(req.user!.id, status));
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.get('/v1/admin/properties/:propertyId', requireAuth, async (req, res, next) => {
+  try {
+    res.json(await reviewService.getAdminProperty(req.user!.id, param(req.params.propertyId)));
   } catch (err) {
     next(err);
   }
@@ -172,8 +272,17 @@ apiRouter.get('/v1/admin/properties', requireAuth, async (req, res, next) => {
 
 apiRouter.post('/v1/admin/properties/:propertyId/approve', requireAuth, async (req, res, next) => {
   try {
-    const result = await merchantService.approveProperty(req.user!.id, param(req.params.propertyId));
-    res.json(result);
+    const { note } = (req.body ?? {}) as { note?: string };
+    res.json(await reviewService.approveProperty(req.user!.id, param(req.params.propertyId), note));
+  } catch (err) {
+    next(err);
+  }
+});
+
+apiRouter.post('/v1/admin/properties/:propertyId/reject', requireAuth, async (req, res, next) => {
+  try {
+    const { reason } = req.body as { reason: string };
+    res.json(await reviewService.rejectProperty(req.user!.id, param(req.params.propertyId), reason));
   } catch (err) {
     next(err);
   }
@@ -208,6 +317,7 @@ apiRouter.get('/v1/properties/:propertyId', async (req, res, next) => {
 
 apiRouter.post('/v1/bookings/lock', requireAuth, async (req, res, next) => {
   try {
+    await authService.assertEmailVerified(req.user!.id);
     const result = await bookingService.createLock(req.user!.id, req.body);
     res.json(result);
   } catch (err) {

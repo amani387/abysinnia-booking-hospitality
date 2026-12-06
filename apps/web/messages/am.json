@@ -36,13 +36,284 @@
     "createAccount": "መለያ ፍጠር",
     "loginSubtitle": "የኢትዮጵያ ቀዳሚ hospitality መግቢያ ይድረሱ።",
     "registerSubtitle": "ሆቴሎችን እና ሬስቶራንቶችን ለመዘዝ መለያ ይፍጠሩ።",
+    "registerMerchantSubtitle": "የአጋር መለያ ይፍጠሩ፣ ከዚያ ስለ ንግድዎ ይንገሩን። እያንዳንዱን ማመልከቻ እንገመግማለን።",
     "hasAccount": "መለያ አለዎት?",
     "noAccount": "መለያ የለዎትም?",
     "guest": "እንግዳ",
     "merchant": "ነጋዴ",
     "orContinueWith": "ወይም በ",
     "signInAs": "እንደ {role} ግባ",
-    "merchantComingSoon": "የነጋዴ ምዝገባ በскоре ይመጣል።"
+    "merchantComingSoon": "የነጋዴ ምዝገባ በскоре ይመጣል።",
+    "ui": {
+      "hide": "የይለፍ ቃል ደብቅ",
+      "show": "የይለፍ ቃል አሳይ",
+      "weakLead": "ደካማ የይለፍ ቃል — እባክዎ ከታች ያሉትን መስፈርቶች ያሟሉ።",
+      "fairLead": "ሊደርሱ ነው — ሁሉንም መስፈርቶች ያሟሉ።",
+      "strongLead": "የይለፍ ቃል ጥንካሬ",
+      "level0": "",
+      "level1": "ደካማ",
+      "level2": "መካከለኛ",
+      "level3": "ጥሩ",
+      "level4": "ጠንካራ",
+      "rule": {
+        "length": "8+ ቁምፊዎች",
+        "upper": "1 ትልቅ ፊደል",
+        "number": "1 ቁጥር"
+      }
+    },
+    "signIn": {
+      "quote": "“በአዲስ አበባ እንግዳ ተቀባይነት በሞቀ ማዕድና በተጠበቀ ቃል ይጀምራል።”",
+      "quoteBy": "በቦሌ፣ ካዛንቺስ እና ፒያሳ ማረፊያና ምግብ",
+      "point1": "የተረጋገጡ ቦታዎች",
+      "point2": "የቀጥታ የወለል ካርታዎች",
+      "point3": "ፈጣን የብር ክፍያዎች",
+      "title": "እንኳን ደህና መጡ",
+      "subtitle": "ቦታ ማስያዣዎችዎን ወይም ንብረቶችዎን ለማስተዳደር ይግቡ",
+      "expiredTitle": "ክፍለ ጊዜው አልፏል",
+      "expiredBody": "ለደህንነትዎ ወጥተዋል፤ ቦታ ማስያዝዎን ለመቀጠል ይግቡ።",
+      "roleLabel": "የመለያ አይነት",
+      "guest": "እንግዳ",
+      "merchant": "ነጋዴ",
+      "guestHint": "ማረፊያና ጠረጴዛዎችን ይያዙ፣ ቦታ ማስያዣዎችዎን ያስተዳድሩ።",
+      "merchantHint": "ንብረቶችዎን፣ የወለል ካርታዎችዎን እና ቦታ ማስያዣዎችዎን ያስተዳድሩ።",
+      "roleRedirectTitle": "ወደ ትክክለኛው ፖርታል",
+      "roleRedirect": "ይህ የነጋዴ መለያ ነው፤ ወደ ነጋዴ ፖርታል እየወሰድንዎት ነው።",
+      "invalidTitle": "የተሳሳተ መረጃ",
+      "invalid": "ኢሜል ወይም የይለፍ ቃል ተሳስቷል። እባክዎ ያረጋግጡና እንደገና ይሞክሩ።",
+      "invalidLeft": "ኢሜል ወይም የይለፍ ቃል ተሳስቷል። መለያው ለ15 ደቂቃ ከመቆለፉ በፊት {count} ሙከራ ቀርቷል።",
+      "unverifiedTitle": "ኢሜል አልተረጋገጠም",
+      "unverified": "እባክዎ ከመግባትዎ በፊት ኢሜልዎን ያረጋግጡ።",
+      "resend": "ኮድ እንደገና ላክ",
+      "lockedTitle": "በጣም ብዙ ሙከራዎች",
+      "locked": "መለያው ለ<b>{time}</b> ተቆልፏል። ከ15 ደቂቃ በኋላ እንደገና ይሞክሩ።",
+      "suspendedTitle": "መለያው ታግዷል",
+      "suspended": "ይህ መለያ ታግዷል —",
+      "contactSupport": "ድጋፍ ያግኙ",
+      "email": "ኢሜል",
+      "password": "የይለፍ ቃል",
+      "passwordPlaceholder": "የይለፍ ቃልዎን ያስገቡ",
+      "remember": "አስታውሰኝ",
+      "forgot": "የይለፍ ቃል ረሱ?",
+      "signingIn": "በመግባት ላይ…",
+      "submit": "እንደ {role, select, merchant {ነጋዴ} other {እንግዳ}} ግባ",
+      "newHere": "አዲስ ነዎት?",
+      "create": "መለያ ይፍጠሩ",
+      "listProperty": "ንብረትዎን ይመዝግቡ",
+      "failed": "መግባት አልተሳካም። እንደገና ይሞክሩ።",
+      "rateLimited": "ከዚህ መሣሪያ በጣም ብዙ ሙከራዎች። ጥቂት ደቂቃዎች ጠብቀው ይሞክሩ።"
+    },
+    "admin": {
+      "title": "የአስተዳዳሪ ኮንሶል",
+      "invitedOnly": "ለተጋበዙ አስተዳዳሪዎች ብቻ",
+      "step1": "ደረጃ 1 — መረጃ",
+      "email": "የሥራ ኢሜል",
+      "password": "የይለፍ ቃል",
+      "step2": "ደረጃ 2 — የማረጋገጫ ኮድ",
+      "totp": "ባለ6 አሃዝ TOTP",
+      "codeLabel": "የማረጋገጫ ኮድ",
+      "codeHelp": "የማረጋገጫ ኮድዎን ለማየት የማረጋገጫ መተግበሪያዎን ይክፈቱ።",
+      "codeLater": "መለያዎ የማረጋገጫ መተግበሪያ የሚጠቀም ከሆነ ከይለፍ ቃሉ በኋላ ይጠየቃል።",
+      "checking": "በማረጋገጥ ላይ…",
+      "verify": "አረጋግጥ እና ግባ",
+      "continue": "ቀጥል",
+      "invalidTitle": "የተሳሳተ መረጃ",
+      "invalid": "ያስገቡት ኢሜል፣ የይለፍ ቃል ወይም የማረጋገጫ ኮድ ትክክል አይደለም።",
+      "notAdminTitle": "መዳረሻ ተገድቧል — ይህ መለያ የአስተዳዳሪ ፈቃድ የለውም",
+      "notAdmin": "ስህተት ነው ብለው ካመኑ የሥርዓት አስተዳዳሪዎን ያነጋግሩ።",
+      "suspendedTitle": "መለያው ታግዷል",
+      "suspended": "የሥርዓት አስተዳዳሪዎን ያነጋግሩ።",
+      "expiredTitle": "የመግቢያ ጊዜው አልፏል",
+      "expired": "አዲስ የማረጋገጫ ደረጃ ለማግኘት የይለፍ ቃልዎን እንደገና ያስገቡ።",
+      "lockedTitle": "በጣም ብዙ ሙከራዎች",
+      "locked": "መለያው ለ{time} ተቆልፏል።",
+      "failed": "መግባት አልተሳካም። እንደገና ይሞክሩ።"
+    },
+    "register": {
+      "roleLabel": "የመለያ አይነት",
+      "guest": "እንግዳ",
+      "merchant": "ነጋዴ",
+      "title": "መለያዎን ይፍጠሩ",
+      "subtitle": "ቦታ ማስያዣዎችዎን ለማስተዳደርና ተወዳጅ ቦታዎችዎን ለማስቀመጥ አቢሲኒያ ቡኪንግን ይቀላቀሉ።",
+      "fullName": "ሙሉ ስም",
+      "ownerName": "ሙሉ ስም (ባለቤት/ሥራ አስኪያጅ)",
+      "namePlaceholder": "አበበ ቢቂላ",
+      "ownerPlaceholder": "ለምሳሌ፣ ዳዊት በቀለ",
+      "email": "የኢሜል አድራሻ",
+      "workEmail": "የሥራ ኢሜል",
+      "phone": "ስልክ ቁጥር",
+      "optional": "(አማራጭ)",
+      "phoneWhy": "ለቦታ ማስያዣ የኤስኤምኤስ መልእክቶች",
+      "password": "የይለፍ ቃል",
+      "passwordMin": "ቢያንስ 8 ቁምፊዎች",
+      "passwordHelp": "8+ ቁምፊዎች፣ አንድ ትልቅ ፊደልና አንድ ቁጥር ይጠቀሙ",
+      "confirm": "የይለፍ ቃል ያረጋግጡ",
+      "confirmPlaceholder": "የይለፍ ቃልዎን እንደገና ያስገቡ",
+      "language": "የሚመርጡት ቋንቋ",
+      "terms": "<terms>የአገልግሎት ውሉን</terms> እና <privacy>የግላዊነት ፖሊሲውን</privacy> እቀበላለሁ",
+      "merchantTerms": "<a>የነጋዴ ውሉን</a> እቀበላለሁ እና የአዲስ አበባ የእንግዳ ተቀባይነት መመሪያዎችን አውቃለሁ።",
+      "submit": "መለያ ፍጠር",
+      "creating": "መለያ በመፍጠር ላይ…",
+      "haveAccount": "መለያ አለዎት?",
+      "signIn": "ይግቡ",
+      "signInInstead": "በምትኩ ይግቡ",
+      "alreadyPartner": "አጋር ነዎት?",
+      "quote": "“የአዲስ አበባን ምርጥ ማረፊያዎችና የምግብ ጠረጴዛዎች በፈጣን ማረጋገጫና ግልጽ የብር ዋጋ ይያዙ።”",
+      "quoteBy": "— በቦሌ፣ ካዛንቺስ እና ፒያሳ የተመረጡ ቦታዎች",
+      "points": {
+        "verified": {
+          "title": "የተረጋገጡ የሀገር ውስጥ ንብረቶች",
+          "body": "እያንዳንዱ ሆቴል፣ የእንግዳ ማረፊያ እና ምግብ ቤት ቀጥታ ከመሆኑ በፊት ይረጋገጣል።"
+        },
+        "pricing": {
+          "title": "ግልጽ የብር ዋጋ",
+          "body": "ከመያዝዎ በፊት የመነሻ ዋጋ፣ የአገልግሎት ክፍያ እና ተ.እ.ታ ዝርዝር።"
+        },
+        "holds": {
+          "title": "የቀጥታ ጠረጴዛና ክፍል መያዝ",
+          "body": "ቦታዎን ወዲያውኑ ይያዙ፣ መልእክቶች በኢትዮጵያ ስልክዎ ይደርሱዎታል።"
+        }
+      },
+      "mChip": "ለአዲስ አበባ እንግዳ ተቀባዮች",
+      "mTitle": "በአዲስ አበባ ያሉ እንግዶችን ይድረሱ",
+      "mBody": "የቀጥታ ክፍልና ጠረጴዛ ተገኝነትን ያስተዳድሩ፣ ፈጣን የሀገር ውስጥ ቦታ ማስያዣዎችን ይቀበሉ፣ እና ንግድዎን በልበ ሙሉነት ያሳድጉ።",
+      "mPoints": {
+        "floor": {
+          "title": "የቀጥታ የወለል ካርታ",
+          "body": "ነጻ፣ የተያዙና የተመዘገቡ ጠረጴዛዎችን ወይም ክፍሎችን ከማንኛውም መሣሪያ በቀጥታ ይከታተሉ።"
+        },
+        "payouts": {
+          "title": "ፈጣን የብር ክፍያዎች",
+          "body": "ወደ ሀገር ውስጥ ባንክዎ ቀጥተኛና አስተማማኝ ክፍያ ያለው ግልጽ የብር ዋጋ።"
+        },
+        "badge": {
+          "title": "የማረጋገጫ ምልክት",
+          "body": "በቦሌ፣ ቂርቆስ እና ከዚያም በላይ ካሉ ተጓዦችና እንግዶች ጋር ፈጣን እምነት ይገንቡ።"
+        }
+      },
+      "mTrusted": "በአዲስ አበባ ቦታዎች የታመነ",
+      "verified": "የተረጋገጠ",
+      "mFormTitle": "የነጋዴ መለያዎን ይፍጠሩ",
+      "mFormSub": "ሆቴልዎን፣ ፔንሲዮንዎን፣ ምግብ ቤትዎን ወይም ካፌዎን በደቂቃዎች ውስጥ መመዝገብ ይጀምሩ።",
+      "businessType": "የንግድ አይነት",
+      "selectType": "የንግድ አይነት ይምረጡ",
+      "types": {
+        "hotel": "ሆቴል",
+        "pension": "ፔንሲዮን / የእንግዳ ማረፊያ",
+        "restaurant": "ምግብ ቤት",
+        "cafe": "ካፌ",
+        "both": "ማረፊያና ምግብ ቤት"
+      },
+      "subcity": "ክፍለ ከተማ (አዲስ አበባ)",
+      "selectSubcity": "ክፍለ ከተማ ይምረጡ",
+      "mSubmit": "የነጋዴ መለያ ፍጠር",
+      "nextTitle": "ቀጥሎ የሚሆነው",
+      "current": "አሁን",
+      "next": {
+        "account": "መለያ ይፍጠሩ",
+        "details": "የንግድ ዝርዝርና ሰነዶች (ንግድ ፈቃድ፣ TIN፣ የባለቤት መታወቂያ)",
+        "review": "በ48 ሰዓት ውስጥ ግምገማ",
+        "live": "የወለል ካርታዎን ይስሩና ቀጥታ ይሁኑ"
+      },
+      "err": {
+        "fullName": "ሙሉ ስምዎን ያስገቡ።",
+        "email": "ትክክለኛ የኢሜል አድራሻ ያስገቡ።",
+        "phone": "በ9 ወይም በ7 የሚጀምር ትክክለኛ ባለ9 አሃዝ የኢትዮጵያ ስልክ ቁጥር ያስገቡ (ለምሳሌ፣ 91 234 5678)።",
+        "phoneRequired": "ለነጋዴ መለያ ስልክ ቁጥር ያስፈልጋል።",
+        "password": "ደካማ የይለፍ ቃል — እባክዎ ሁሉንም መስፈርቶች ያሟሉ።",
+        "confirm": "የይለፍ ቃሎቹ አይመሳሰሉም።",
+        "businessType": "የንግድ አይነትዎን ይምረጡ።",
+        "subcity": "ክፍለ ከተማዎን ይምረጡ።",
+        "terms": "ለመቀጠል እባክዎ ውሉን ይቀበሉ።",
+        "taken": "ይህ ኢሜል አስቀድሞ ተመዝግቧል",
+        "invalid": "አንዳንድ ዝርዝሮች ትክክል አይደሉም። ቅጹን ያረጋግጡና እንደገና ይሞክሩ።",
+        "failed": "መለያዎን መፍጠር አልቻልንም። እንደገና ይሞክሩ።"
+      }
+    },
+    "verify": {
+      "title": "ኢሜልዎን ይመልከቱ",
+      "lead": "ባለ6 አሃዝ ኮድ ወደ <b>{email}</b> ልከናል",
+      "codeLabel": "የማረጋገጫ ኮድ",
+      "verify": "አረጋግጥ",
+      "checking": "በማረጋገጥ ላይ…",
+      "wrong": "የተሳሳተ ኮድ። እባክዎ ያረጋግጡና እንደገና ይሞክሩ።",
+      "wrongLeft": "የተሳሳተ ኮድ። {count} ሙከራ ቀርቷል።",
+      "expiredTitle": "ይህ የማረጋገጫ ኮድ ጊዜው አልፏል።",
+      "resendNew": "አዲስ ኮድ ላክ",
+      "devTitle": "የሙከራ ሁነታ",
+      "dev": "የኢሜል አገልግሎት አልተዋቀረም። ኮድዎ {code} ነው።",
+      "resendIn": "ኮዱን በ<b>{time}</b> እንደገና ይላኩ",
+      "resend": "ኮድ እንደገና ላክ",
+      "change": "ኢሜል ቀይር",
+      "sent": "አዲስ ኮድ በመላክ ላይ ነው።",
+      "sendFailed": "ኮድ መላክ አልቻልንም። ትንሽ ቆይተው ይሞክሩ።",
+      "doneTitle": "ኢሜል ተረጋግጧል!",
+      "done": "ወደ ቀጣዩ ደረጃ በመሄድ ላይ…"
+    },
+    "recovery": {
+      "back": "ወደ መግቢያ ተመለስ",
+      "title": "መለያ መልሶ ማግኛ",
+      "lead": "የአቢሲኒያ ቡኪንግ መዳረሻዎን ያስመልሱ ወይም አዲስ የይለፍ ቃል ያዘጋጁ።",
+      "forgotTitle": "የይለፍ ቃል ረሱ",
+      "forgotLead": "የኢሜል አድራሻዎን ያስገቡ፤ ደህንነቱ የተጠበቀ የመቀየሪያ ማገናኛ እንልካለን።",
+      "email": "የኢሜል አድራሻ",
+      "send": "ማገናኛ ላክ",
+      "sending": "በመላክ ላይ…",
+      "sent": "በዚህ ኢሜል መለያ ካለ የመቀየሪያ ማገናኛ በመላክ ላይ ነው።",
+      "remembered": "አስታወሱት?",
+      "signIn": "ይግቡ",
+      "resetTitle": "የይለፍ ቃል ቀይር",
+      "resetLead": "ለመለያዎ ጠንካራ የይለፍ ቃል ይምረጡ።",
+      "newPassword": "አዲስ የይለፍ ቃል",
+      "confirm": "የይለፍ ቃል ያረጋግጡ",
+      "update": "የይለፍ ቃል አዘምን",
+      "updating": "በማዘመን ላይ…",
+      "updated": "የይለፍ ቃል ተዘምኗል፤ ይግቡ",
+      "weak": "ጠንካራ የይለፍ ቃል ይምረጡ፡ 8+ ቁምፊዎች፣ ትልቅ ፊደልና ቁጥር።",
+      "mismatch": "የይለፍ ቃሎቹ አይመሳሰሉም።",
+      "invalidTitle": "ማገናኛው ልክ አይደለም ወይም ጊዜው አልፏል",
+      "invalid": "ይህ የመቀየሪያ ማገናኛ ልክ አይደለም ወይም ጊዜው አልፏል።",
+      "requestNew": "አዲስ ማገናኛ ይጠይቁ"
+    },
+    "route": {
+      "eyebrow": "እንኳን ደህና መጡ",
+      "merchant": "ነጋዴ",
+      "browse": "ቦታዎችን ያስሱ",
+      "notStarted": {
+        "heading": "ንግድዎን እናዘጋጅ",
+        "lead": "የነጋዴ መለያዎ ዝግጁ ነው። እንግዶች እርስዎን ከመያዛቸው በፊት አንድ ደረጃ ቀርቷል።",
+        "chip": "ነጋዴ · አልተጀመረም",
+        "title": "የንግድዎን ዝግጅት ያጠናቅቁ",
+        "body": "የንብረት መገለጫዎን ያጠናቅቁ፣ የንግድ ፈቃድዎን ይጫኑ፣ እና ቦታ ማስያዣዎችን ለመቀበል የብር ክፍያ ዝርዝሮችን ያዘጋጁ።",
+        "action": "ማመልከቻ ጀምር"
+      },
+      "pending": {
+        "heading": "እናመሰግናለን — እየገመገምን ነው",
+        "lead": "ንግድዎ እንደተረጋገጠ እናሳውቅዎታለን።",
+        "chip": "በግምገማ ላይ",
+        "title": "ማመልከቻዎ በግምገማ ላይ ነው",
+        "body": "የገባው {date} · በአብዛኛው በ48 ሰዓት ውስጥ። ማረጋገጫው እንደተጠናቀቀ በኢሜልና በኤስኤምኤስ እናሳውቅዎታለን።",
+        "action": "ያስገቡትን ዝርዝር ይመልከቱ"
+      },
+      "returned": {
+        "heading": "ማመልከቻዎ ማስተካከያ ያስፈልገዋል",
+        "lead": "ገምጋሚው ማመልከቻዎን መልሷል። ከታች ያለውን አስተካክለው እንደገና ያስገቡ።",
+        "chip": "እርምጃ ያስፈልጋል",
+        "feedback": "የገምጋሚ አስተያየት",
+        "noNote": "መቀየር ያለበትን ለማየት ማመልከቻዎን ይክፈቱ።",
+        "action": "አስተካክልና እንደገና አስገባ"
+      },
+      "hold": {
+        "heading": "ቦታዎ አሁንም ተይዟል",
+        "lead": "ቦታ ይዘው ሳለ ወጥተዋል። ካቆሙበት ይቀጥሉ።",
+        "chip": "{time} ቀርቷል",
+        "who": "እንግዳ · የተያዘ ቦታ",
+        "title": "በ{room} ላይ ያለዎት መያዝ አሁንም ንቁ ነው",
+        "left": "{time} ቀርቷል",
+        "body": "በ{venue} የብር ዋጋዎን ለማስጠበቅ ቆጣሪው ከማለቁ በፊት ቦታ ማስያዝዎን ያጠናቅቁ።",
+        "action": "ወደ ክፍያ ቀጥል",
+        "later": "አሁን አይደለም"
+      }
+    }
   },
   "home": {
     "title": "በቀጣይነት የሚሰራ ካርታ ላይ ሆቴሎችንና ሬስቶራንቶችን ይዘዙ",
@@ -65,7 +336,15 @@
     "hotelsInArea": "{count} ሆቴሎች",
     "liveView": "ቀጥታ እይታ",
     "mapLabel": "የአዲስ አበባ ቀጣይ ካርታ",
-    "searchPrompt": "በቀጣይ ካርታ ላይ ፕሪሚየም ሆቴሎችን ለማግኘት ፈልግ።"
+    "searchPrompt": "በቀጣይ ካርታ ላይ ፕሪሚየም ሆቴሎችን ለማግኘት ፈልግ።",
+    "floorTitle": "ወለሉ ሶስት ቀለሞችን ይጠቀማል",
+    "floorFree": "ሰማያዊ ወንበሮች ባዶ ናቸው",
+    "floorTaken": "ቀይ ወንበሮች ተይዘዋል",
+    "floorSelected": "አረንጓዴ ምልክት የመረጡት ጠረጴዛ ነው",
+    "dineLead": "ቦሌ ኪችን",
+    "dineHint": "ጠረጴዛ ከመያዝዎ በፊት የምግብ ቤቱን ወለል ይመልከቱ።",
+    "openKitchen": "ወለሉን ክፈት",
+    "resultsTitle": "ቦታዎች"
   },
   "bookings": {
     "title": "የእኔ ቦokingዎች",
@@ -119,6 +398,15 @@
   "property": {
     "floorPlan": "ቀጣይ የወለል ካርታ",
     "floorPlanHint": "ዝርዝሮችን ለማየት እና ለመዘዝ በካርታ ላይ የሚገኝ ክፍል ይምረጡ።",
+    "back": "ፍለጋ",
+    "live": "ቀጥታ",
+    "seats": "{count} ወንበሮች",
+    "selectTable": "ባዶ ጠረጴዛ ይምረጡ",
+    "tapTable": "ለመያዝ ሰማያዊ ጠረጴዛ ይንኩ።",
+    "bookTable": "ይህን ጠረጴዛ ይያዙ",
+    "reserveWindow": "የቦታ ማስያዣ ጊዜ",
+    "loginToReserve": "ጠረጴዛውን ለመያዝ ይግቡ",
+    "locking": "በመቆለፍ ላይ…",
     "about": "ስለ ንብረቱ",
     "dates": "የመኖሪያ ቀኖች",
     "selectRoom": "በካርታ ላይ ክፍል ይምረጡ",
@@ -127,12 +415,17 @@
     "booked": "ተይዟል",
     "pending": "በመጠበቅ",
     "offline": "Offline",
-    "bookRoom": "ይህን ክፍል ይዘዙ"
+    "bookRoom": "ይህን ክፍል ይዘዙ",
+    "selectSpot": "{kind, select, bed {ባዶ አልጋ ይምረጡ} other {ባዶ ጠረጴዛ ይምረጡ}}",
+    "tapSpot": "{kind, select, bed {ለመያዝ ሰማያዊ አልጋ ይንኩ።} other {ለመያዝ ሰማያዊ ጠረጴዛ ይንኩ።}}",
+    "bookSpot": "{kind, select, bed {ይህን አልጋ ይያዙ} other {ይህን ጠረጴዛ ይያዙ}}",
+    "loginToBook": "{kind, select, bed {አልጋውን ለመያዝ ይግቡ} other {ጠረጴዛውን ለመያዝ ይግቡ}}",
+    "spotDetails": "{kind, select, bed {{count} ሰው ያስተኛል} other {{count} ወንበሮች}}"
   },
   "merchant": {
     "welcomeBack": "እንኳን ደህና መጡ",
     "nav": {
-      "portal": "የነጋዴ ፖርታል",
+      "portal": "የነጋዴ መግቢያ",
       "dashboard": "Dashboard",
       "properties": "My Properties",
       "floorPlans": "Floor Plans",
@@ -142,7 +435,8 @@
       "settings": "Settings",
       "verified": "Verified",
       "help": "Help Center",
-      "logout": "Log Out"
+      "logout": "Log Out",
+      "onboarding": "Onboarding"
     },
     "dashboard": {
       "breadcrumb": "Merchant Dashboard",
@@ -162,47 +456,58 @@
       "revenueHint": "Monthly revenue trend",
       "downloadReport": "Download",
       "privacy": "Privacy",
-      "terms": "Terms"
-    },
-    "apply": {
-      "title": "Join the Merchant Ecosystem",
-      "stepOf": "Step {current} of {total}",
-      "steps": { "businessInfo": "Business Info", "verification": "Verification", "payout": "Payout", "preview": "Preview" },
-      "businessDetails": "Business Details",
-      "businessDetailsHint": "Legal information from trade license.",
-      "legalName": "Legal Name",
-      "tradeName": "Trade Name",
-      "category": "Category",
-      "roomCount": "Rooms",
-      "subcity": "Subcity",
-      "phone": "Phone",
-      "whyTitle": "Why?",
-      "whyBody": "Used for tax and guest discovery.",
-      "verificationTitle": "Documents",
-      "verificationHint": "Upload credentials.",
-      "documents": { "tradeLicense": "Trade License", "tinCertificate": "TIN", "ownerId": "Owner ID" },
-      "upload": "Upload",
-      "payoutTitle": "Payout",
-      "payoutHint": "Bank details",
-      "bankName": "Bank",
-      "accountNumber": "Account",
-      "payoutPlaceholder": "Coming soon",
-      "previewTitle": "Review",
-      "back": "Back",
-      "continue": "Continue",
-      "submit": "Submit"
-    },
-    "pending": {
-      "badge": "Pending",
-      "title": "Application under review",
-      "body": "Reviewing {business}.",
-      "refId": "Reference ID",
-      "estimated": "Estimated",
-      "estimatedValue": "24–48 hours",
-      "support": "Support",
-      "refresh": "Refresh",
-      "demoApprove": "Demo:",
-      "demoApproveLink": "Simulate approval"
+      "terms": "Terms",
+      "start": {
+        "title": "Get your first listing live",
+        "progress": "{done} of {total} done",
+        "changesRequested": "{name}: the reviewer asked for changes",
+        "fixFloor": "Edit floor plan",
+        "fixDetails": "Edit details and resubmit",
+        "steps": {
+          "approved": "Merchant approved",
+          "property": "Add a property",
+          "floor": "Build the floor plan",
+          "submit": "Submit for review",
+          "live": "Live for guests"
+        }
+      },
+      "ops": {
+        "title": "የነጋዴ ዳሽቦርድ",
+        "subtitle": "{count} ክፍት ንብረቶች · {names} · የቀጥታ የሥራ እይታ",
+        "subtitleNone": "እስካሁን የተከፈተ ንብረት የለም። ቦታ ማስያዝ ለመጀመር ከላይ ያሉትን ደረጃዎች ያጠናቅቁ።",
+        "updated": "በ{time} ታድሷል",
+        "loadError": "ዳሽቦርዱን ማደስ አልተቻለም። የመጨረሻዎቹ ቁጥሮች እየታዩ ነው።",
+        "arrivals": "የዛሬ እንግዶች",
+        "nextAt": "ቀጣይ እንግዳ በ{time}",
+        "noMoreToday": "ዛሬ ሌላ እንግዳ የለም",
+        "liveOccupancy": "የአሁኑ ይዞታ",
+        "spotsTaken": "{booked}/{total} ቦታዎች",
+        "monthOccupancy": "በዚህ ወር እስካሁን፦ {rate}%",
+        "noLastMonth": "ባለፈው ወር በተመሳሳይ ቀናት ቦታ ማስያዣ የለም",
+        "vsLastMonth": "{change} ከባለፈው ወር ተመሳሳይ ቀናት ጋር",
+        "awaitingReview": "{count} ዝርዝሮች ግምገማ ይጠብቃሉ",
+        "allTime": "የተረጋገጡ፣ በአጠቃላይ",
+        "todayTitle": "የዛሬ እንግዶችና ቦታ ማስያዣዎች",
+        "todayHint": "ዛሬ የሚገቡ ወይም የሚመገቡ እንግዶች",
+        "noArrivals": "ዛሬ እንግዳ የለም።",
+        "spot": "ቦታ",
+        "time": "ሰዓት",
+        "payment": "ክፍያ",
+        "paidVia": "በ{method} ተከፍሏል",
+        "paid": "ተከፍሏል",
+        "floorTitle": "የቀጥታ ወለል",
+        "floorHint": "እያንዳንዱ ቦታ አሁን ያለበት ሁኔታ",
+        "spotsTotal": "በአጠቃላይ {count} ቦታዎች",
+        "free": "ክፍት",
+        "held": "ተይዟል",
+        "booked": "ተይዟል (የተከፈለ)",
+        "offline": "ከአገልግሎት ውጪ",
+        "manageFloor": "የወለል ካርታ አስተዳድር",
+        "blockSpot": "ቦታን ከአገልግሎት ውጪ አድርግ",
+        "trendTitle": "የገቢ አዝማሚያ",
+        "trendHint": "የተረጋገጡ ቦታ ማስያዣዎች በብር በሳምንት (ያለፉት 6 ሳምንታት)",
+        "thisWeek": "ይህ ሳምንት"
+      }
     },
     "properties": {
       "title": "My Properties",
@@ -210,14 +515,42 @@
       "subtitle": "Manage portfolio",
       "addProperty": "Add Property",
       "search": "Search…",
-      "filters": { "all": "All", "live": "Live", "draft": "Draft", "pending": "Pending" },
+      "filters": {
+        "all": "All",
+        "live": "Live",
+        "draft": "Draft",
+        "pending": "Pending"
+      },
       "live": "Live",
       "occupancy": "Occupancy",
       "floorPlan": "Floor plan",
       "edit": "Edit",
       "missingPhotos": "Missing photos",
       "resume": "Resume",
-      "portfolioValue": "Portfolio"
+      "portfolioValue": "Portfolio",
+      "changesRequested": "Changes requested by the reviewer",
+      "status": {
+        "draft": "Draft",
+        "pending": "Pending review",
+        "live": "Live",
+        "changes_requested": "Changes requested"
+      },
+      "empty": {
+        "noneTag": "እስካሁን ንብረት የለም",
+        "countTag": "{count} ንብረቶች",
+        "firstTitle": "የመጀመሪያ ንብረትዎን ያክሉ",
+        "anotherTitle": "ሌላ ንብረት ያክሉ",
+        "firstBody": "በአዲስ አበባ ያለዎትን ሆቴል፣ ፔንሲዮን ወይም ምግብ ቤት ይመዝግቡ እና በብር የቀጥታ ቦታ ማስያዣዎችን መቀበል ይጀምሩ።",
+        "mapTag": "ባዶ የወለል ካርታ",
+        "mapTitle": "የወለል ካርታዎ ባዶ ነው",
+        "mapTitleFor": "{name}፡ የወለል ካርታው ባዶ ነው",
+        "mapBody": "እንግዶች ትክክለኛ ቦታቸውን እንዲመርጡ ክፍሎችን፣ ጠረጴዛዎችን ወይም የመቀመጫ ቦታዎችን ያክሉ።",
+        "mapBodyFirst": "መጀመሪያ ንብረት ያክሉ፣ ከዚያ እንግዶች ትክክለኛ ቦታቸውን እንዲመርጡ ክፍሎቹን ወይም ጠረጴዛዎቹን ይሳሉ።",
+        "openBuilder": "የወለል ካርታ ሰሪን ክፈት",
+        "useTemplate": "አብነት ተጠቀም",
+        "stripTitle": "ግልጽ የብር ዋጋ እና ፈጣን ክፍያ",
+        "stripBody": "ንብረትዎ እና የወለል ካርታዎ ቀጥታ ሲሆኑ እንግዶች ቦታዎችን በቀጥታ ይይዛሉ እና በብር ይከፍላሉ።"
+      }
     },
     "newProperty": {
       "title": "Property Basics",
@@ -227,7 +560,12 @@
       "basicsHint": "Accurate details help guests.",
       "propertyName": "Name",
       "category": "Category",
-      "categories": { "hotel": "Hotel", "apartment": "Apartment", "guesthouse": "Guesthouse" },
+      "categories": {
+        "hotel": "Hotel",
+        "apartment": "Apartment",
+        "guesthouse": "Guesthouse",
+        "restaurant": "Restaurant / Café"
+      },
       "subcity": "Subcity",
       "area": "Area",
       "photos": "Photos",
@@ -239,7 +577,9 @@
       "autosaved": "Auto-saved",
       "discard": "Discard",
       "saveDraft": "Save Draft",
-      "submitReview": "Submit"
+      "submitReview": "Submit",
+      "setupFloor": "Set up floor",
+      "floorNext": "After saving, you will set up your tables or rooms and beds on a 3D floor."
     },
     "floorPlan": {
       "title": "Floor Plan Manager",
@@ -252,9 +592,92 @@
       "unmappedWarning": "Unmapped zones hidden from guests.",
       "roomDetails": "Room",
       "capacity": "Capacity",
-      "price": "Price",
+      "price": "Price (ETB)",
       "discard": "Discard",
-      "save": "Save"
+      "save": "Save",
+      "isometricHint": "የጠረጴዛ ቦታ አይንቀሳቀስም። ስም፣ ዋጋ እና የወንበር ብዛት መቀየር ይቻላል።",
+      "breadcrumbRoot": "Floor Plans",
+      "toolbar": "Floor tools",
+      "addTable": "Add table",
+      "tableShapes": {
+        "square": "Square",
+        "rect": "Long",
+        "round": "Round"
+      },
+      "addRoom": "New room",
+      "bedShapes": {
+        "single": "Single bed",
+        "double": "Double bed"
+      },
+      "addBedTo": "Add a bed to {area}",
+      "startOver": "Change layout",
+      "startOverConfirm": "Replace the whole floor with this layout? Your current tables and beds and any unsaved changes will be replaced.",
+      "startTitle": "Start with a layout",
+      "startHint": "Pick the layout closest to your place. You can move, add, rename, and remove everything afterwards.",
+      "basePrice": "Typical price (ETB)",
+      "back": "Back to my floor",
+      "templates": {
+        "cafe": {
+          "title": "Café",
+          "desc": "6 tables: square tables for 4 and round tables for 2."
+        },
+        "restaurant": {
+          "title": "Restaurant",
+          "desc": "12 tables, including long tables for 6."
+        },
+        "guesthouse": {
+          "title": "Guest house",
+          "desc": "4 rooms, each with a double bed."
+        },
+        "hotel": {
+          "title": "Hotel floor",
+          "desc": "6 rooms: double-bed rooms and twin rooms with 2 single beds."
+        },
+        "dorm": {
+          "title": "Shared dorm",
+          "desc": "One room with 4 single beds, each booked on its own."
+        },
+        "empty": {
+          "title": "Empty floor",
+          "desc": "Start from nothing and add tables or beds yourself."
+        }
+      },
+      "legacyTitle": "Move to the new 3D floor",
+      "legacyHint": "This property uses the older flat map with {count, plural, one {# room} other {# rooms}}. Convert it and each room becomes a bed you can move, rename, and split into more beds. Existing bookings stay attached.",
+      "convert": "Convert to 3D floor",
+      "floorSize": "Floor size (meters)",
+      "width": "Width",
+      "depth": "Depth",
+      "dragHint": "Drag a table or bed to move it. Click one to edit it.",
+      "summary": "{tables, plural, one {# table} other {# tables}} · {beds, plural, one {# bed} other {# beds}}",
+      "emptyFloor": "Nothing on the floor yet. Add a table or a room from the toolbar.",
+      "selectSpot": "Click a table or bed on the floor to edit it.",
+      "name": "Name",
+      "kind": "Type",
+      "kinds": {
+        "table": "Table",
+        "bed": "Bed"
+      },
+      "shape": "Shape",
+      "seats": "Seats",
+      "sleeps": "Sleeps",
+      "room": "Room",
+      "area": "Area",
+      "areaPlaceholder": "e.g. Terrace",
+      "areaHint": "Spots with the same name are grouped together on the floor.",
+      "applyPriceAll": "Use this price for every {kind, select, bed {bed} other {table}}",
+      "rotation": "Turn",
+      "turnLeft": "Turn left",
+      "turnRight": "Turn right",
+      "available": "Bookable",
+      "availableHint": "untick to hide it from guests without deleting it",
+      "duplicate": "Duplicate",
+      "remove": "Remove",
+      "unsaved": "Unsaved changes",
+      "saved": "All changes saved",
+      "saving": "Saving…",
+      "nameRequired": "Every table and bed needs a name.",
+      "priceRequired": "Every table and bed needs a price above 0."
     },
     "bookings": {
       "title": "Bookings",
@@ -262,7 +685,12 @@
       "manage": "Reservations",
       "subtitle": "Manage guest bookings",
       "newReservation": "New",
-      "tabs": { "upcoming": "Upcoming", "today": "Today", "past": "Past", "cancelled": "Cancelled" },
+      "tabs": {
+        "upcoming": "Upcoming",
+        "today": "Today",
+        "past": "Past",
+        "cancelled": "Cancelled"
+      },
       "search": "Search…",
       "dateRange": "Dates",
       "moreFilters": "Filters",
@@ -281,7 +709,12 @@
       "subtitle": "Business profile",
       "discard": "Discard",
       "save": "Save",
-      "tabs": { "profile": "Profile", "business": "Business", "notifications": "Notifications", "security": "Security" },
+      "tabs": {
+        "profile": "Profile",
+        "business": "Business",
+        "notifications": "Notifications",
+        "security": "Security"
+      },
       "verification": "Verification",
       "verified": "Verified",
       "legalName": "Legal name",
@@ -298,32 +731,1596 @@
       "tinCert": "TIN cert",
       "tradeLicense": "License"
     },
-    "analytics": { "title": "Analytics", "breadcrumb": "Analytics", "placeholder": "Coming in Phase B." },
-    "payouts": { "title": "Payouts", "breadcrumb": "Payouts", "placeholder": "Coming in Phase B." }
+    "analytics": {
+      "title": "Analytics",
+      "breadcrumb": "Analytics",
+      "placeholder": "Coming in Phase B."
+    },
+    "payouts": {
+      "title": "Payouts",
+      "breadcrumb": "Payouts",
+      "placeholder": "Coming in Phase B."
+    },
+    "apply": {
+      "title": "Merchant application",
+      "resubmitTitle": "Fix and resubmit your application",
+      "subtitle": "Four short steps. An administrator reviews every application, usually within 1–2 business days.",
+      "rejectedTitle": "Your application was not approved ({date})",
+      "rejectedHint": "Your previous answers are filled in below. Correct what the reviewer asked for and submit again.",
+      "steps": {
+        "business": "Business",
+        "documents": "Documents",
+        "payout": "Payout",
+        "review": "Review"
+      },
+      "stepTitles": {
+        "business": "Business details",
+        "documents": "Verification documents",
+        "payout": "Payout account",
+        "review": "Review and submit"
+      },
+      "stepHints": {
+        "business": "Use the details exactly as they appear on your trade licence.",
+        "documents": "Upload a clear scan or photo of each document. Reviewers reject blurry or cropped files.",
+        "payout": "Guest payments are paid out to this account. The account name should match your business or owner name.",
+        "review": "Check everything before you submit. You cannot change the application while it is being reviewed."
+      },
+      "stepOf": "Step {current} of {total}",
+      "fields": {
+        "legalName": "Legal business name",
+        "tradeName": "Trade name (shown to guests)",
+        "category": "Business type",
+        "rooms": "Number of rooms",
+        "tables": "Number of tables",
+        "subcity": "Sub-city",
+        "phone": "Business phone",
+        "bank": "Bank",
+        "accountName": "Account holder name",
+        "accountNumber": "Account number",
+        "documents": "Documents"
+      },
+      "help": {
+        "legalName": "As registered with the Ministry of Trade.",
+        "tradeName": "Leave empty to use the legal name.",
+        "accountName": "Must match the name on the bank account."
+      },
+      "categories": {
+        "hotel": "Hotel",
+        "guesthouse": "Guesthouse",
+        "apartment": "Apartment",
+        "restaurant": "Restaurant"
+      },
+      "documents": {
+        "tradeLicense": "Trade licence",
+        "tinCertificate": "TIN certificate",
+        "ownerId": "Owner ID (Kebele ID, passport or Fayda)"
+      },
+      "documentHints": {
+        "tradeLicense": "Current, renewed licence",
+        "tinCertificate": "Taxpayer registration certificate",
+        "ownerId": "Front side, all corners visible"
+      },
+      "documentRules": "PDF, JPEG, PNG or WebP, up to 5 MB each. Files are stored privately and only reviewers can open them.",
+      "upload": "Upload",
+      "replace": "Replace",
+      "uploading": "Uploading…",
+      "confirm": "I confirm these details are correct and I am authorised to register this business.",
+      "back": "Back",
+      "continue": "Continue",
+      "submit": "Submit application",
+      "submitting": "Submitting…",
+      "errors": {
+        "legalName": "Enter the legal business name.",
+        "phone": "Enter a phone number with at least 9 digits.",
+        "rooms": "Enter how many rooms or tables you have.",
+        "documents": "Upload all three documents to continue.",
+        "accountName": "Enter the account holder name.",
+        "accountNumber": "Enter a valid account number (digits only).",
+        "confirm": "Tick the confirmation box to submit.",
+        "fileType": "Upload a PDF, JPEG, PNG or WebP file.",
+        "fileSize": "Files must be 5 MB or smaller.",
+        "upload": "The file could not be uploaded.",
+        "submit": "The application could not be submitted."
+      }
+    },
+    "pending": {
+      "crumb": "Application status",
+      "title": "ማመልከቻዎ በግምገማ ላይ ነው",
+      "badge": "በግምገማ ላይ",
+      "body": "We received the application for {business}. An administrator is checking your details and documents.",
+      "yourBusiness": "your business",
+      "refresh": "Check now",
+      "progress": "Progress",
+      "track": {
+        "account": "Account created",
+        "submitted": "Application submitted",
+        "review": "Admin review",
+        "property": "Add your property and floor plan",
+        "listing": "Listing review",
+        "live": "Live for guests"
+      },
+      "trackHint": {
+        "account": "",
+        "submitted": "",
+        "review": "",
+        "property": "Unlocked once you are approved",
+        "listing": "An administrator checks your floor before guests see it",
+        "live": "Guests can book your rooms and tables"
+      },
+      "waitingFor": "Waiting {age}. Usually 1–2 business days.",
+      "autoRefresh": "This page checks for a decision every 20 seconds. Last checked {time}.",
+      "application": "Application",
+      "history": "History",
+      "documentsCount": "{count} of 3 uploaded",
+      "support": "Questions?",
+      "quoteRef": "quote your reference number"
+    },
+    "onboard": {
+      "frame": "የነጋዴ ምዝገባ",
+      "saveLater": "አስቀምጥና በኋላ ቀጥል",
+      "saved": "ረቂቁ ተቀምጧል",
+      "progress": "የማመልከቻ ሂደት",
+      "back": "ተመለስ",
+      "appId": "የማመልከቻ መለያ፦ {id}",
+      "steps": {
+        "business": "የንግድ ዝርዝሮች",
+        "documents": "ሰነዶች",
+        "payout": "የክፍያ መቀበያ ሂሳብ",
+        "review": "ገምግምና አስገባ"
+      },
+      "stepState": {
+        "done": "ተጠናቋል",
+        "current": "የአሁኑ ደረጃ",
+        "next": "ቀጣይ",
+        "final": "የመጨረሻ ደረጃ",
+        "action": "እርምጃ ያስፈልጋል",
+        "saved": "ተቀምጧል"
+      },
+      "returned": {
+        "title": "ማመልከቻው ተመልሷል — እርምጃ ያስፈልጋል፦",
+        "body": "ቀደም ብለው ያስገቧቸው ሌሎች ዝርዝሮችና ሰነዶች ተጠብቀዋል። ለግምገማ እንደገና ለማስገባት ምልክት የተደረገበትን ሰነድ ይቀይሩ።"
+      },
+      "business": {
+        "title": "ስለ ንግድዎ ይንገሩን",
+        "lead": "እንግዶች በመተማመን እንዲያገኙዎትና እንዲያስይዙ የተመዘገበ የንግድ ዝርዝርዎንና በአዲስ አበባ ያለዎትን አድራሻ ያስገቡ።",
+        "legalName": "ሕጋዊ ስም",
+        "tradeName": "የንግድ ስም",
+        "type": "የንግድ ዓይነት",
+        "stay": "ማረፊያ",
+        "staySub": "ሆቴሎች፣ ፔንሲዮኖችና የእንግዳ ማረፊያዎች",
+        "dine": "ምግብ ቤት",
+        "dineSub": "ምግብ ቤቶች፣ ካፌዎችና ላውንጆች",
+        "subcity": "ክፍለ ከተማ",
+        "address": "የመንገድ አድራሻ",
+        "phone": "የኢትዮጵያ ስልክ ቁጥር",
+        "description": "አጭር መግለጫ",
+        "descriptionPh": "ቦታዎን ልዩ የሚያደርገው ምንድነው? ክፍሎች፣ እይታ፣ ምግብ፣ አገልግሎት…",
+        "count": "{count} / ቢያንስ {min} ፊደላት",
+        "next": "ወደ ሰነዶች ቀጥል"
+      },
+      "docs": {
+        "title": "የንግድ ሰነዶችዎን ያረጋግጡ",
+        "titleReturned": "የሚያስፈልጉ የንግድ ሰነዶች",
+        "lead": "የኢትዮጵያ ይፋዊ የንግድ ሰነዶችዎን ግልጽ ቅኝት ወይም ፎቶ ይስቀሉ (PDF፣ JPG ወይም PNG፣ እያንዳንዱ እስከ 5 MB)።",
+        "leadReturned": "ለ<b>{name} ({place})</b> የሰቀሏቸውን ፋይሎች ያረጋግጡ።",
+        "names": {
+          "tradeLicense": "የንግድ ፈቃድ",
+          "tinCertificate": "የግብር ከፋይ መለያ (TIN) ሰርተፊኬት",
+          "ownerId": "የባለቤት መታወቂያ (ቀበሌ / ፓስፖርት)"
+        },
+        "short": {
+          "tradeLicense": "የንግድ ፈቃድ",
+          "tinCertificate": "TIN ሰርተፊኬት",
+          "ownerId": "የባለቤት መታወቂያ"
+        },
+        "hints": {
+          "tradeLicense": "የታደሰ የንግድ ሚኒስቴር ፈቃድ",
+          "tinCertificate": "የግብር ከፋይ መለያ ቁጥር ሰርተፊኬት",
+          "ownerId": "ቀበሌ መታወቂያ፣ ፓስፖርት ወይም ፋይዳ — ሁሉም ጠርዞች የሚታዩ"
+        },
+        "uploaded": "ተሰቅሏል",
+        "verified": "ተረጋግጧል",
+        "kind": "{kind} ሰነድ",
+        "replace": "ቀይር",
+        "choose": "ፋይል ስቀል",
+        "retry": "እንደገና ሞክር",
+        "cancel": "መስቀሉን ሰርዝ",
+        "uploading": "በመስቀል ላይ… {pct}%",
+        "errSize": "መስቀል አልተሳካም፦ {name} {size} ነው። ገደቡ 5 MB ነው",
+        "errType": "መስቀል አልተሳካም፦ {name} PDF፣ JPG ወይም PNG አይደለም",
+        "errUpload": "መስቀል አልተሳካም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ",
+        "failHint": "እስከ 5 MB የሆነ ግልጽ PDF፣ JPG ወይም PNG ቅኝት ይስቀሉ።",
+        "replaceRequired": "ምልክት ተደርጓል — መቀየር ያስፈልጋል",
+        "previous": "የቀድሞ ፋይል፦",
+        "replaceHint": "እባክዎ የአሁኑን ሰነድ ግልጽ ቅኝት ወይም PDF ይስቀሉ (እስከ 5 MB)።",
+        "rules": "ፋይሎች በግል ይቀመጣሉ። ሊከፍቷቸው የሚችሉት የአቢሲኒያ ቡኪንግ ገምጋሚዎች ብቻ ናቸው።",
+        "back": "ወደ የንግድ ዝርዝሮች ተመለስ",
+        "next": "ወደ የክፍያ መቀበያ ሂሳብ ቀጥል",
+        "nextReturned": "እንደገና ለማስገባት ቀጥል",
+        "needAll": "ለመቀጠል ሦስቱንም ሰነዶች ይስቀሉ",
+        "requiredN": "አስፈላጊ ሰነድ 0{n}",
+        "failed": "መጫን አልተሳካም",
+        "errSizeBody": "{name} {size} ነው። እባክዎ ከ5 ሜባ በታች የሆነ PDF ወይም JPG ይጫኑ።",
+        "errTypeBody": "{name} ሊጫን አይችልም። PDF፣ JPG ወይም PNG ፋይሎች ብቻ ይቀበላሉ።",
+        "failTitle": {
+          "size": "ፋይሉ በጣም ትልቅ ነው",
+          "type": "የማይደገፍ የፋይል አይነት",
+          "upload": "መጫን አልተሳካም"
+        },
+        "failAction": {
+          "size": "ትንሽ ፋይል ምረጥ",
+          "type": "ሌላ ፋይል ሞክር",
+          "upload": "እንደገና ጫን"
+        }
+      },
+      "payout": {
+        "title": "የክፍያ መቀበያ ሂሳብ",
+        "lead": "የእንግዳ ቦታ ማስያዣ ክፍያዎችን በኢትዮጵያ ብር (ETB) የት መቀበል እንደሚፈልጉ ይምረጡ።",
+        "bank": "የባንክ ሂሳብ",
+        "telebirr": "ቴሌብር ነጋዴ",
+        "bankName": "የባንክ ስም",
+        "holder": "የሂሳቡ ባለቤት ስም",
+        "holderHelp": "በኢትዮጵያ የንግድ ፈቃድዎ ላይ ካለው ሕጋዊ ስም ጋር መመሳሰል አለበት።",
+        "number": "የሂሳብ ቁጥር",
+        "wallet": "የቴሌብር ነጋዴ ስልክ ቁጥር",
+        "next": "ወደ ግምገማ ቀጥል",
+        "schedule": "የክፍያ መርሐ ግብር",
+        "scheduleBody": "ክፍያዎች እንግዳው ከገባ በ24 ሰዓት ውስጥ በየማክሰኞና አርብ በብር ይከፈላሉ።",
+        "perk1": "ለኢትዮጵያ ንግድ ባንክና ለቴሌብር ነጋዴ ሂሳቦች የዝውውር ክፍያ የለም።",
+        "perk2": "የተ.እ.ታ ዝርዝር ያላቸው የብር ክፍያ መግለጫዎች በክፍያዎች ገጽ ላይ ይገኛሉ።"
+      },
+      "review": {
+        "title": "ማመልከቻዎን ገምግመው ያስገቡ",
+        "lead": "ለማጽደቅ ከማስገባትዎ በፊት የንግድ ዝርዝሮችዎን፣ የሰቀሏቸውን ሰነዶችና የክፍያ ሂሳብዎን ያረጋግጡ።",
+        "business": "የንግድ ዝርዝሮች",
+        "businessSub": "የተመዘገበ ድርጅትና የንብረቱ አድራሻ",
+        "edit": "አስተካክል",
+        "names": "ሕጋዊና የንግድ ስም",
+        "location": "አድራሻ",
+        "phone": "የመገናኛ ስልክ",
+        "phoneSub": "ዋና የነጋዴ መስመር",
+        "documents": "ሰነዶች",
+        "documentsSub": "ሦስቱም የሚያስፈልጉ ሰነዶች ተሰቅለዋል",
+        "payout": "የክፍያ መቀበያ ሂሳብ",
+        "payoutBank": "የብር ክፍያ የባንክ ሂሳብ",
+        "payoutWallet": "የብር ክፍያ የቴሌብር ዋሌት",
+        "confirm": "ያስገባሁት የንግድ መረጃና ሰነዶች ትክክለኛና እውነተኛ መሆናቸውን አረጋግጣለሁ።",
+        "eta": "ማመልከቻዎች አብዛኛውን ጊዜ በ24–48 የሥራ ሰዓታት ውስጥ ይገመገማሉ።",
+        "submit": "ማመልከቻ አስገባ",
+        "resubmit": "ማመልከቻውን እንደገና አስገባ",
+        "submitting": "በማስገባት ላይ…"
+      },
+      "errors": {
+        "legalName": "ሕጋዊ የንግድ ስሙን ያስገቡ።",
+        "address": "የመንገድ አድራሻውን ያስገቡ።",
+        "phone": "ትክክለኛ +251 ቁጥር ያስገቡ",
+        "description": "እባክዎ ለእንግዶች ቢያንስ {min} ፊደላት ያስገቡ",
+        "accountName": "የሂሳቡን ባለቤት ስም ያስገቡ።",
+        "accountNumber": "ትክክለኛ የሂሳብ ቁጥር ያስገቡ (ቁጥሮች ብቻ)።",
+        "wallet": "የቴሌብር ቁጥሩን እንደ +251 9X XXX XXXX ያስገቡ።",
+        "confirm": "ለማስገባት የማረጋገጫ ሳጥኑን ይምረጡ።",
+        "submit": "ማመልከቻው ሊገባ አልቻለም።"
+      },
+      "status": {
+        "portal": "የነጋዴ መግቢያ",
+        "auto": "በራስ ይታደሳል",
+        "ref": "የማመልከቻ ቁጥር",
+        "badge": "በግምገማ ላይ",
+        "title": "የነጋዴ ማረጋገጫ ሁኔታ",
+        "eta": "አብዛኛውን ጊዜ በ1–2 የሥራ ቀናት ይገመገማል።",
+        "check": "ሁኔታውን አረጋግጥ",
+        "checking": "በማረጋገጥ ላይ…",
+        "track": {
+          "account": "መለያ",
+          "submitted": "ገብቷል",
+          "review": "በግምገማ ላይ",
+          "property": "ንብረት ያክሉ",
+          "listing": "የዝርዝር ግምገማ",
+          "live": "ቀጥታ"
+        },
+        "trackState": {
+          "done": "ተጠናቋል",
+          "now": "በሂደት ላይ",
+          "next": "ይመጣል"
+        },
+        "history": "የውሳኔ ታሪክ",
+        "zone": "አዲስ አበባ (EAT)",
+        "nowTitle": "በእጅ ማረጋገጫ በሂደት ላይ",
+        "nowBadge": "የአሁኑ ደረጃ",
+        "nowBody": "የነጋዴ ምዝገባ ቡድናችን የንግድ ፈቃድዎንና የTIN ሰነዶችዎን እየገመገመ ነው። ሲጸድቅ በኤስኤምኤስና በኢሜይል ይነገርዎታል።",
+        "events": {
+          "submitted": "ማመልከቻው በ{name} ገብቷል",
+          "resubmitted": "ማመልከቻው በ{name} እንደገና ገብቷል",
+          "approved": "በ{name} ጸድቋል",
+          "rejected": "በ{name} ተመልሷል"
+        },
+        "nextTitle": "ቀጥሎ ምን ይሆናል",
+        "nextBody": "የነጋዴ መለያዎ ሲጸድቅ ክፍሎችን ወይም ጠረጴዛዎችን ለማከል፣ ፎቶዎችን ለመስቀልና ግልጽ የብር ዋጋ ለማውጣት የንብረት ማዘጋጃው ይከፈትልዎታል።",
+        "support": "የነጋዴ ድጋፍ",
+        "supportBody": "እገዛ ይፈልጋሉ? ይደውሉ",
+        "or": "ወይም ኢሜይል ይላኩ",
+        "call": "ድጋፍ ይደውሉ",
+        "email": "ኢሜይል ይላኩልን"
+      },
+      "welcome": {
+        "portal": "የነጋዴ መግቢያ",
+        "badge": "የተረጋገጠ ንግድ",
+        "title": "እንኳን ወደ አቢሲኒያ ቡኪንግ በደህና መጡ፣ {name}!",
+        "titleNoName": "እንኳን ወደ አቢሲኒያ ቡኪንግ በደህና መጡ!",
+        "body": "{business} አሁን ጸድቋል።",
+        "yourBusiness": "ንግድዎ",
+        "started": "መጀመሪያ",
+        "progress": "ከ{total} {done} ተጠናቋል",
+        "steps": {
+          "property": "የመጀመሪያ ንብረትዎን ያክሉ",
+          "floor": "የወለል ካርታዎን ይገንቡ",
+          "prices": "ዋጋዎችን በብር ያውጡ",
+          "submit": "ለግምገማ ያስገቡ"
+        },
+        "stepsSub": {
+          "property": "ክፍሎችዎን፣ አገልግሎቶችንና ፎቶዎችን ያዘጋጁ",
+          "floor": "ለቀጥታ ተገኝነት ክፍሎችን ወይም ጠረጴዛዎችን ያደራጁ",
+          "prices": "የአዳር ዋጋ፣ የአገልግሎት ክፍያና ተ.እ.ታ ያዘጋጁ",
+          "submit": "ዝርዝርዎን ለተጓዦችና ለተመጋቢዎች ያትሙ"
+        },
+        "start": "ጀምር",
+        "upcoming": "ይመጣል",
+        "done": "ተጠናቋል",
+        "cta": {
+          "property": "የመጀመሪያ ንብረትዎን ያክሉ",
+          "floor": "የወለል ካርታዎን ይገንቡ",
+          "prices": "ዋጋዎችዎን ያውጡ",
+          "submit": "ለግምገማ ያስገቡ",
+          "dashboard": "ወደ ዳሽቦርድ ሂድ"
+        }
+      }
+    },
+    "builder": {
+      "title": "{name} · የወለል ካርታ",
+      "back": "ወደ ንብረቱ ተመለስ",
+      "product": "የነጋዴ የወለል ካርታ ገንቢ",
+      "copy": "© {year} አቢሲኒያ ቡኪንግ። አዲስ አበባ፣ ኢትዮጵያ።",
+      "loadError": "ንብረቱን መጫን አልተቻለም።",
+      "saveFailed": "የወለል ካርታውን ማስቀመጥ አልተቻለም።",
+      "submitFailed": "ለግምገማ ማስገባት አልተቻለም።",
+      "undo": "ቀልብስ",
+      "redo": "ድገም",
+      "preview": "እንደ እንግዳ ይመልከቱ",
+      "exitPreview": "ወደ ማስተካከል ተመለስ",
+      "submit": "ለግምገማ አስገባ",
+      "submitting": "በማስገባት ላይ…",
+      "submitted": "ለግምገማ ተልኳል። በ24 ሰዓት ውስጥ ምላሽ ያገኛሉ።",
+      "live": "ቀጥታ",
+      "unnamed": "ስም የሌለው ቦታ",
+      "returned": "ለውጦች ተጠይቀዋል፦",
+      "guests": "{count, plural, one {# እንግዳ} other {# እንግዶች}}",
+      "gridInfo": "ፍርግርግ፦ 0.5 ሜ · {rooms} ክፍሎች · {spots} ቦታዎች",
+      "save": {
+        "saving": "በማስቀመጥ ላይ…",
+        "unsaved": "ያልተቀመጡ ለውጦች",
+        "retry": "አልተቀመጠም · እንደገና ሞክር",
+        "upToDate": "ሁሉም ለውጦች ተቀምጠዋል",
+        "savedSec": "ተቀምጧል · ከ{s} ሰከንድ በፊት",
+        "savedMin": "ተቀምጧል · ከ{m} ደቂቃ በፊት"
+      },
+      "issues": {
+        "price": "{count} ቦታዎች ዋጋ የላቸውም",
+        "outside": "{count} ቦታዎች ከማንኛውም ክፍል ውጭ ናቸው",
+        "name": "አንዳንድ ቦታዎች ስም የላቸውም",
+        "view": "ችግሮችን ይመልከቱ",
+        "priceOne": "ዋጋ የለውም",
+        "outsideOne": "ከክፍል ውጭ ነው",
+        "nameOne": "ስም የለውም"
+      },
+      "readOnly": {
+        "title": "ለንባብ ብቻ፦",
+        "body": "ይህ የወለል ካርታ አሁን ለእንግዶች ቀጥታ ነው። ማንኛውም ለውጥ አሁን ያሉትን ቦታ ማስያዣዎች ሳይነካ ለግምገማ አዲስ ረቂቅ ስሪት ይፈጥራል።",
+        "inspector": "ዋጋ፣ አቅም ወይም የክፍል አቀማመጥ ለመቀየር ከላይ <b>ለማስተካከል አዲስ ስሪት ፍጠር</b> የሚለውን ይጫኑ።"
+      },
+      "pending": {
+        "live": "ስሪት {version} ግምገማ እየጠበቀ ነው። እስኪጸድቅ ድረስ እንግዶች የቀጥታ ካርታውን ማስያዝ ይቀጥላሉ።",
+        "new": "ይህ የወለል ካርታ ግምገማ እየጠበቀ ነው። ሲጸድቅ ይነገርዎታል።"
+      },
+      "version": {
+        "create": "ለማስተካከል አዲስ ስሪት ፍጠር",
+        "published": "ስሪት {version} · ታትሟል",
+        "draftChip": "ረቂቅ v{version}",
+        "started": "ረቂቅ ስሪት {version} ተጀምሯል። የቀጥታ ካርታው አልተቀየረም።",
+        "discard": "ረቂቅ ስሪቱን ሰርዝ",
+        "discardConfirm": "ይህን ረቂቅ ይሰርዙ? የቀጥታ የወለል ካርታው እንዳለ ይቆያል።",
+        "discarded": "ረቂቁ ተሰርዟል።"
+      },
+      "floors": {
+        "ground": "የመሬት ወለል",
+        "nth": "{n}ኛ ፎቅ",
+        "add": "ፎቅ አክል",
+        "rename": "የፎቅ ስም",
+        "renameHint": "ስም ለመቀየር ሁለቴ ይጫኑ"
+      },
+      "zoom": {
+        "label": "ማጉላትና እይታ",
+        "in": "አጉላ",
+        "out": "አሳንስ",
+        "fit": "አስማማ"
+      },
+      "canvas": {
+        "selected": "ተመርጧል",
+        "unassigned": "ያልተመደበ",
+        "noPrice": "ዋጋ የለውም",
+        "outside": "ከክፍል ውጭ — ወደ ክፍል ይጎትቱት"
+      },
+      "library": {
+        "title": "የዕቃዎች ማውጫ",
+        "search": "ዕቃዎችን ይፈልጉ…",
+        "areas": "ቦታዎች",
+        "spots": "የሚያዙ ቦታዎች",
+        "features": "ቋሚ ነገሮች",
+        "locked": "ተቆልፏል",
+        "lockedHint": "ዕቃዎችን ወደ ካርታው ለመጎተት አዲስ ረቂቅ ስሪት ይፍጠሩ።",
+        "addHint": "ለማከል ይጫኑ ወይም ወደ ካርታው ይጎትቱ",
+        "template": "ከአብነት ጀምር",
+        "room": "ክፍል",
+        "hall": "የመመገቢያ አዳራሽ",
+        "terrace": "በረንዳ",
+        "vip": "ቪአይፒ ክፍል",
+        "bar": "ባር",
+        "single": "ነጠላ አልጋ",
+        "double": "ድርብ አልጋ",
+        "table2": "የ2 ሰው ጠረጴዛ",
+        "table4": "የ4 ሰው ጠረጴዛ",
+        "table6": "የ6 ሰው ጠረጴዛ",
+        "booth": "ቡዝ",
+        "sofa": "ሶፋ",
+        "door": "በር",
+        "window": "መስኮት",
+        "reception": "እንግዳ መቀበያ",
+        "stairs": "ደረጃ",
+        "kitchen": "ወጥ ቤት",
+        "restroom": "መጸዳጃ",
+        "plant": "ተክል"
+      },
+      "features": {
+        "door": "በር",
+        "window": "መስኮት",
+        "reception": "እንግዳ መቀበያ",
+        "stairs": "ደረጃ",
+        "kitchen": "ወጥ ቤት",
+        "restroom": "መጸዳጃ",
+        "plant": "ተክል"
+      },
+      "areaTypes": {
+        "room": "ክፍል",
+        "hall": "የመመገቢያ አዳራሽ",
+        "terrace": "በረንዳ",
+        "vip": "ቪአይፒ ክፍል",
+        "bar": "ባር",
+        "common": "የጋራ ቦታ"
+      },
+      "labels": {
+        "standard": "መደበኛ"
+      },
+      "insp": {
+        "label": "መርማሪ",
+        "spot": "የተመረጠ ቦታ",
+        "areaTitle": "የተመረጠ ክፍል",
+        "featureTitle": "ቋሚ ነገር",
+        "nothing": "መርማሪ",
+        "nothingTitle": "ምንም አልተመረጠም",
+        "pick": "ለማስተካከል በካርታው ላይ ክፍል፣ ቦታ ወይም ነገር ይምረጡ። አዳዲሶችን ከማውጫው ያክሉ።",
+        "pickRead": "ዝርዝሩን ለማየት ቦታ ይምረጡ።",
+        "name": "ስም / ቁጥር",
+        "area": "ክፍል",
+        "noArea": "በክፍል ውስጥ አይደለም",
+        "capacity": "አቅም",
+        "seats": "መቀመጫዎች",
+        "less": "ቀንስ",
+        "more": "ጨምር",
+        "price": "የአዳር ዋጋ",
+        "priceDine": "የአንድ ቦታ ማስያዣ ዋጋ",
+        "amenities": "አገልግሎቶች",
+        "active": "ንቁ",
+        "visible": "ለማስያዝ ይታያል",
+        "hidden": "ከእንግዶች ተደብቋል",
+        "block": "ለጥገና ዝጋ",
+        "blockNone": "በሁሉም ቀናት ክፍት ነው።",
+        "add": "አክል",
+        "edit": "አስተካክል",
+        "done": "ተጠናቋል",
+        "from": "ከ",
+        "until": "እስከ",
+        "clearBlock": "መዝጊያውን አንሳ",
+        "rotate": "አዙር",
+        "rotateLeft": "ወደ ግራ አዙር",
+        "rotateRight": "ወደ ቀኝ አዙር",
+        "duplicate": "አባዛ",
+        "delete": "ሰርዝ",
+        "type": "ዓይነት",
+        "tag": "በካርታው ላይ መለያ",
+        "tagPh": "ለምሳሌ መደበኛ፣ መንታ",
+        "width": "ስፋት (ሜ)",
+        "depth": "ርዝመት (ሜ)",
+        "areaSpots": "{count, plural, =0 {እስካሁን ምንም ቦታ የለም። ከማውጫው ወደዚህ ክፍል ይጎትቱ።} other {# ቦታዎች አሉ።}}",
+        "featureHint": "ቋሚ ነገሮች አይያዙም። እንግዶች መንገዳቸውን እንዲያገኙ ይረዳሉ።"
+      },
+      "templates": {
+        "title": "አዲስ የወለል ካርታ ይጀምሩ",
+        "lead": "የአቀማመጥ አብነት ይምረጡና የወለሉን መጠን በሜትር ያስገቡ።",
+        "smallHotel": "የትንሽ ሆቴል ወለል",
+        "smallHotelSub": "6 ክፍሎች + ኮሪደር",
+        "pension": "የፔንሲዮን ኮሪደር",
+        "pensionSub": "8 ክፍሎች + መቀበያ",
+        "restaurant": "የምግብ ቤት አዳራሽ",
+        "restaurantSub": "12 ጠረጴዛዎች + ወጥ ቤት",
+        "cafe": "ካፌ",
+        "cafeSub": "6 ጠረጴዛዎች + ባር",
+        "blank": "ባዶ",
+        "blankSub": "ከባዶ ፍርግርግ ይጀምሩ",
+        "dims": "የወለል መጠን",
+        "width": "ስፋት (ሜ)",
+        "length": "ርዝመት (ሜ)",
+        "floorName": "የፎቅ ስም",
+        "cancel": "ሰርዝ",
+        "create": "የወለል ካርታ ፍጠር",
+        "replaceConfirm": "የአሁኑን ካርታ በዚህ አብነት ይተኩ? በኋላ መቀልበስ ይችላሉ።"
+      },
+      "mobile": {
+        "topDown": "{floor} · ከላይ እይታ",
+        "outside": "{name} · ከክፍል ውጭ",
+        "tap": "ለማስተካከል ቦታ ይንኩ",
+        "spots": "ቦታዎች ({count})",
+        "addSpot": "ቦታ አክል",
+        "outsideTag": "ከክፍል ውጭ",
+        "perNight": "{price} ብር / አዳር",
+        "active": "ንቁ",
+        "off": "ጠፍቷል",
+        "price": "ዋጋ (ብር)",
+        "activeFor": "ለማስያዝ ንቁ",
+        "done": "ተጠናቋል"
+      }
+    }
   },
   "admin": {
-    "portal": "Admin",
+    "portal": "የአስተዳዳሪ ኮንሶል",
     "breadcrumb": "Admin Verification",
     "logout": "Log Out",
-    "nav": { "verifications": "Verifications", "properties": "Properties" },
-    "verifications": {
-      "title": "Verification Queue",
-      "subtitle": "Review applications",
-      "search": "Search MER-ID",
-      "filter": "Filter",
-      "merchant": "Merchant",
-      "applicationId": "ID",
-      "submitted": "Submitted",
-      "riskColumn": "Risk",
-      "risk": { "low": "Low", "new": "New", "flagged": "Flagged" },
-      "documentReview": "Documents",
-      "tradeLicense": "Trade License",
-      "tinCertificate": "TIN",
-      "validated": "Validated",
-      "approve": "Approve",
-      "reject": "Reject",
-      "auditNote": "Logged under admin account."
+    "nav": {
+      "verifications": "Merchant applications",
+      "properties": "Listing review",
+      "overview": "Overview",
+      "reviewGroup": "Review queues"
     },
-    "properties": { "title": "Property Approvals", "placeholder": "Phase B." }
+    "gate": {
+      "product": "Admin console",
+      "title": "This account is not an administrator",
+      "body": "You are signed in as {email} ({role}). Sign-ins are shared by every tab in this browser, so signing in as a merchant here signs the admin out. Use a private window for the second account.",
+      "sessionError": "Your session could not be checked: {error}",
+      "switch": "Sign in as an administrator"
+    },
+    "overview": {
+      "title": "ዳሽቦርድ",
+      "subtitle": "What is waiting for a decision, oldest first.",
+      "loadFailed": "Could not load the review queues.",
+      "kpi": {
+        "applications": "Applications to review",
+        "listings": "Listings to review",
+        "merchants": "Approved merchants",
+        "live": "Live listings"
+      },
+      "kpiHint": {
+        "applications": "Merchant onboarding",
+        "listings": "Properties submitted by merchants",
+        "merchants": "Can create properties",
+        "live": "Bookable by guests"
+      },
+      "oldestApplications": "Oldest applications",
+      "listingsWaiting": "Listings waiting",
+      "openQueue": "Open queue",
+      "noApplications": "No applications waiting",
+      "noListings": "No listings waiting",
+      "waiting": "waiting {age}",
+      "spots": "{count, plural, one {# spot} other {# spots}}",
+      "flowTitle": "Onboarding flow",
+      "flow": {
+        "register": "Register",
+        "apply": "Apply",
+        "verify": "Verify merchant",
+        "build": "Property and floor",
+        "listing": "Review listing",
+        "live": "Live"
+      },
+      "flowWho": {
+        "register": "Merchant",
+        "apply": "Merchant: details, documents, payout",
+        "verify": "Admin approves or rejects with a reason",
+        "build": "Merchant",
+        "listing": "Admin approves or requests changes",
+        "live": "Guests can book"
+      }
+    },
+    "verifications": {
+      "title": "Merchant applications",
+      "subtitle": "Check each business's details and documents, then approve it or reject it with a reason the merchant will see.",
+      "loadFailed": "Could not load applications.",
+      "actionFailed": "The decision could not be saved.",
+      "errorTitle": "The queue could not be loaded",
+      "tabs": {
+        "pending": "To review",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "all": "All"
+      },
+      "search": "Search reference, business, email or phone",
+      "empty": {
+        "pending": "No applications waiting",
+        "approved": "No approved merchants yet",
+        "rejected": "No rejected applications",
+        "all": "No applications yet"
+      },
+      "emptyPendingBody": "New applications appear here as soon as a merchant submits them.",
+      "cols": {
+        "ref": "Reference",
+        "business": "Business",
+        "applicant": "Applicant",
+        "documents": "Documents",
+        "submitted": "Submitted",
+        "status": "Status"
+      },
+      "status": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "categories": {
+        "hotel": "Hotel",
+        "guesthouse": "Guesthouse",
+        "apartment": "Apartment",
+        "restaurant": "Restaurant"
+      },
+      "waiting": "waiting {age}",
+      "record": "Application record",
+      "selectTitle": "Select an application",
+      "selectBody": "Its details, documents and history open here.",
+      "submittedOn": "Submitted {date}",
+      "reviewedOn": "reviewed {date}",
+      "rejectionReason": "Reason given to the merchant",
+      "sections": {
+        "business": "Business",
+        "contact": "Contact",
+        "documents": "Verification documents",
+        "payout": "Payout account",
+        "history": "History"
+      },
+      "fields": {
+        "legalName": "Legal name",
+        "tradeName": "Trade name",
+        "category": "Type",
+        "rooms": "Rooms / tables",
+        "subcity": "Sub-city",
+        "applicant": "Applicant",
+        "email": "Email",
+        "phone": "Phone",
+        "bank": "Bank",
+        "accountName": "Account name",
+        "accountNumber": "Account number"
+      },
+      "documents": {
+        "tradeLicense": "Trade licence",
+        "tinCertificate": "TIN certificate",
+        "ownerId": "Owner ID"
+      },
+      "missingDocument": "Not uploaded",
+      "open": "Open",
+      "linkUnavailable": "Link unavailable",
+      "show": "Show",
+      "hide": "Hide",
+      "noPayout": "No payout account on this application.",
+      "incompleteWarning": "Documents are missing. Reject with a note asking for them rather than approving.",
+      "approve": "Approve merchant",
+      "reject": "Reject",
+      "confirmReject": "Reject application",
+      "reasonLabel": "Reason (the merchant sees this)",
+      "reasonPlaceholder": "e.g. The trade licence photo is unreadable. Please upload a clear scan.",
+      "approveConfirm": "Approve {name}? They will be able to create properties.",
+      "approvedNotice": "{name} is approved. They can now set up properties.",
+      "rejectedNotice": "{name} was rejected. They can fix the application and resubmit."
+    },
+    "properties": {
+      "title": "Listing review",
+      "subtitle": "Check the floor and bookable spots a merchant built, then put the listing live or send it back with changes.",
+      "loadFailed": "Could not load listings.",
+      "actionFailed": "The decision could not be saved.",
+      "tabs": {
+        "pending": "To review",
+        "changes_requested": "Changes requested",
+        "live": "Live"
+      },
+      "empty": {
+        "pending": "Nothing waiting for review",
+        "changes_requested": "No listings waiting on merchant changes",
+        "live": "No live listings"
+      },
+      "emptyBody": "When an approved merchant finishes a property and its floor plan and submits it, it shows up here.",
+      "cols": {
+        "listing": "Listing",
+        "owner": "Merchant",
+        "spots": "Spots",
+        "price": "From",
+        "submitted": "Submitted",
+        "status": "Status"
+      },
+      "status": {
+        "draft": "Draft",
+        "pending": "Pending review",
+        "live": "Live",
+        "changes_requested": "Changes requested"
+      },
+      "category": {
+        "stay": "Stay",
+        "dine": "Restaurant"
+      },
+      "kind": {
+        "table": "Table",
+        "bed": "Bed"
+      },
+      "waiting": "waiting {age}",
+      "record": "Listing record",
+      "selectTitle": "Select a listing",
+      "submittedOn": "submitted {date}",
+      "legacyFloor": "This listing uses the old drawn floor plan, so there is no 3D preview.",
+      "noFloor": "No floor plan yet.",
+      "lastNote": "Last review note",
+      "sections": {
+        "checks": "Checks",
+        "spots": "Bookable spots"
+      },
+      "checks": {
+        "spots": "Spots",
+        "spotsValue": "{total} total, {bookable} bookable",
+        "floor": "Floor size",
+        "price": "Price from",
+        "photos": "Photos"
+      },
+      "spotCols": {
+        "name": "Spot",
+        "kind": "Kind",
+        "seats": "Seats / sleeps",
+        "price": "Price"
+      },
+      "offline": "Not bookable",
+      "approve": "Approve and publish",
+      "reject": "Request changes",
+      "confirmReject": "Send back to merchant",
+      "reasonLabel": "What should the merchant change?",
+      "reasonPlaceholder": "e.g. Room 3 has no price. Add prices for every room and resubmit.",
+      "approveConfirm": "Publish {name}? Guests will be able to book it.",
+      "approvedNotice": "{name} is live for guests.",
+      "rejectedNotice": "{name} was sent back to the merchant with your notes.",
+      "openGuestView": "Open guest view"
+    },
+    "shell": {
+      "portal": "የአስተዳዳሪ ፖርታል",
+      "navLabel": "የአስተዳዳሪ ክፍሎች",
+      "role": "የተገዢነት ኃላፊ",
+      "nav": {
+        "overview": "ዳሽቦርድ",
+        "verifications": "የማረጋገጫ ወረፋ",
+        "properties": "ዝርዝሮች እና የወለል ካርታዎች"
+      }
+    },
+    "sla": {
+      "done": "ተጠናቋል",
+      "track": "በጊዜው",
+      "due": "በ{hours} ሰዓት ውስጥ",
+      "today": "ዛሬ ይጠበቃል",
+      "late": "እርምጃ ያስፈልጋል"
+    },
+    "docs": {
+      "tradeLicense": "የንግድ ፈቃድ",
+      "tinCertificate": "የቲን ሰርተፊኬት",
+      "ownerId": "የባለቤት መታወቂያ"
+    },
+    "reject": {
+      "close": "ዝጋ",
+      "primary": "ዋና የውድቅ ምክንያት ይምረጡ",
+      "replace": "ነጋዴው መተካት ያለበት ሰነዶች",
+      "note": "ብጁ ምክንያት / ዝርዝር ማስታወሻ",
+      "placeholder": "ነጋዴው ችግሩን ፈትቶ እንደገና እንዲያስገባ የሚረዱ ዝርዝሮችን ይጻፉ…",
+      "counter": "ቢያንስ {min} ፊደላት ያስፈልጋሉ · {count}/{min}",
+      "cancel": "ይቅር",
+      "saving": "በማስቀመጥ ላይ…"
+    },
+    "preview": {
+      "close": "ዝጋ",
+      "missing": "አልተሰቀለም",
+      "noLink": "የማውረጃ ማገናኛው ጊዜው አልፏል። ማመልከቻውን ዘግተው እንደገና ይክፈቱ።",
+      "zoomIn": "አጉላ",
+      "zoomOut": "አሳንስ",
+      "fit": "ከስፋት ጋር አስማማ",
+      "download": "አውርድ",
+      "downloadPdf": "PDF አውርድ",
+      "count": "{index} ከ{total} ሰነዶች",
+      "previous": "ቀዳሚ",
+      "next": "ቀጣይ",
+      "flag": "ሰነዱን ጠቁም",
+      "flagged": "ተጠቁሟል",
+      "approve": "ሰነዱን አጽድቅ",
+      "approved": "ጸድቋል"
+    },
+    "history": {
+      "empty": "እስካሁን ውሳኔ የለም።",
+      "someone": "አንድ ሰው",
+      "submitted": "በ{by} ገብቷል",
+      "resubmitted": "በ{by} እንደገና ገብቷል",
+      "approved": "በ{by} ጸድቋል",
+      "rejected": "በ{by} ተመልሷል",
+      "submittedVersion": "v{version} ረቂቅ በ{by} ገብቷል",
+      "resubmittedVersion": "v{version} በ{by} እንደገና ገብቷል",
+      "approvedVersion": "v{version} በ{by} ታትሟል",
+      "rejectedVersion": "v{version} ለማስተካከያ በ{by} ተመልሷል"
+    },
+    "queue": {
+      "crumbAdmin": "አስተዳዳሪ",
+      "title": "የማረጋገጫ ወረፋ",
+      "subtitle": "የነጋዴ ምዝገባ ማመልከቻዎችን ይገምግሙ እና ያረጋግጡ",
+      "queueClear": "ወረፋው ባዶ ነው",
+      "loadFailed": "ማመልከቻዎችን መጫን አልተቻለም።",
+      "retry": "እንደገና ሞክር",
+      "kpi": {
+        "pending": "ግምገማ በመጠባበቅ ላይ",
+        "pendingHint": "ውሳኔ በመጠበቅ ላይ",
+        "returned": "የተመለሱ",
+        "returnedHint": "የነጋዴ እርምጃ ያስፈልጋል",
+        "approved": "የጸደቁ",
+        "approvedHint": "የተረጋገጡ ነጋዴዎች",
+        "avg": "አማካይ የግምገማ ጊዜ",
+        "target": "ግብ፡ 1–2 የሥራ ቀናት",
+        "hours": "{n} ሰ",
+        "days": "{n} ቀ"
+      },
+      "search": "በንግድ ስም፣ ሕጋዊ ስም ወይም ማጣቀሻ ይፈልጉ (ለምሳሌ MV-2026-0142)…",
+      "typeLabel": "የንግድ ዓይነት",
+      "typeAll": "የንግድ ዓይነት፡ ሁሉም",
+      "typeStay": "ማረፊያ",
+      "typeDining": "ምግብ ቤት",
+      "subcityLabel": "ክፍለ ከተማ",
+      "subcityAll": "ክፍለ ከተማ፡ ሁሉም",
+      "filters": {
+        "all": "ሁሉም ({count})",
+        "pending": "በመጠባበቅ ላይ ({count})",
+        "rejected": "የተመለሱ ({count})",
+        "approved": "የጸደቁ ({count})"
+      },
+      "cols": {
+        "ref": "ማጣቀሻ",
+        "business": "ንግድ እና ሕጋዊ ስም",
+        "type": "ዓይነት",
+        "subcity": "ክፍለ ከተማ",
+        "submitted": "የገባበት (ግሪጎሪያን + ኢ.ዘ.)",
+        "documents": "ሰነዶች",
+        "sla": "SLA",
+        "status": "ሁኔታ"
+      },
+      "kind": {
+        "stay": "ማረፊያ",
+        "dining": "ምግብ ቤት"
+      },
+      "docs": "{count}/{total} ተሰቅሏል",
+      "status": {
+        "pending": "በግምገማ ላይ",
+        "approved": "ጸድቋል",
+        "rejected": "ተመልሷል"
+      },
+      "caughtUp": {
+        "title": "ሁሉም ተጠናቋል",
+        "body": "በወረፋው ውስጥ ያሉ ሁሉም የነጋዴ ማረጋገጫ ማመልከቻዎች ተገምግመዋል።",
+        "viewApproved": "የጸደቁትን ይመልከቱ ({count})",
+        "refresh": "ወረፋውን አድስ"
+      },
+      "noMatch": {
+        "title": "የሚዛመድ ማመልከቻ የለም",
+        "body": "ሌላ ፍለጋ ይሞክሩ ወይም ማጣሪያዎቹን ያጽዱ።"
+      },
+      "showing": "{total} ማመልከቻዎች ውስጥ {from}–{to} በማሳየት ላይ",
+      "previous": "ቀዳሚ",
+      "next": "ቀጣይ"
+    },
+    "review": {
+      "loadFailed": "ይህን ማመልከቻ መጫን አልተቻለም።",
+      "retry": "እንደገና ሞክር",
+      "actionFailed": "ውሳኔውን ማስቀመጥ አልተቻለም።",
+      "previous": "ቀዳሚ",
+      "next": "ቀጣይ",
+      "anAdmin": "አስተዳዳሪ",
+      "decided": "ቀድሞውኑ በ{by} {decision} · {when}። ይህ ማመልከቻ ለንባብ ብቻ ነው።",
+      "submitted": "የገባበት {greg} / {ec} · {time}",
+      "slaTarget": "የSLA ግብ",
+      "slaTargetValue": "1–2 የሥራ ቀናት ግብ",
+      "slaLate": "በ{hours} ሰዓት ዘግይቷል",
+      "slaDone": "ውሳኔ ተሰጥቷል",
+      "details": {
+        "title": "የንግድ እና የክፍያ ዝርዝሮች",
+        "registry": "የኢትዮጵያ መዝገብ",
+        "legalName": "ሕጋዊ ስም",
+        "tradeName": "የንግድ ስም",
+        "type": "የንግድ ዓይነት",
+        "phone": "ስልክ",
+        "applicant": "አመልካች",
+        "email": "ኢሜይል",
+        "address": "ክፍለ ከተማ እና አድራሻ",
+        "description": "ስለ ንግዱ",
+        "payout": "የክፍያ መቀበያ ሂሳብ",
+        "payoutTelebirr": "የክፍያ መቀበያ · ቴሌብር",
+        "show": "አሳይ",
+        "hide": "ደብቅ",
+        "noPayout": "በዚህ ማመልከቻ ላይ የክፍያ ሂሳብ የለም",
+        "accountName": "የሂሳብ ስም፡ {name}",
+        "match": "ስሙ ይዛመዳል",
+        "noMatch": "ስሙ ይለያል — ያረጋግጡ"
+      },
+      "docs": {
+        "title": "የሰነድ ማረጋገጫ",
+        "subtitle": "ከመጨረሻው ማጽደቅ በፊት እያንዳንዱን የተሰቀለ ሰነድ ይመርምሩ።",
+        "count": "{count} ከ{total} ተሰቅሏል",
+        "missing": "አልተሰቀለም",
+        "preview": "ቅድመ እይታ",
+        "approve": "አጽድቅ",
+        "flag": "ጠቁም",
+        "verified": "ተረጋግጧል",
+        "flagged": "ተጠቁሟል",
+        "undo": "ለመቀልበስ ይጫኑ"
+      },
+      "actions": {
+        "title": "ውሳኔ እና የግምገማ እርምጃዎች",
+        "checklist": "የተገዢነት ማረጋገጫ ዝርዝር",
+        "checks": {
+          "details": "የንግድ ዝርዝሮች ይዛመዳሉ",
+          "documents": "ሁሉም {count} ሰነዶች ግልጽ እና ትክክለኛ ናቸው",
+          "payout": "የክፍያ ሂሳቡ ከሕጋዊ ስሙ ጋር ይዛመዳል"
+        },
+        "reason": "የመመለሻ / የውድቅ ምክንያት",
+        "reasonPlaceholder": "ምክንያት ይምረጡ (ከመለሱ)…",
+        "notes": "የገምጋሚ ማስታወሻ",
+        "notesPlaceholder": "የውስጥ ማስታወሻ ወይም ለነጋዴው መመሪያ ያክሉ…",
+        "approve": "ንግዱን አጽድቅ እና አረጋግጥ",
+        "return": "ማመልከቻውን መልስ",
+        "saving": "በማስቀመጥ ላይ…",
+        "hintMissing": "ከማጽደቅ በፊት ሦስቱም ሰነዶች ያስፈልጋሉ። እንዲያስገቡ ማመልከቻውን ይመልሱ።",
+        "hintFlagged": "አንድ ሰነድ ተጠቁሟል። ነጋዴው እንዲተካው ማመልከቻውን ይመልሱ።",
+        "hintChecks": "ለማጽደቅ ሁሉንም የማረጋገጫ ነጥቦች ምልክት ያድርጉ።"
+      },
+      "history": "የውሳኔ ታሪክ",
+      "reasons": [
+        "ጊዜው ያለፈ ወይም የማይነበብ የንግድ ፈቃድ",
+        "የቲን ቁጥር አይዛመድም",
+        "የባለቤት መታወቂያ ከአመልካቹ ጋር አይዛመድም",
+        "የክፍያ ሂሳብ ስም አይዛመድም",
+        "ያልተሟላ ወይም የተሳሳተ አድራሻ"
+      ],
+      "rejectTitle": "ማመልከቻውን ውድቅ አድርግ · {ref}",
+      "confirmReject": "ውድቅ ማድረጉን አረጋግጥ"
+    },
+    "listings": {
+      "title": "ዝርዝሮች እና የወለል ካርታዎች",
+      "subtitle": "አዳዲስ ዝርዝሮች እና የቀጥታ ዝርዝሮች አዲስ የወለል ካርታ ስሪቶች፣ ከቀደመው ጀምሮ።",
+      "queueClear": "ወረፋው ባዶ ነው",
+      "loadFailed": "ዝርዝሮችን መጫን አልተቻለም።",
+      "retry": "እንደገና ሞክር",
+      "kpi": {
+        "pending": "አዳዲስ ዝርዝሮች",
+        "pendingHint": "ቀጥታ ከመሆናቸው በፊት የመጀመሪያ ግምገማ",
+        "versions": "አዳዲስ ስሪቶች",
+        "versionsHint": "ረቂቅ ያላቸው የቀጥታ ዝርዝሮች",
+        "changes": "ለማስተካከያ የተመለሱ",
+        "changesHint": "ነጋዴውን በመጠበቅ ላይ",
+        "live": "የቀጥታ ዝርዝሮች",
+        "liveHint": "እንግዶች ሊይዟቸው ይችላሉ"
+      },
+      "search": "በዝርዝር፣ በክፍለ ከተማ ወይም በነጋዴ ይፈልጉ…",
+      "typeLabel": "የዝርዝር ዓይነት",
+      "typeAll": "ዓይነት፡ ሁሉም",
+      "typeStay": "ማረፊያ",
+      "typeDining": "ምግብ ቤት",
+      "tabs": {
+        "pending": "ለግምገማ ({count})",
+        "changes_requested": "የተመለሱ ({count})",
+        "live": "ቀጥታ ({count})"
+      },
+      "empty": {
+        "pending": "ሁሉም ተጠናቋል",
+        "changes_requested": "ነጋዴዎችን የሚጠብቅ የለም",
+        "live": "እስካሁን የቀጥታ ዝርዝር የለም"
+      },
+      "emptyBody": "ነጋዴ ዝርዝር ወይም አዲስ የወለል ካርታ ስሪት ሲያስገባ እዚህ ይታያል።",
+      "noMatch": "የሚዛመድ ዝርዝር የለም",
+      "viewLive": "ቀጥታዎቹን ይመልከቱ ({count})",
+      "refresh": "ወረፋውን አድስ",
+      "cols": {
+        "listing": "ዝርዝር እና ነጋዴ",
+        "type": "ዓይነት",
+        "subcity": "ክፍለ ከተማ",
+        "spots": "ቦታዎች",
+        "submitted": "የገባበት (ግሪጎሪያን + ኢ.ዘ.)",
+        "sla": "SLA",
+        "status": "ሁኔታ"
+      },
+      "kind": {
+        "stay": "ማረፊያ",
+        "dine": "ምግብ ቤት"
+      },
+      "status": {
+        "pending": "አዲስ ዝርዝር",
+        "version": "አዲስ ስሪት",
+        "live": "ቀጥታ",
+        "changes_requested": "ተመልሷል"
+      }
+    },
+    "listing": {
+      "loadFailed": "ይህን ዝርዝር መጫን አልተቻለም።",
+      "retry": "እንደገና ሞክር",
+      "actionFailed": "ውሳኔውን ማስቀመጥ አልተቻለም።",
+      "previous": "ቀዳሚ",
+      "next": "ቀጣይ",
+      "groundFloor": "የመሬት ወለል",
+      "floorsCount": "{count} ወለሎች",
+      "versionDraft": "v{version} ረቂቅ",
+      "versionPending": "ስሪት {version} · ግምገማ በመጠባበቅ ላይ",
+      "versionLive": "ስሪት {version} · ቀጥታ",
+      "submittedBy": "ያስገባው",
+      "slaTarget": "የSLA ግብ፡",
+      "slaValue": "የ24 ሰዓት የግምገማ ግብ",
+      "slaLate": "በ{hours} ሰዓት ዘግይቷል",
+      "notPendingLive": "ይህ ዝርዝር ቀጥታ ነው፤ ግምገማ እየጠበቀ አይደለም (የመጨረሻ ውሳኔ {when})።",
+      "notPendingReturned": "ለነጋዴው ተመልሷል፡ “{note}”",
+      "notPendingDraft": "ነጋዴው ይህን ዝርዝር እስካሁን አላስገባም።",
+      "tabs": {
+        "map": "የወለል ካርታ ልዩነት እና ቅድመ እይታ",
+        "photos": "የዝርዝር ፎቶዎች እና አገልግሎቶች ({count})",
+        "pricing": "ዋጋ እና የብር ተመኖች"
+      },
+      "floorsLabel": "ወለሎች",
+      "floorTab": "{name} ({count} ቦታዎች)",
+      "compare": "ከቀጥታ v{version} ጋር አወዳድር",
+      "compareNone": "ለማወዳደር እስካሁን የቀጥታ ስሪት የለም",
+      "emptyFloor": "በዚህ ወለል ላይ እስካሁን ምንም የለም።",
+      "common": "የጋራ ቦታ",
+      "areaType": {
+        "room": "ክፍል",
+        "hall": "የምግብ አዳራሽ",
+        "terrace": "እርከን",
+        "vip": "VIP ክፍል",
+        "bar": "ባር",
+        "common": "የጋራ ቦታ"
+      },
+      "feature": {
+        "door": "በር",
+        "window": "መስኮት",
+        "reception": "እንግዳ መቀበያ",
+        "stairs": "ደረጃ",
+        "kitchen": "ኩሽና",
+        "restroom": "መጸዳጃ",
+        "plant": "ተክሎች"
+      },
+      "cardStatus": {
+        "unchanged": "ተረጋግጧል",
+        "price": "ዋጋ ተቀይሯል",
+        "updated": "ተሻሽሏል",
+        "new": "አዲስ",
+        "removed": "ተወግዷል",
+        "active": "ንቁ",
+        "inactive": "ንቁ ያልሆነ"
+      },
+      "summary": {
+        "single": "ነጠላ አልጋ · {guests} እንግዶች",
+        "double": "ድርብ አልጋ · {guests} እንግዶች",
+        "twin": "መንታ አልጋዎች · {guests} እንግዶች",
+        "beds": "{count} አልጋዎች · {guests} እንግዶች",
+        "table": "ጠረጴዛ · {guests} መቀመጫዎች",
+        "tables": "{count} ጠረጴዛዎች · {guests} መቀመጫዎች"
+      },
+      "baseRate": "መነሻ ዋጋ",
+      "perNight": "{price} ብር/ሌሊት",
+      "guests": "{count} እንግዶች",
+      "auto": {
+        "title": "ራስ-ሰር ፍተሻዎች፡",
+        "insideOk": "ሁሉም ቦታዎች በትክክለኛ ክፍሎች ውስጥ ናቸው",
+        "insideBad": "{count} ቦታዎች ከክፍል ውጭ ናቸው",
+        "pricedOk": "ሁሉም ንቁ ቦታዎች የብር ዋጋ አላቸው",
+        "pricedBad": "{count} ንቁ ቦታዎች ዋጋ የላቸውም",
+        "overlapOk": "የሚደራረቡ ቦታዎች የሉም",
+        "overlapBad": "{count} የቦታ ጥንዶች ይደራረባሉ",
+        "namesOk": "እያንዳንዱ ቦታ ስም አለው",
+        "namesBad": "{count} ቦታዎች ስም የላቸውም",
+        "photosOk": "{count} ፎቶዎች ተሰቅለዋል (3+ ያስፈልጋል)",
+        "photosBad": "ከሚያስፈልጉት 3 ፎቶዎች {count} ብቻ ተሰቅለዋል",
+        "coverOk": "የሽፋን ፎቶ ተቀምጧል",
+        "coverBad": "የሽፋን ፎቶ የለም"
+      },
+      "photos": {
+        "title": "የቀረቡ ፎቶዎች ({count})",
+        "subtitle": "የክፍል ትክክለኛነትን፣ ብርሃንን እና ከ{name} v{version} ጋር መጣጣምን ያረጋግጡ",
+        "verifiedCount": "{done} ከ{count} ተረጋግጠዋል",
+        "none": "ምንም ፎቶ አልተሰቀለም",
+        "noneBody": "ዝርዝሩን ይመልሱ እና ቢያንስ ሦስት ፎቶዎችን ይጠይቁ።",
+        "open": "ፎቶ {n} ክፈት",
+        "verified": "ተረጋግጧል",
+        "flagged": "ተጠቁሟል",
+        "cover": "ሽፋን",
+        "photo": "ፎቶ {n}",
+        "coverHint": "የሽፋን ፎቶ",
+        "approve": "እንደተረጋገጠ ምልክት አድርግ",
+        "flag": "ፎቶውን ጠቁም"
+      },
+      "amenities": {
+        "title": "የንብረት እና የክፍል አገልግሎቶች",
+        "connectivity": "ግንኙነት እና ሥራ",
+        "comfort": "ምቾት እና ቆይታ",
+        "hospitality": "መስተንግዶ እና ተደራሽነት",
+        "none": "በማንኛውም ቦታ ላይ አገልግሎት አልተዘረዘረም።"
+      },
+      "pricing": {
+        "title": "ዋጋ እና የብር ተመኖች",
+        "subtitle": "ለእያንዳንዱ ሊያዝ የሚችል ቦታ የሌሊት ወይም የቦታ ማስያዣ ዋጋ።",
+        "from": "ከ{price} ብር ጀምሮ",
+        "spot": "ቦታ",
+        "area": "ክፍል / ቦታ",
+        "capacity": "አቅም",
+        "live": "ቀጥታ v{version}",
+        "proposed": "የቀረበ v{version}",
+        "rate": "ዋጋ",
+        "change": "ለውጥ",
+        "inactive": "ንቁ ያልሆነ",
+        "noPrice": "ዋጋ የለም",
+        "changes": {
+          "same": "—",
+          "new": "አዲስ ቦታ",
+          "removed": "ተወግዷል"
+        },
+        "vatNote": "ዋጋዎቹ ለእንግዶች እንደሚታየው ተ.እ.ታ እና የአገልግሎት ክፍያን ያካትታሉ"
+      },
+      "actions": {
+        "title": "የጥራት እና የተገዢነት ማረጋገጫ",
+        "checks": {
+          "layout": "የወለል ካርታው ከንብረቱ ፎቶዎች ጋር ይዛመዳል",
+          "pricing": "የብር ዋጋ እና ተ.እ.ታ/የአገልግሎት ክፍያ ግልጽ ነው",
+          "capacity": "አቅም እና የአልጋ/ጠረጴዛ ብዛት ትክክል ነው",
+          "amenities": "አሳሳች አገልግሎቶች የሉም"
+        },
+        "reason": "የመመለሻ ምክንያት / የተጠየቁ ለውጦች",
+        "reasonPlaceholder": "ከመለሱ ምክንያት ይምረጡ…",
+        "notes": "የገምጋሚ ማስታወሻ",
+        "notesPlaceholder": "ለነጋዴው አስተያየት ያክሉ…",
+        "approve": "ዝርዝሩን አጽድቅ እና አትም",
+        "return": "ለማስተካከያ መልስ",
+        "saving": "በማስቀመጥ ላይ…",
+        "hint": "ለማተም ሁሉንም ነጥቦች ምልክት ያድርጉ።"
+      },
+      "history": "የስሪት እና የኦዲት ታሪክ",
+      "liveNow": "v{version} ለእንግዶች ቀጥታ ነው",
+      "reasons": [
+        "የወለል ካርታው ከፎቶዎቹ ጋር አይዛመድም",
+        "የጎደለ ወይም ግልጽ ያልሆነ ዋጋ",
+        "አቅም ወይም የአልጋ ብዛት የተሳሳተ ይመስላል",
+        "አሳሳች አገልግሎቶች",
+        "ፎቶዎች ጥቂት ወይም ዝቅተኛ ጥራት"
+      ],
+      "returnTitle": "ለማስተካከያ መልስ · {name}",
+      "confirmReturn": "ለነጋዴው መልስ"
+    }
+  },
+  "erp": {
+    "refresh": "አድስ",
+    "cancel": "ሰርዝ",
+    "signOut": "ውጣ",
+    "guestSite": "የእንግዳ ድረ-ገጽ",
+    "breadcrumb": "Breadcrumb",
+    "language": "Language",
+    "locked": "Locked",
+    "lockedHint": "Available after your merchant application is approved",
+    "roles": {
+      "guest": "Guest",
+      "merchant": "Merchant",
+      "admin": "Administrator"
+    },
+    "history": {
+      "submitted": "Application submitted",
+      "resubmitted": "Application resubmitted",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    }
+  },
+  "guest": {
+    "nav": {
+      "discover": "ያስሱ",
+      "bookings": "ቦታ ማስያዣዎቼ",
+      "listProperty": "ንብረትዎን ያስመዝግቡ",
+      "myProperties": "ንብረቶቼ",
+      "application": "ማመልከቻዬ",
+      "admin": "የአስተዳዳሪ ገጽ",
+      "signIn": "ግባ",
+      "register": "ይመዝገቡ",
+      "signOut": "ውጣ",
+      "account": "መለያ",
+      "stays": "ማረፊያዎች",
+      "dining": "ምግብ ቤቶች",
+      "howItWorks": "እንዴት ይሰራል",
+      "merchantPortal": "የነጋዴ ፖርታል",
+      "upcoming": "የሚመጣ፡ {venue} · {date} · {spot}"
+    },
+    "footer": {
+      "copy": "© {year} አቢሲኒያ ቡኪንግ። አዲስ አበባ፣ ኢትዮጵያ።",
+      "stays": "ማረፊያዎች",
+      "dining": "ምግብ ቤቶች",
+      "help": "እገዛ",
+      "terms": "ውሎች",
+      "privacy": "ግላዊነት"
+    },
+    "home": {
+      "title": "አዲስ አበባ፣ ተይዟል።",
+      "subtitle": "የተረጋገጡ ማረፊያዎችና ምግብ ቤቶች በቀጥታ ክፍት ቦታ እና ግልጽ የብር ዋጋ።",
+      "stay": "ማረፊያ",
+      "dine": "ምግብ",
+      "subcity": "ክፍለ ከተማ",
+      "anyArea": "መላው አዲስ አበባ",
+      "dates": "ቀናት",
+      "date": "ቀን",
+      "time": "ሰዓት",
+      "guests": "እንግዶች",
+      "guestCount": "{count, plural, one {# እንግዳ} other {# እንግዶች}}",
+      "search": "ፈልግ",
+      "searchIn": "በ{area} {kind, select, stay {ማረፊያ} other {ጠረጴዛ}} ፈልግ",
+      "availableNow": "አሁን ክፍት",
+      "verified": "የተረጋገጠ",
+      "under": "ከ{amount} ብር በታች",
+      "inventoryNote": "ዋጋዎች በኢትዮጵያ ብር (ETB)",
+      "liveTitle": "በአዲስ አበባ ክፍት",
+      "resultsTitle": "በ{area} {kind, select, stay {ማረፊያዎች} other {ምግብ ቤቶች}}",
+      "venues": "{count} ቦታዎች",
+      "clear": "ሁሉንም አሳይ",
+      "spotsFree": "{kind, select, stay {{count} ክፍሎች ክፍት} other {{count} ጠረጴዛዎች ክፍት}}",
+      "spotsHeld": "{count} በመያዝ ላይ",
+      "new": "አዲስ",
+      "perNight": "/ ሌሊት",
+      "perTable": "/ ጠረጴዛ",
+      "reserve": "ያዙ",
+      "loading": "በመጫን ላይ…",
+      "loadError": "ቦታዎችን መጫን አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።",
+      "retry": "እንደገና ሞክር",
+      "emptyTitle": "ለእነዚህ ቀናት ክፍት ቦታ የለም",
+      "emptyBody": "ሌሎች ቀናትን ወይም ሌላ ክፍለ ከተማ ይሞክሩ።",
+      "noneLiveTitle": "እስካሁን የተከፈተ ቦታ የለም",
+      "noneLiveBody": "አዳዲስ ሆቴሎችና ምግብ ቤቶች እንደጸደቁ እዚህ ይታያሉ።",
+      "dateError": "የመውጫ ቀን ከመግቢያ ቀን በኋላ መሆን አለበት።",
+      "noSpots": {
+        "title": "በ{area} ነጻ ቦታ የለም",
+        "body": "ለ{date} ({eth}) ክፍት {kind, select, stay {ክፍሎች} other {ጠረጴዛዎች}} አላገኘንም። በአቅራቢያ ያሉ ክፍለ ከተሞችን ይሞክሩ ወይም ቀኑን ይቀይሩ።",
+        "searchNearby": "{a} እና {b} ፈልግ",
+        "tryDates": "{dates} ሞክር",
+        "from": "ከ",
+        "fullyBooked": "· ለእነዚህ ቀናት ሙሉ በሙሉ ተይዟል",
+        "noReviewsTitle": "እስካሁን ግምገማ የለም",
+        "noReviewsBody": "ከቆይታዎ በኋላ ስለ {name} ልምድዎን የሚያጋሩ የመጀመሪያው እንግዳ ይሁኑ።",
+        "writeReview": "ግምገማ ጻፍ",
+        "reviewAfterStay": "ከቆይታዎ በኋላ ይገኛል"
+      }
+    },
+    "venue": {
+      "back": "ወደ ፍለጋ ተመለስ",
+      "liveFloor": "ቀጥታ ወለል",
+      "map": "ካርታ",
+      "list": "ዝርዝር",
+      "free": "ክፍት",
+      "held": "ተይዟል",
+      "booked": "ተይዟል (የተከፈለ)",
+      "selected": "የተመረጠ",
+      "offline": "አይገኝም",
+      "floorTitle": "{kind, select, stay {ክፍልዎን ይምረጡ} other {ጠረጴዛዎን ይምረጡ}}",
+      "floorHint": "ክፍት {kind, select, stay {ክፍል} other {ጠረጴዛ}} ይምረጡ፤ ሲከፍሉ ለ10 ደቂቃ ይያዝልዎታል።",
+      "checkinTag": "{date} · {nights} ሌሊት",
+      "dineTag": "{date}",
+      "sleeps": "{count} ሰው",
+      "seats": "{count} መቀመጫ",
+      "otherSpots": "ሌሎች ቦታዎች",
+      "walkway": "የጋራ መተላለፊያ",
+      "walkwayNote": "ሲደርሱ አቅጣጫ ይጠይቁ",
+      "breakdown": "የዋጋ ዝርዝር",
+      "breakdownSub": "የ{name} ግልጽ የብር ዋጋ",
+      "lineStay": "{spot} ({nights} ሌሊት × {rate})",
+      "lineDine": "{spot} (ጠረጴዛ)",
+      "serviceFee": "የአገልግሎት ክፍያ (7%)",
+      "vat": "ተ.እ.ታ (15%)",
+      "total": "ጠቅላላ",
+      "nothingAdded": "ሲከፍሉ ምንም አይጨመርም",
+      "pick": "ዋጋውን ለማየት ክፍት {kind, select, stay {ክፍል} other {ጠረጴዛ}} ይምረጡ።",
+      "hold": "ያዝና ክፈል ({total})",
+      "holding": "በመያዝ ላይ…",
+      "signInToHold": "ለማስያዝ ይግቡ",
+      "about": "ስለዚህ ቦታ",
+      "policy": "ስረዛ",
+      "policyText": "{policy, select, non_refundable {ይህ ቦታ ተመላሽ አይደረግም።} moderate {ከመግቢያ 24 ሰዓት በፊት ከሰረዙ 50% ተመላሽ።} other {ከመግቢያ 24 ሰዓት በፊት በነጻ መሰረዝ ይቻላል።}}",
+      "taken": "ይህ ቦታ አሁን ተይዟል። እባክዎ ሌላ ይምረጡ።",
+      "notFound": "ይህ ቦታ አይገኝም።",
+      "notFoundBody": "በግምገማ ላይ ሊሆን ወይም ከዝርዝር ሊወጣ ይችላል።",
+      "noFloor": "ይህ ቦታ ወለሉን ገና አላተመም።",
+      "verified": "የተረጋገጠ ንግድ",
+      "tooSmall": "ለ{count} ሰው አይበቃም",
+      "heldFor": "ክፍያ እስኪያጠናቅቁ ለ{time} ተይዟል",
+      "holdExpired": "የ10 ደቂቃ መያዣዎ አልቋል። ለመቀጠል ቦታውን እንደገና ይምረጡ።",
+      "conflict": {
+        "takenChip": "ቦታው አይገኝም",
+        "takenTitle": "ይህ ቦታ አሁን ተይዟል",
+        "takenBody": "{name} አሁን በሌላ እንግዳ ተይዟል። በምትኩ ከእነዚህ አቅራቢያ ነጻ ቦታዎች አንዱን ይምረጡ።",
+        "takenNone": "{name} አሁን በሌላ እንግዳ ተይዟል፤ ለእነዚህ ቀናት በአቅራቢያ ነጻ ቦታ የለም። ሌላ ቀን ወይም ሌላ ቦታ ይሞክሩ።",
+        "nearby": "በአቅራቢያ ያሉ ነጻ ቦታዎች",
+        "instant": "ፈጣን ማረጋገጫ",
+        "chip": "{name}{area, select, other { · {area}} none {}} (ነጻ)",
+        "rate": "ተጨማሪ ክፍያ የለም · ዋጋ {price}",
+        "select": "{name} ምረጥ",
+        "dismiss": "ዝጋ",
+        "expiredChip": "ቆይታው አልፏል",
+        "expiredTitle": "የያዙት ጊዜ አልፏል",
+        "expiredBody": "በ{name} ላይ የነበረዎት የ10 ደቂቃ ቆይታ በ<b>{time}</b> አብቅቷል። አሁንም ነጻ ከሆነ እንደገና ይያዙት።",
+        "perNight": "በሌሊት",
+        "perBooking": "በቦታ ማስያዣ",
+        "pickAnother": "ሌላ {kind, select, stay {ክፍል} other {ጠረጴዛ}} ምረጥ",
+        "holdAgain": "{name}ን እንደገና ያዝ"
+      },
+      "loading": "የወለል ካርታውን በመጫን ላይ…"
+    },
+    "checkout": {
+      "title": "ክፍያ · {name}",
+      "back": "ወደ ቦታው ተመለስ",
+      "held": "{spot} ለ{time} ተይዟል · ሰዓቱ ሳያልቅ ክፍያውን ያጠናቅቁ",
+      "expired": "የመያዣ ጊዜዎ አልፏል። ተመልሰው ቦታውን እንደገና ይምረጡ።",
+      "contact": "የእንግዳ መረጃ",
+      "required": "ለመግቢያ ያስፈልጋል",
+      "fullName": "ሙሉ ስም",
+      "phone": "የኢትዮጵያ ስልክ ቁጥር",
+      "phoneHint": "ማረጋገጫዎና ደረሰኝዎ በቦታ ማስያዣዎቼ ውስጥ ይቀመጣሉ።",
+      "phoneError": "ትክክለኛ ቁጥር ያስገቡ፣ ለምሳሌ +251 91 123 4567",
+      "nameError": "በመታወቂያዎ ላይ ያለውን ስም ያስገቡ",
+      "method": "የክፍያ መንገድ",
+      "encrypted": "የተመሰጠረ",
+      "recommended": "የሚመከር",
+      "methods": {
+        "telebirr": "ቴሌብር",
+        "telebirrSub": "ፈጣን የሞባይል ገንዘብ · USSD ወይም መተግበሪያ",
+        "mpesa": "ኤም-ፔሳ",
+        "mpesaSub": "የሳፋሪኮም ኢትዮጵያ ዋሌት",
+        "ethiopay": "የባንክ ዝውውር",
+        "ethiopaySub": "ንግድ ባንክ / ዳሽን / አዋሽ",
+        "card": "ካርድ",
+        "cardSub": "ቪዛ / ማስተርካርድ"
+      },
+      "guests": "{count} እንግዶች",
+      "nights": "{count} ሌሊት",
+      "pay": "{total} በ{method} ክፈል",
+      "paying": "ክፍያ በማረጋገጥ ላይ…",
+      "demo": "የሙከራ ሁኔታ፦ ክፍያዎች ይመሰላሉ፤ ምንም ገንዘብ አይቆረጥም።",
+      "failed": "ክፍያው አልተሳካም",
+      "failedBody": "ምንም አልተቆረጠም። መረጃዎን አረጋግጠው እንደገና ይሞክሩ።",
+      "failedTitle": "ክፍያው ሊጠናቀቅ አልቻለም",
+      "failedLead": "የ{method} ክፍያዎ ውድቅ ሆኗል ወይም ጊዜው አልፏል። ቦታዎ አሁንም ለ<b>{time}</b> ተይዟል።",
+      "retryWith": "የ{method} ክፍያን እንደገና ሞክር",
+      "switchTo": "ወደ {methods} ቀይር",
+      "or": " ወይም ",
+      "lastDeclined": "የመጨረሻው ሙከራ ውድቅ ሆኗል",
+      "pendingTitle": "የክፍያ ማረጋገጫ በመጠበቅ ላይ",
+      "pendingBody": "ወደ {phone} የተላከውን የ{method} ጥያቄ ያጽድቁ። ይህን ገጽ ክፍት ያድርጉ — በራሱ ይዘምናል።"
+    },
+    "booking": {
+      "confirmed": "ቦታዎ ተረጋግጧል!",
+      "savedTo": "ደረሰኝዎ በ{email} ተቀምጧል",
+      "ref": "መለያ ቁጥር",
+      "copy": "ቁጥሩን ቅዳ",
+      "copied": "ተቀድቷል",
+      "detail": "የቦታ ማስያዣ ዝርዝር",
+      "cancelledTitle": "ቦታ ማስያዣው ተሰርዟል",
+      "pastTitle": "ቆይታው ተጠናቋል",
+      "reserved": "{kind, select, stay {የተያዘ ክፍል} other {የተያዘ ጠረጴዛ}}",
+      "sleeps": "{count} ሰው",
+      "checkIn": "መግቢያ",
+      "checkOut": "መውጫ",
+      "reservation": "ቦታ ማስያዣ",
+      "receipt": "የክፍያ ደረሰኝ",
+      "paidVia": "በ{method} ተከፍሏል",
+      "paid": "ተከፍሏል",
+      "freeUntil": "እስከ {date} በነጻ መሰረዝ ይቻላል",
+      "noRefund": "ተመላሽ የለውም",
+      "directions": "አቅጣጫ",
+      "download": "ደረሰኝ አውርድ",
+      "home": "ወደ መነሻ",
+      "myBookings": "ቦታ ማስያዣዎቼን እይ",
+      "cancel": "ቦታ ማስያዣውን ሰርዝ",
+      "cancelling": "በመሰረዝ ላይ…",
+      "cancelConfirm": "ይህን ቦታ ማስያዣ ይሰርዙ? ተመላሹ በቦታው ደንብ ይወሰናል።",
+      "refund": "ተሰርዟል። {amount} ተመላሽ ወደ ከፈሉበት መንገድ በሂደት ላይ ነው።",
+      "notFound": "ይህን ቦታ ማስያዣ ማግኘት አልተቻለም።",
+      "status": {
+        "confirmed": "ተረጋግጧል",
+        "cancelled": "ተሰርዟል",
+        "pending": "በሂደት ላይ"
+      }
+    },
+    "bookings": {
+      "title": "ቦታ ማስያዣዎቼ",
+      "subtitle": "በአዲስ አበባ ያስያዟቸው ማረፊያዎችና ምግብ ቤቶች።",
+      "upcoming": "መጪ",
+      "past": "ያለፉ",
+      "cancelled": "የተሰረዙ",
+      "confirmedPaid": "ተረጋግጧል · {amount} ተከፍሏል",
+      "stay": "ማረፊያ",
+      "dine": "ጠረጴዛ",
+      "directions": "አቅጣጫ",
+      "details": "ዝርዝር",
+      "freeUntil": "እስከ {date} በነጻ መሰረዝ",
+      "noRefund": "ተመላሽ የለውም",
+      "started": "በሂደት ላይ",
+      "pastTitle": "ያለፉ ቦታ ማስያዣዎች",
+      "completed": "ተጠናቋል",
+      "cancelledPill": "ተሰርዟል",
+      "emptyUpcomingTitle": "እስካሁን ቦታ ማስያዣ የለም",
+      "emptyUpcomingBody": "በአዲስ አበባ የሚመጡ የሆቴል ቆይታዎችዎ እና የምግብ ቤት ቦታ ማስያዣዎችዎ እዚህ ይታያሉ።",
+      "emptyPastTitle": "ያለፉ ቦታ ማስያዣዎች የሉም",
+      "emptyPastBody": "ቆይታ ወይም የምግብ ጉብኝት ሲያጠናቅቁ ደረሰኞችዎ እና ታሪክዎ እዚህ ይቀመጣሉ።",
+      "emptyCancelledTitle": "የተሰረዘ የለም",
+      "emptyCancelledBody": "የሰረዟቸው ቦታ ማስያዣዎች ለመዝገብዎ እዚህ ይቀመጣሉ።",
+      "browse": "ቦታዎችን ያስሱ",
+      "loadError": "ቦታ ማስያዣዎችዎን መጫን አልተቻለም።",
+      "offlineBanner": "ከመስመር ውጭ ነዎት · የተቀመጡ ቦታ ማስያዣዎችን በማሳየት ላይ",
+      "cachedLabel": "የተቀመጡ ቦታ ማስያዣዎች",
+      "lastSynced": "ከ{minutes} ደቂቃ በፊት ተመሳስሏል",
+      "activeCount": "{count} ንቁ ቦታ ማስያዣዎች",
+      "completedCount": "{count} የተጠናቀቁ ጉብኝቶች",
+      "discover": "ማረፊያና ምግብ ቤቶችን ያግኙ",
+      "browsePopular": "ታዋቂ ቦታዎችን ያስሱ",
+      "emptyUpcomingFoot": "ፈጣን ማረጋገጫ እና ግልጽ የብር ዋጋ",
+      "emptyPastFoot": "ከክፍያ በኋላ የሚወርዱ የተ.እ.ታ ደረሰኞች"
+    },
+    "landing": {
+      "liveChip": "በ{count} የአዲስ አበባ ክፍለ ከተሞች የቀጥታ ቦታዎች",
+      "title": "በአዲስ አበባ የሚፈልጉትን ክፍል ወይም ጠረጴዛ በትክክል ይያዙ",
+      "subtitle": "የቀጥታ ተገኝነት ያላቸውን የወለል ካርታዎች ያስሱ፣ የመረጡትን ቦታ ለ10 ደቂቃ ይያዙ፣ እና ተ.እ.ታን ጨምሮ በብር በግልጽ ይክፈሉ።",
+      "heroAlt": "በአዲስ አበባ በፀሐይ የበራ የሆቴል አዳራሽ እና ካፌ",
+      "checkIn": "መግቢያ",
+      "checkOut": "መውጫ",
+      "party": "የሰዎች ብዛት",
+      "fewer": "ያነሱ እንግዶች",
+      "more": "ተጨማሪ እንግዶች",
+      "quick": "ፈጣን ማጣሪያዎች፡",
+      "under": "ከ{amount} ብር በታች",
+      "trustLabel": "ለምን ከእኛ ጋር ይያዙ",
+      "trust": {
+        "verified": {
+          "title": "የተረጋገጡ ቦታዎች",
+          "body": "የንግድ ፈቃድ ተረጋግጧል"
+        },
+        "maps": {
+          "title": "የቀጥታ የወለል ካርታዎች",
+          "body": "ትክክለኛ ክፍልዎን ወይም ጠረጴዛዎን ይምረጡ"
+        },
+        "pricing": {
+          "title": "ግልጽ የብር ዋጋ",
+          "body": "ሁሉም ዋጋዎች 15% ተ.እ.ታን ያካትታሉ"
+        },
+        "payments": {
+          "title": "የሀገር ውስጥ ክፍያዎች",
+          "body": "በቴሌብር / ሲቢኢ ብር / ቻፓ ይክፈሉ"
+        }
+      },
+      "liveEyebrow": "የቀጥታ ቦታዎች",
+      "resultsEyebrow": "የፍለጋ ውጤቶች",
+      "liveTitle": "አሁን በአዲስ አበባ ቀጥታ",
+      "viewAll": "ሁሉንም ቦታዎች ይመልከቱ",
+      "restaurant": "ምግብ ቤት",
+      "stayType": "ማረፊያ",
+      "held": "{count} ተይዟል",
+      "perDeposit": "/ ቅድመ ክፍያ",
+      "perNight": "/ ሌሊት",
+      "howEyebrow": "ቀላል 3 ደረጃዎች",
+      "howTitle": "አቢሲኒያ ቡኪንግ እንዴት ይሰራል",
+      "how": {
+        "pick": {
+          "title": "በቀጥታ ካርታው ላይ ቦታዎን ይምረጡ",
+          "body": "ትክክለኛ የክፍል ቁጥሮችን ወይም ጠረጴዛዎችን ከነጻ፣ ተይዟል እና ተመዝግቧል ሁኔታዎች ጋር ይመልከቱ።"
+        },
+        "hold": {
+          "title": "ለ10 ደቂቃ ይያዙት",
+          "body": "የብር ዝርዝሩን እየገመገሙ የመረጡትን ክፍል ወይም ጠረጴዛ በቀጥታ ቆጣሪ ይያዙ።"
+        },
+        "pay": {
+          "title": "በብር ይክፈሉ እና ፈጣን ማረጋገጫ ያግኙ",
+          "body": "በቴሌብር፣ ሲቢኢ ብር ወይም ቻፓ ክፍያዎን ያጠናቅቁ እና ተ.እ.ታ ያካተተ ደረሰኝ ወዲያውኑ ያግኙ።"
+        }
+      },
+      "areasEyebrow": "አዲስ አበባን ያስሱ",
+      "areasTitle": "በክፍለ ከተማ ያስሱ",
+      "mEyebrow": "ለእንግዳ ተቀባይ ነጋዴዎች",
+      "mTitle": "ሆቴልዎን ወይም ምግብ ቤትዎን ይመዝግቡ",
+      "mBody": "የቀጥታ ክፍልና ጠረጴዛ ተገኝነትን ያስተዳድሩ፣ ቴሌብርና ሲቢኢ ብር ይቀበሉ፣ እና በቀላል የወለል ካርታ ድርብ ቦታ ማስያዝን ያስወግዱ።",
+      "mCta": "ንብረትዎን ይመዝግቡ",
+      "mMore": "ተጨማሪ ይወቁ",
+      "step": "ደረጃ {n}",
+      "mSteps": {
+        "register": {
+          "title": "ይመዝገቡ",
+          "body": "በአዲስ አበባ ቦታዎ ዝርዝር የነጋዴ መለያ ይፍጠሩ።"
+        },
+        "verify": {
+          "title": "ንግድዎን ያረጋግጡ (48 ሰዓት)",
+          "body": "የ48 ሰዓት የማረጋገጫ ምልክት ለማግኘት የኢትዮጵያ የንግድ ፈቃድዎን ይጫኑ።"
+        },
+        "draw": {
+          "title": "የወለል ካርታዎን ይሳሉ",
+          "body": "ክፍሎችን ወይም ጠረጴዛዎችን በእይታ ያስቀምጡ እና ግልጽ የብር ዋጋ ያዘጋጁ።"
+        },
+        "live": {
+          "title": "ቀጥታ ይሁኑ",
+          "body": "ፈጣን ቦታ ማስያዣዎችን እና የብር ክፍያዎችን በቀጥታ መቀበል ይጀምሩ።"
+        }
+      },
+      "faqEyebrow": "ተደጋግመው የሚጠየቁ ጥያቄዎች",
+      "faqTitle": "ማወቅ ያለብዎት ሁሉ",
+      "faq": {
+        "hold": {
+          "q": "የ10 ደቂቃ ቦታ መያዝ እንዴት ይሰራል?",
+          "a": "በቀጥታ የወለል ካርታ ላይ ነጻ ክፍል ወይም ጠረጴዛ ሲመርጡ ለ10 ደቂቃ \"ተይዟል\" በሚል ሁኔታ ለእርስዎ ይቀመጣል። ይህ ሌላ ሰው ቦታዎን ሳይወስድ የብር ዝርዝሩን ገምግመው እንዲከፍሉ ጊዜ ይሰጥዎታል።"
+        },
+        "cancel": {
+          "q": "የስረዛ ፖሊሲው ምንድን ነው?",
+          "a": "እያንዳንዱ ቦታ የራሱን ፖሊሲ ያወጣል፣ ከመክፈልዎ በፊትም ያሳያል። አብዛኞቹ ከመግቢያ 24 ሰዓት በፊት በነጻ መሰረዝ ይፈቅዳሉ፤ የቦታ ማስያዣ ገጽዎ ትክክለኛውን ቀነ ገደብና የሚመለሰውን መጠን ያሳያል።"
+        },
+        "payments": {
+          "q": "የትኞቹ የክፍያ ዘዴዎች ይደገፋሉ?",
+          "a": "ቴሌብር፣ ሲቢኢ ብር፣ ቻፓ እና ዓለም አቀፍ ካርዶች። ሁሉም ዋጋዎች በኢትዮጵያ ብር ናቸው።"
+        },
+        "vat": {
+          "q": "ዋጋዎች ተ.እ.ታን ያካትታሉ? ደረሰኝ አገኛለሁ?",
+          "a": "አዎ። ዋጋዎች 15% ተ.እ.ታን እና የአገልግሎት ክፍያን ያካትታሉ፣ ከመክፈልዎ በፊትም ተዘርዝረው ይታያሉ። ተ.እ.ታ ያካተተ ደረሰኝ ከክፍያ በኋላ ወዲያውኑ በቦታ ማስያዣ ገጽዎ ላይ ይገኛል።"
+        },
+        "verified": {
+          "q": "ቦታዎች በአቢሲኒያ ቡኪንግ እንዴት ይረጋገጣሉ?",
+          "a": "እያንዳንዱ ነጋዴ የንግድ ፈቃድ፣ የግብር ከፋይ ምዝገባ ሰርተፍኬት እና የባለቤት መታወቂያ ያስገባል። ቡድናችን ቦታውና የወለል ካርታው ቀጥታ ከመሆናቸው በፊት በአብዛኛው በ48 ሰዓት ውስጥ ያረጋግጣቸዋል።"
+        }
+      }
+    }
+  },
+  "system": {
+    "notFound": {
+      "chip": "ስህተት 404",
+      "tag": "መንገዱ አልተገኘም",
+      "title": "ገጹ አልተገኘም",
+      "body": "የተከተሉት ገጽ ወይም የቦታ ማገናኛ ተንቀሳቅሶ ወይም ተወግዶ ሊሆን ይችላል።",
+      "action": "ወደ መነሻ ተመለስ"
+    },
+    "server": {
+      "chip": "ስህተት 500",
+      "tag": "የአገልጋይ ችግር",
+      "title": "የሆነ ችግር ተፈጥሯል",
+      "body": "ጊዜያዊ የአገልጋይ ችግር አጋጥሞናል። የማጣቀሻ ኮድ፡ {code}።",
+      "retry": "እንደገና ሞክር",
+      "support": "ድጋፍ ያግኙ"
+    },
+    "session": {
+      "chip": "ክፍለ ጊዜው አልፏል",
+      "tag": "የደህንነት ጊዜ ገደብ",
+      "title": "ክፍለ ጊዜዎ አልፏል",
+      "body": "ለደህንነትዎ እባክዎ እንደገና ይግቡ። የቦታ ማስያዣ ሂደትዎ ተቀምጧል።",
+      "bodyAdmin": "ለደህንነትዎ ግምገማውን ለመቀጠል እባክዎ እንደገና ይግቡ።",
+      "action": "ግባ እና ቀጥል"
+    },
+    "forbidden": {
+      "chip": "ስህተት 403",
+      "tag": "መዳረሻ ተገድቧል",
+      "title": "መዳረሻ ተገድቧል",
+      "bodyMerchant": "የነጋዴ መለያዎ ({email}) የአስተዳዳሪ ኮንሶሉን ለመክፈት ፈቃድ የለውም።",
+      "bodyGuest": "መለያው {email} የአስተዳዳሪ ኮንሶሉን ለመክፈት ፈቃድ የለውም።",
+      "merchantPortal": "ወደ ነጋዴ ፖርታል ሂድ",
+      "switch": "እንደ አስተዳዳሪ ግባ"
+    },
+    "offline": {
+      "banner": "ከመስመር ውጭ ነዎት · አንዳንድ መረጃዎች የቆዩ ሊሆኑ ይችላሉ",
+      "retry": "እንደገና ሞክር",
+      "back": "ተመልሰው መስመር ላይ ነዎት · ሁሉም ቦታ ማስያዣዎች ተመሳስለዋል"
+    }
   }
 }

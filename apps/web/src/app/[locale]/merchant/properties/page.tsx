@@ -5,7 +5,10 @@ import { useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import type { MerchantPropertySummary } from '@ethiopia-booking/api-types';
+import '@/components/erp/erp.css';
+import { Icon } from '@/components/guest/ui';
 import { MerchantLayout } from '@/components/merchant/MerchantLayout';
+import '@/components/merchant/empty.css';
 import { api, getToken } from '@/lib/api-client';
 
 type Filter = 'all' | 'live' | 'draft' | 'pending';
@@ -54,14 +57,72 @@ export default function MerchantPropertiesPage() {
         </div>
       </div>
 
-      <div className="merchant-property-grid mt-2">
+      {!loading && filter === 'all' && (properties.length === 0 || properties.some((p) => !p.roomCount)) && (
+        <>
+          <div className="mp-empty">
+            <section className="mp-empty__card">
+              <div className="mp-empty__top">
+                <span className="mp-empty__icon">
+                  <Icon name="apartment" />
+                </span>
+                <span className="mp-empty__tag">{properties.length ? t('empty.countTag', { count: properties.length }) : t('empty.noneTag')}</span>
+              </div>
+              <h3>{properties.length ? t('empty.anotherTitle') : t('empty.firstTitle')}</h3>
+              <p>{t('empty.firstBody')}</p>
+              <div className="mp-empty__actions">
+                <Link href={`/${locale}/merchant/properties/new`} className="mp-btn">
+                  + {t('addProperty')}
+                </Link>
+              </div>
+            </section>
+            {(() => {
+              const target = properties.find((p) => !p.roomCount);
+              const builder = target ? `/${locale}/merchant/properties/${target.id}/floor-plan` : `/${locale}/merchant/properties/new`;
+              return (
+                <section className="mp-empty__card">
+                  <div className="mp-empty__top">
+                    <span className="mp-empty__icon">
+                      <Icon name="map" />
+                    </span>
+                    <span className="mp-empty__tag">{t('empty.mapTag')}</span>
+                  </div>
+                  <h3>{target ? t('empty.mapTitleFor', { name: target.name ?? '' }) : t('empty.mapTitle')}</h3>
+                  <p>{target ? t('empty.mapBody') : t('empty.mapBodyFirst')}</p>
+                  <div className="mp-empty__actions">
+                    <Link href={builder} className="mp-btn">
+                      {t('empty.openBuilder')}
+                    </Link>
+                    <Link href={builder} className="mp-btn mp-btn--ghost">
+                      {t('empty.useTemplate')}
+                    </Link>
+                  </div>
+                </section>
+              );
+            })()}
+          </div>
+          {properties.length === 0 && (
+            <div className="mp-strip">
+              <span className="mp-strip__icon">
+                <Icon name="verified_user" />
+              </span>
+              <div>
+                <strong>{t('empty.stripTitle')}</strong>
+                <small>{t('empty.stripBody')}</small>
+              </div>
+              <span>Addis Ababa • ETB</span>
+            </div>
+          )}
+        </>
+      )}
+
+      <div className="merchant-property-grid mt-2" hidden={!loading && properties.length === 0 && filter === 'all'}>
         {loading ? (
           <div className="skeleton card" style={{ height: 220 }} />
         ) : (
           properties.map((p) => (
             <article key={p.id} className="card merchant-property-card">
               <div className={`merchant-property-card__image${p.listingStatus === 'draft' ? ' merchant-property-card__image--draft' : ''}`} aria-hidden />
-              <span className={`badge badge--${p.listingStatus === 'live' ? 'live' : 'status'}`}>{p.listingStatus}</span>
+              <span className={`erp-pill erp-pill--${p.listingStatus ?? 'draft'}`}>{t(`status.${p.listingStatus ?? 'draft'}`)}</span>
               <h3>{p.name}</h3>
               <p className="text-muted">
                 {p.subcity}, Addis Ababa
@@ -71,11 +132,19 @@ export default function MerchantPropertiesPage() {
                   {p.roomCount} rooms · Br {p.priceFrom.toLocaleString()}
                 </p>
               )}
+              {p.listingStatus === 'changes_requested' && p.reviewNote && (
+                <div className="erp-note erp-note--warn" style={{ marginTop: 8 }}>
+                  <div>
+                    <strong>{t('changesRequested')}</strong>
+                    <p>{p.reviewNote}</p>
+                  </div>
+                </div>
+              )}
               <div className="merchant-property-card__actions">
                 <Link href={`/${locale}/merchant/properties/${p.id}/floor-plan`} className="btn btn--ghost btn--sm">
                   {t('floorPlan')}
                 </Link>
-                {p.listingStatus === 'draft' && (
+                {(p.listingStatus === 'draft' || p.listingStatus === 'changes_requested') && (
                   <Link href={`/${locale}/merchant/properties/new?id=${p.id}`} className="btn btn--ghost btn--sm">
                     {t('edit')}
                   </Link>

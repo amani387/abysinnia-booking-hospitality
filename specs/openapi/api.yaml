@@ -54,13 +54,39 @@ paths:
               $ref: '#/components/schemas/RegisterRequest'
       responses:
         '201':
-          description: User created
+          description: User created; a 6-digit verification code was emailed
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserResponse'
+                $ref: '#/components/schemas/RegisterResponse'
         '409':
-          description: Email/phone already exists
+          description: Email already registered (code EMAIL_TAKEN)
+
+  /v1/auth/refresh:
+    post:
+      summary: Exchange a refresh token for a new access token
+      tags: [Auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken:
+                  type: string
+                  minLength: 10
+      responses:
+        '200':
+          description: New tokens
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '401':
+          description: The refresh token is invalid or was already used
 
   /v1/auth/login:
     post:
@@ -80,6 +106,41 @@ paths:
                   format: email
                 password:
                   type: string
+                portal:
+                  type: string
+                  enum: [guest, merchant, admin]
+      responses:
+        '200':
+          description: Tokens, or an admin two-step challenge (mfaRequired)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Wrong email or password (code INVALID_CREDENTIALS)
+        '403':
+          description: EMAIL_NOT_VERIFIED, ACCOUNT_SUSPENDED or NOT_ADMIN
+        '423':
+          description: Too many failed attempts (code ACCOUNT_LOCKED, lockedUntil)
+
+  /v1/auth/mfa/verify:
+    post:
+      summary: Finish an admin sign-in with the authenticator code
+      tags: [Auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [challengeId, code]
+              properties:
+                challengeId:
+                  type: string
+                code:
+                  type: string
+                  pattern: '^[0-9]{6}$'
       responses:
         '200':
           description: Authentication tokens
@@ -87,6 +148,114 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TokenResponse'
+        '400':
+          description: Wrong or expired code
+
+  /v1/auth/verify-email:
+    post:
+      summary: Confirm the email with the 6-digit code; signs the user in
+      tags: [Auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, code]
+              properties:
+                email:
+                  type: string
+                  format: email
+                code:
+                  type: string
+                  pattern: '^[0-9]{6}$'
+      responses:
+        '200':
+          description: Authentication tokens
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '400':
+          description: CODE_INVALID or CODE_EXPIRED
+
+  /v1/auth/verify-email/resend:
+    post:
+      summary: Send a new verification code
+      tags: [Auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+      responses:
+        '200':
+          description: Code sent (the answer is the same whether or not the account exists)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificationChallenge'
+
+  /v1/auth/password/forgot:
+    post:
+      summary: Email a password-reset link
+      tags: [Auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+                locale:
+                  type: string
+                  enum: [en, am]
+      responses:
+        '202':
+          description: Accepted (the answer never reveals whether the account exists)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+
+  /v1/auth/password/reset:
+    post:
+      summary: Set a new password with the token from the reset link
+      tags: [Auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, password]
+              properties:
+                token:
+                  type: string
+                  minLength: 20
+                password:
+                  type: string
+                  minLength: 8
+                  maxLength: 128
+      responses:
+        '204':
+          description: Password updated
+        '400':
+          description: Link invalid or expired (code RESET_INVALID)
 
   /v1/properties/search:
     get:
@@ -139,10 +308,28 @@ paths:
   /v1/properties/{propertyId}:
     get:
       summary: Get full property details including interactive floor plan
+      description: >
+        Stay floors return scene "svg" and svgContent. Dine floors return scene "isometric"
+        with width, depth, and a layout (x, z, rotation, shape, seats) on every room.
+        The guest draws each table from that layout. Blue chairs are available, red are booked,
+        amber are pending. Selecting an available table uses the existing reservation lock.
+        This response does not include an order cart.
       tags: [Properties]
       security: []
       parameters:
         - $ref: '#/components/parameters/propertyId'
+        - name: checkIn
+          in: query
+          description: Stay or reservation start. Used to mark rooms booked or pending for this window.
+          schema:
+            type: string
+            format: date
+        - name: checkOut
+          in: query
+          description: Stay or reservation end.
+          schema:
+            type: string
+            format: date
       responses:
         '200':
           description: Property detail with floor plan and live room statuses
@@ -370,6 +557,29 @@ paths:
               schema:
                 $ref: '#/components/schemas/MerchantVerificationResponse'
 
+  /v1/merchant/documents:
+    post:
+      summary: Upload one verification document (trade licence, TIN certificate or owner ID)
+      description: >
+        The file is sent base64-encoded and stored in a private bucket. The response is the
+        reference to put in the application's documents list. PDF, JPEG, PNG or WebP, up to 5 MB.
+      tags: [Merchant]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantDocumentUpload'
+      responses:
+        '201':
+          description: Stored document reference
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantDocument'
+        '400':
+          description: Unsupported file type, empty file or file over 5 MB
+
   /v1/merchant/verification:
     get:
       summary: Get current merchant verification status
@@ -403,7 +613,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [all, live, draft, pending]
+            enum: [all, live, draft, pending, changes_requested]
       responses:
         '200':
           description: Property list
@@ -478,7 +688,14 @@ paths:
 
   /v1/merchant/properties/{propertyId}/floor-plan:
     put:
-      summary: Upload SVG floor plan and room mappings
+      summary: Save a floor plan and its rooms
+      description: >
+        scene "svg" keeps zone highlighting in svgContent (older stay floors).
+        scene "isometric" places each table or bed from layout and ignores svgContent.
+        Rooms are matched to stored rooms by zoneId, so a saved room keeps its roomId and its
+        bookings. For a live listing the request is stored as a draft version instead, and only
+        replaces the live map when an administrator approves it. A stored room missing from the request is removed, unless it has an active lock
+        or a confirmed booking that has not ended; then the save is refused with 409.
       tags: [Merchant]
       parameters:
         - $ref: '#/components/parameters/propertyId'
@@ -495,6 +712,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MerchantPropertyDetail'
+        '400':
+          description: A room is invalid, or two rooms share a zoneId
+        '409':
+          description: A room being removed still has an active lock or an upcoming booking
+
+  /v1/merchant/properties/{propertyId}/floor-plan/draft:
+    delete:
+      summary: Discard the draft version of a live floor map
+      description: The live floor map is untouched. Refused while the draft is waiting for review.
+      tags: [Merchant]
+      parameters:
+        - $ref: '#/components/parameters/propertyId'
+      responses:
+        '200':
+          description: Draft discarded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantPropertyDetail'
+        '409':
+          description: The draft is waiting for review
 
   /v1/merchant/bookings:
     get:
@@ -522,14 +760,14 @@ paths:
 
   /v1/admin/verifications:
     get:
-      summary: List pending merchant applications
+      summary: List merchant applications by review status
       tags: [Admin]
       parameters:
         - name: status
           in: query
           schema:
             type: string
-            enum: [pending, approved, rejected]
+            enum: [pending, approved, rejected, all]
             default: pending
       responses:
         '200':
@@ -541,6 +779,38 @@ paths:
                 items:
                   $ref: '#/components/schemas/AdminVerificationRow'
 
+  /v1/admin/summary:
+    get:
+      summary: Review queue counts for the admin console
+      tags: [Admin]
+      responses:
+        '200':
+          description: Counts per status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSummary'
+
+  /v1/admin/verifications/{verificationId}:
+    get:
+      summary: One merchant application with documents (signed links), payout details and audit trail
+      tags: [Admin]
+      parameters:
+        - name: verificationId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Application detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminVerificationDetail'
+        '404':
+          description: Application not found
+
   /v1/admin/verifications/{verificationId}/approve:
     post:
       summary: Approve a merchant application
@@ -551,6 +821,12 @@ paths:
           required: true
           schema:
             type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApprovalNote'
       responses:
         '200':
           description: Approved
@@ -558,6 +834,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MerchantVerificationResponse'
+        '409':
+          description: The application is not pending
 
   /v1/admin/verifications/{verificationId}/reject:
     post:
@@ -570,28 +848,35 @@ paths:
           schema:
             type: string
       requestBody:
+        required: true
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                reason:
-                  type: string
+              $ref: '#/components/schemas/ReviewDecision'
       responses:
         '200':
-          description: Rejected
+          description: Rejected; the merchant sees the reason and can fix and resubmit
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/MerchantVerificationResponse'
+        '409':
+          description: The application is not pending
 
   /v1/admin/properties:
     get:
-      summary: Properties pending platform approval
+      summary: Listings by review status (pending by default)
       tags: [Admin]
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, live, changes_requested]
+            default: pending
       responses:
         '200':
-          description: Pending properties
+          description: Listings
           content:
             application/json:
               schema:
@@ -605,6 +890,12 @@ paths:
       tags: [Admin]
       parameters:
         - $ref: '#/components/parameters/propertyId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApprovalNote'
       responses:
         '200':
           description: Property live
@@ -612,6 +903,46 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/MerchantPropertyDetail'
+        '409':
+          description: The listing is not waiting for review
+
+  /v1/admin/properties/{propertyId}:
+    get:
+      summary: A listing with its floor plan and spots, for review
+      tags: [Admin]
+      parameters:
+        - $ref: '#/components/parameters/propertyId'
+      responses:
+        '200':
+          description: Listing detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantPropertyDetail'
+        '404':
+          description: Listing not found
+
+  /v1/admin/properties/{propertyId}/reject:
+    post:
+      summary: Send a listing back to the merchant with the changes needed
+      tags: [Admin]
+      parameters:
+        - $ref: '#/components/parameters/propertyId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewDecision'
+      responses:
+        '200':
+          description: Listing returned to draft with the review note
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MerchantPropertyDetail'
+        '409':
+          description: The listing is not waiting for review
 
 components:
   securitySchemes:
@@ -643,21 +974,82 @@ components:
   schemas:
     RegisterRequest:
       type: object
-      required: [email, password, fullName, role]
+      required: [email, password, fullName, role, acceptTerms]
       properties:
         email:
           type: string
           format: email
         phone:
           type: string
+          description: Ethiopian mobile, +2519XXXXXXXX or +2517XXXXXXXX. Required for merchants.
+          pattern: '^\+251[79][0-9]{8}$'
         password:
           type: string
           minLength: 8
+          maxLength: 128
         fullName:
           type: string
+          minLength: 2
+          maxLength: 120
         role:
           type: string
           enum: [guest, merchant]
+        preferredLanguage:
+          type: string
+          enum: [en, am]
+        businessType:
+          type: string
+          enum: [hotel, pension, restaurant, cafe, both]
+        subcity:
+          type: string
+          maxLength: 60
+        acceptTerms:
+          type: boolean
+          enum: [true]
+
+    RegisterResponse:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/UserResponse'
+        verification:
+          $ref: '#/components/schemas/VerificationChallenge'
+
+    VerificationChallenge:
+      type: object
+      properties:
+        email:
+          type: string
+          description: Masked address the code went to, e.g. sel***@gmail.com
+        expiresIn:
+          type: integer
+          description: Seconds the code stays valid
+        resendAfter:
+          type: integer
+          description: Seconds until another code can be requested
+        devCode:
+          type: string
+          description: Only outside production when no mail provider is configured
+
+    LoginResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        expiresIn:
+          type: integer
+        mfaRequired:
+          type: boolean
+        challengeId:
+          type: string
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
 
     UserResponse:
       type: object
@@ -701,6 +1093,12 @@ components:
         isLive:
           type: boolean
           description: Real-time inventory available
+        freeSpots:
+          type: integer
+          description: Spots free for the searched dates (only when checkIn and checkOut are given)
+        heldSpots:
+          type: integer
+          description: Spots someone is paying for right now (only when checkIn and checkOut are given)
 
     PropertyDetail:
       type: object
@@ -715,6 +1113,21 @@ components:
           type: array
           items:
             type: string
+        category:
+          type: string
+          enum: [stay, dine]
+        subcity:
+          type: string
+        specificArea:
+          type: string
+        rating:
+          type: number
+        thumbnailUrl:
+          type: string
+        lat:
+          type: number
+        lng:
+          type: number
         floorPlans:
           type: array
           items:
@@ -722,14 +1135,149 @@ components:
         cancellationPolicy:
           type: string
 
+    TableLayout:
+      type: object
+      description: >
+        Placement of one bookable spot (a dine table or a bed) on an isometric floor, in meters
+        from the floor center. A table uses shape square, rect, or round. A bed uses shape single
+        or double. Every spot is bookable on its own.
+      required: [x, z, shape, seats]
+      properties:
+        kind:
+          type: string
+          enum: [table, bed]
+          default: table
+          description: Omitted means table, so layouts saved before beds existed still read.
+        area:
+          type: string
+          maxLength: 60
+          description: >
+            Optional group name, such as the hotel room a bed is in ("Room 101") or a dining zone
+            ("Terrace"). Spots with the same area are drawn together on one tinted floor patch.
+        x:
+          type: number
+          description: Positive moves the table to the right.
+        z:
+          type: number
+          description: Positive moves the table toward the back of the room.
+        rotation:
+          type: number
+          default: 0
+          description: Degrees clockwise around the vertical axis.
+        shape:
+          type: string
+          enum: [square, rect, round, single, double]
+          description: square, rect, and round are tables. single and double are beds.
+        seats:
+          type: integer
+          minimum: 1
+          maximum: 12
+          description: Seats at a table, or guests a bed sleeps (1 or 2).
+        floor:
+          type: integer
+          minimum: 0
+          maximum: 9
+          description: Index into the floor plan's floors (0 = ground floor).
+        blockedFrom:
+          type: string
+          format: date
+          description: First day the spot is closed for maintenance (inclusive).
+        blockedUntil:
+          type: string
+          format: date
+          description: Last day the spot is closed for maintenance (inclusive).
+
+    FloorArea:
+      type: object
+      description: A walled room or zone drawn on the floor map, in meters from the floor center.
+      required: [id, name, x, z, width, depth]
+      properties:
+        id:
+          type: string
+          maxLength: 60
+        name:
+          type: string
+          maxLength: 60
+        type:
+          type: string
+          enum: [room, hall, terrace, vip, bar, common]
+        label:
+          type: string
+          maxLength: 30
+          description: Short tag shown on the map, such as Standard, Twin or Common Area.
+        floor:
+          type: integer
+          minimum: 0
+          maximum: 9
+        x:
+          type: number
+        z:
+          type: number
+        width:
+          type: number
+        depth:
+          type: number
+
+    FloorFeature:
+      type: object
+      description: A fixed, non-bookable feature (door, window, reception desk, stairs, kitchen, restroom, plant).
+      required: [id, type, x, z]
+      properties:
+        id:
+          type: string
+          maxLength: 60
+        type:
+          type: string
+          enum: [door, window, reception, stairs, kitchen, restroom, plant]
+        floor:
+          type: integer
+          minimum: 0
+          maximum: 9
+        x:
+          type: number
+        z:
+          type: number
+        rotation:
+          type: number
+
     FloorPlan:
       type: object
       properties:
         planId:
           type: string
+        scene:
+          type: string
+          enum: [svg, isometric]
+          default: svg
+          description: >
+            svg highlights zones inside svgContent. isometric draws each table or bed from its
+            room layout. New properties of any category use isometric; svg remains for older
+            stay floors.
+        width:
+          type: number
+          description: Floor width in meters. Used when scene is isometric.
+        depth:
+          type: number
+          description: Floor depth in meters. Used when scene is isometric.
         svgContent:
           type: string
-          description: Raw SVG string
+          description: Raw SVG string. Ignored when scene is isometric.
+        floors:
+          type: array
+          description: Floor names, in order. Spots, areas and features point at them by index.
+          items:
+            type: string
+        areas:
+          type: array
+          items:
+            $ref: '#/components/schemas/FloorArea'
+        features:
+          type: array
+          items:
+            $ref: '#/components/schemas/FloorFeature'
+        version:
+          type: integer
+          description: Published version of this floor map (1 for the first approval).
         rooms:
           type: array
           items:
@@ -742,7 +1290,7 @@ components:
           type: string
         zoneId:
           type: string
-          description: SVG element ID to highlight
+          description: SVG element ID to highlight. Stable table id when scene is isometric.
         name:
           type: string
         capacity:
@@ -756,6 +1304,8 @@ components:
           type: array
           items:
             type: string
+        layout:
+          $ref: '#/components/schemas/TableLayout'
 
     LockRequest:
       type: object
@@ -788,7 +1338,7 @@ components:
 
     PaymentInitiateRequest:
       type: object
-      required: [lockId, paymentMethod, amount]
+      required: [lockId, paymentMethod]
       properties:
         lockId:
           type: string
@@ -797,6 +1347,7 @@ components:
           enum: [telebirr, mpesa, ethiopay, card]
         amount:
           type: number
+          description: Ignored. The server prices the reservation from the room price and dates.
         currency:
           type: string
           default: ETB
@@ -816,6 +1367,26 @@ components:
           type: string
           enum: [mock, live]
           description: mock until real gateways are integrated
+        amount:
+          type: number
+          description: Total charged in ETB, computed by the server
+        breakdown:
+          $ref: '#/components/schemas/PriceBreakdown'
+
+    PriceBreakdown:
+      type: object
+      properties:
+        units:
+          type: integer
+          description: Nights for a stay, 1 for a table
+        subtotal:
+          type: number
+        serviceFee:
+          type: number
+        vat:
+          type: number
+        total:
+          type: number
 
     BookingResponse:
       type: object
@@ -845,21 +1416,51 @@ components:
         checkIn:
           type: string
           format: date-time
+        checkOut:
+          type: string
+          format: date-time
         status:
           type: string
+        propertyId:
+          type: string
+        category:
+          type: string
+          enum: [stay, dine]
+        subcity:
+          type: string
+        thumbnailUrl:
+          type: string
+        amount:
+          type: number
+          description: Total paid in ETB
+        paymentMethod:
+          type: string
+        cancellationPolicy:
+          type: string
+          enum: [flexible, moderate, non_refundable]
 
     BookingDetail:
       allOf:
         - $ref: '#/components/schemas/BookingSummary'
         - type: object
           properties:
-            checkOut:
-              type: string
-              format: date-time
             paymentStatus:
               type: string
             refundStatus:
               type: string
+            roomCapacity:
+              type: integer
+            area:
+              type: string
+              description: Room or zone the spot is in, from the floor plan
+            specificArea:
+              type: string
+            lat:
+              type: number
+            lng:
+              type: number
+            breakdown:
+              $ref: '#/components/schemas/PriceBreakdown'
 
     CancellationResponse:
       type: object
@@ -904,12 +1505,64 @@ components:
         role:
           type: string
           enum: [guest, merchant, admin]
+        phone:
+          type: string
+        preferredLanguage:
+          type: string
+          enum: [en, am]
+        emailVerified:
+          type: boolean
+        businessType:
+          type: string
+          enum: [hotel, pension, restaurant, cafe, both]
+        subcity:
+          type: string
         merchantVerification:
           $ref: '#/components/schemas/MerchantVerificationResponse'
 
     MerchantApplyRequest:
       type: object
-      required: [legalName, category, subcity, phone]
+      required: [legalName, category, subcity, phone, documents, payout]
+      properties:
+        legalName:
+          type: string
+          minLength: 2
+          maxLength: 160
+        tradeName:
+          type: string
+          maxLength: 160
+        category:
+          type: string
+          enum: [hotel, apartment, guesthouse, restaurant]
+        roomCount:
+          type: integer
+          minimum: 1
+          maximum: 2000
+        subcity:
+          type: string
+        phone:
+          type: string
+          minLength: 7
+          maxLength: 20
+        address:
+          type: string
+          maxLength: 200
+          description: Street address inside the sub-city
+        description:
+          type: string
+          maxLength: 1000
+          description: Short description guests will see (at least 20 characters)
+        documents:
+          type: array
+          description: References returned by POST /v1/merchant/documents. Trade licence, TIN certificate and owner ID are all required.
+          items:
+            $ref: '#/components/schemas/MerchantDocument'
+        payout:
+          $ref: '#/components/schemas/PayoutDetails'
+
+    MerchantApplication:
+      type: object
+      description: What the merchant submitted (used to prefill a resubmission and for admin review)
       properties:
         legalName:
           type: string
@@ -917,22 +1570,149 @@ components:
           type: string
         category:
           type: string
-          enum: [hotel, apartment, guesthouse, restaurant]
         roomCount:
           type: integer
         subcity:
           type: string
         phone:
           type: string
+        address:
+          type: string
+        description:
+          type: string
         documents:
           type: array
           items:
-            type: object
-            properties:
-              type:
-                type: string
-              fileName:
-                type: string
+            $ref: '#/components/schemas/MerchantDocument'
+        payout:
+          $ref: '#/components/schemas/PayoutDetails'
+
+    MerchantDocumentUpload:
+      type: object
+      required: [type, fileName, contentType, dataBase64]
+      properties:
+        type:
+          type: string
+          enum: [tradeLicense, tinCertificate, ownerId]
+        fileName:
+          type: string
+          maxLength: 200
+        contentType:
+          type: string
+          enum: [application/pdf, image/jpeg, image/png, image/webp]
+        dataBase64:
+          type: string
+          maxLength: 7000000
+
+    MerchantDocument:
+      type: object
+      required: [type, path]
+      properties:
+        type:
+          type: string
+          enum: [tradeLicense, tinCertificate, ownerId]
+        fileName:
+          type: string
+        path:
+          type: string
+        contentType:
+          type: string
+        size:
+          type: integer
+        uploadedAt:
+          type: string
+          format: date-time
+        url:
+          type: string
+          description: Short-lived signed link (admin detail only)
+
+    PayoutDetails:
+      type: object
+      required: [bankName, accountName, accountNumber]
+      properties:
+        bankName:
+          type: string
+          minLength: 2
+          maxLength: 120
+        accountName:
+          type: string
+          minLength: 2
+          maxLength: 160
+        accountNumber:
+          type: string
+          pattern: '^[0-9 +-]{6,34}$'
+        method:
+          type: string
+          enum: [bank, telebirr]
+          description: Bank account or Telebirr merchant wallet (defaults to bank)
+
+    ReviewEvent:
+      type: object
+      properties:
+        at:
+          type: string
+          format: date-time
+        action:
+          type: string
+          enum: [submitted, resubmitted, approved, rejected]
+        by:
+          type: string
+        note:
+          type: string
+        version:
+          type: integer
+          description: Listings only — the floor-map version the event refers to
+        flaggedDocuments:
+          type: array
+          description: Documents the reviewer asked the merchant to replace
+          items:
+            type: string
+            enum: [tradeLicense, tinCertificate, ownerId]
+
+    ApprovalNote:
+      type: object
+      properties:
+        note:
+          type: string
+          maxLength: 1000
+          description: Optional reviewer note kept on the audit trail
+
+    ReviewDecision:
+      type: object
+      required: [reason]
+      properties:
+        reason:
+          type: string
+          minLength: 3
+          maxLength: 1000
+        flaggedDocuments:
+          type: array
+          description: Merchant applications only — documents that must be replaced before resubmitting
+          items:
+            type: string
+            enum: [tradeLicense, tinCertificate, ownerId]
+
+    AdminSummary:
+      type: object
+      properties:
+        verifications:
+          type: object
+          properties:
+            pending:
+              type: integer
+            approved:
+              type: integer
+            rejected:
+              type: integer
+        properties:
+          type: object
+          properties:
+            pending:
+              type: integer
+            live:
+              type: integer
+            changesRequested:
+              type: integer
 
     MerchantVerificationResponse:
       type: object
@@ -951,6 +1731,24 @@ components:
         submittedAt:
           type: string
           format: date-time
+        reviewedAt:
+          type: string
+          format: date-time
+        reviewNote:
+          type: string
+          description: Why the application was rejected (shown to the merchant)
+        flaggedDocuments:
+          type: array
+          description: Documents the reviewer asked to replace on the last rejection
+          items:
+            type: string
+            enum: [tradeLicense, tinCertificate, ownerId]
+        application:
+          $ref: '#/components/schemas/MerchantApplication'
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReviewEvent'
 
     MerchantDashboard:
       type: object
@@ -963,6 +1761,36 @@ components:
           type: number
         pendingActions:
           type: integer
+        revenueLastMonth:
+          type: number
+          description: Revenue for the same days of last month, to compare against revenueMtd
+        todayArrivals:
+          type: array
+          items:
+            $ref: '#/components/schemas/MerchantBookingRow'
+        floorNow:
+          type: object
+          description: What every spot is doing right now
+          properties:
+            free:
+              type: integer
+            held:
+              type: integer
+            booked:
+              type: integer
+            offline:
+              type: integer
+        weeklyRevenue:
+          type: array
+          description: Confirmed revenue by check-in week, oldest first, last 6 weeks
+          items:
+            type: object
+            properties:
+              weekStart:
+                type: string
+                format: date
+              amount:
+                type: number
 
     MerchantPropertySummary:
       type: object
@@ -979,13 +1807,23 @@ components:
           type: number
         listingStatus:
           type: string
-          enum: [draft, pending, live]
+          enum: [draft, pending, live, changes_requested]
         roomCount:
           type: integer
         submittedForReview:
           type: boolean
         isApproved:
           type: boolean
+        submittedAt:
+          type: string
+          format: date-time
+        reviewNote:
+          type: string
+          description: Changes the admin asked for before the listing can go live
+        ownerName:
+          type: string
+        ownerEmail:
+          type: string
 
     MerchantPropertyInput:
       type: object
@@ -1036,6 +1874,34 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/RoomStatus'
+            draft:
+              $ref: '#/components/schemas/FloorPlanDraft'
+            history:
+              type: array
+              description: Listing review trail (submissions, approvals, send-backs), oldest first
+              items:
+                $ref: '#/components/schemas/ReviewEvent'
+            reviewedAt:
+              type: string
+              format: date-time
+            draftStatus:
+              type: string
+              enum: [none, editing, pending, changes_requested]
+              description: >
+                A live listing is edited through a draft version. The live map keeps serving guests
+                until an administrator approves the draft.
+
+    FloorPlanDraft:
+      allOf:
+        - $ref: '#/components/schemas/FloorPlanUpsertRequest'
+        - type: object
+          properties:
+            version:
+              type: integer
+              description: The version number this draft will publish as.
+            savedAt:
+              type: string
+              format: date-time
 
     FloorPlanUpsertRequest:
       type: object
@@ -1043,8 +1909,32 @@ components:
       properties:
         planName:
           type: string
+        scene:
+          type: string
+          enum: [svg, isometric]
+          description: Omit to keep the stored scene. svgContent may be an empty SVG when scene is isometric.
+        width:
+          type: number
+        depth:
+          type: number
         svgContent:
           type: string
+        floors:
+          type: array
+          maxItems: 10
+          items:
+            type: string
+            maxLength: 40
+        areas:
+          type: array
+          maxItems: 200
+          items:
+            $ref: '#/components/schemas/FloorArea'
+        features:
+          type: array
+          maxItems: 300
+          items:
+            $ref: '#/components/schemas/FloorFeature'
         rooms:
           type: array
           items:
@@ -1065,6 +1955,8 @@ components:
                   type: string
               isActive:
                 type: boolean
+              layout:
+                $ref: '#/components/schemas/TableLayout'
 
     MerchantBookingRow:
       type: object
@@ -1113,9 +2005,37 @@ components:
           type: string
         status:
           type: string
+          enum: [pending, approved, rejected]
         submittedAt:
           type: string
           format: date-time
+        reviewedAt:
+          type: string
+          format: date-time
+        reviewNote:
+          type: string
+        email:
+          type: string
+        fullName:
+          type: string
+        phone:
+          type: string
+        roomCount:
+          type: integer
+        documentCount:
+          type: integer
         riskLevel:
           type: string
           enum: [low, new, flagged]
+
+    AdminVerificationDetail:
+      allOf:
+        - $ref: '#/components/schemas/AdminVerificationRow'
+        - type: object
+          properties:
+            application:
+              $ref: '#/components/schemas/MerchantApplication'
+            history:
+              type: array
+              items:
+                $ref: '#/components/schemas/ReviewEvent'

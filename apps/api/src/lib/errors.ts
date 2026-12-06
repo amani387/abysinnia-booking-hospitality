@@ -24,3 +24,7 @@ export function badRequest(message: string): HttpError {
 export function forbidden(message: string): HttpError {
   return new HttpError(403, message);
 }
+
+export function unauthorized(message: string): HttpError {
+  return new HttpError(401, message);
+}

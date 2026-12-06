@@ -36,6 +36,7 @@
     "createAccount": "Create Account",
     "loginSubtitle": "Access Ethiopia's premier hospitality gateway.",
     "registerSubtitle": "Create a guest account to book hotels and restaurants.",
+    "registerMerchantSubtitle": "Create a partner account, then tell us about your business. We review every application.",
     "hasAccount": "Already have an account?",
     "noAccount": "Don't have an account?",
     "guest": "Guest",
@@ -46,7 +47,277 @@
     "adminSubtitle": "Platform admin access for merchant and property verification.",
     "newPartner": "New partner?",
     "applyLink": "Apply to become a merchant",
-    "merchantComingSoon": "Merchant registration coming soon. Use Guest for now."
+    "merchantComingSoon": "Merchant registration coming soon. Use Guest for now.",
+    "ui": {
+      "hide": "Hide password",
+      "show": "Show password",
+      "weakLead": "Weak password — please meet all requirements below.",
+      "fairLead": "Almost there — meet every requirement.",
+      "strongLead": "Password strength",
+      "level0": "",
+      "level1": "Weak",
+      "level2": "Fair",
+      "level3": "Good",
+      "level4": "Strong",
+      "rule": {
+        "length": "8+ characters",
+        "upper": "1 uppercase",
+        "number": "1 number"
+      }
+    },
+    "signIn": {
+      "quote": "“Hospitality in Addis Ababa begins with a warm table and a promise kept.”",
+      "quoteBy": "Stays & Dining across Bole, Kazanchis, and Piassa",
+      "point1": "Verified venues",
+      "point2": "Live floor maps",
+      "point3": "Instant ETB payouts/payments",
+      "title": "Welcome back",
+      "subtitle": "Sign in to manage your bookings or properties",
+      "expiredTitle": "Session expired",
+      "expiredBody": "You were signed out for security, sign in to continue your booking.",
+      "roleLabel": "Account type",
+      "guest": "Guest",
+      "merchant": "Merchant",
+      "guestHint": "Book stays and tables, and manage your reservations.",
+      "merchantHint": "Manage your properties, floor maps and bookings.",
+      "roleRedirectTitle": "Role redirect",
+      "roleRedirect": "This is a merchant account, taking you to the Merchant Portal.",
+      "invalidTitle": "Invalid credentials",
+      "invalid": "Wrong email or password. Please check your details and try again.",
+      "invalidLeft": "Wrong email or password. {count, plural, one {# attempt} other {# attempts}} left before the account is locked for 15 minutes.",
+      "unverifiedTitle": "Email not verified",
+      "unverified": "Please verify your email address before signing in.",
+      "resend": "Resend code",
+      "lockedTitle": "Too many attempts",
+      "locked": "Account locked for <b>{time}</b>. Try again in 15 minutes.",
+      "suspendedTitle": "Account suspended",
+      "suspended": "This account is suspended —",
+      "contactSupport": "contact support",
+      "email": "Email",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "remember": "Remember me",
+      "forgot": "Forgot password?",
+      "signingIn": "Signing in…",
+      "submit": "Sign in as {role, select, merchant {Merchant} other {Guest}}",
+      "newHere": "New here?",
+      "create": "Create an account",
+      "listProperty": "List your property",
+      "failed": "Sign-in failed. Try again.",
+      "rateLimited": "Too many attempts from this device. Wait a few minutes and try again."
+    },
+    "admin": {
+      "title": "Admin Console",
+      "invitedOnly": "Invited administrators only",
+      "step1": "Step 1 — Credentials",
+      "email": "Work email",
+      "password": "Password",
+      "step2": "Step 2 — Authenticator code",
+      "totp": "6-digit TOTP",
+      "codeLabel": "Authenticator code",
+      "codeHelp": "Open your authenticator app to view your verification code.",
+      "codeLater": "Asked for after your password if your account uses an authenticator app.",
+      "checking": "Checking…",
+      "verify": "Verify & Sign In",
+      "continue": "Continue",
+      "invalidTitle": "Invalid credentials",
+      "invalid": "The email, password, or authenticator code you entered is incorrect.",
+      "notAdminTitle": "Access restricted — this account does not have admin privileges",
+      "notAdmin": "Contact your system administrator if you believe this is an error.",
+      "suspendedTitle": "Account suspended",
+      "suspended": "Contact your system administrator.",
+      "expiredTitle": "Sign-in expired",
+      "expired": "Enter your password again to get a new authenticator step.",
+      "lockedTitle": "Too many attempts",
+      "locked": "Account locked for {time}.",
+      "failed": "Sign-in failed. Try again."
+    },
+    "register": {
+      "roleLabel": "Account type",
+      "guest": "Guest",
+      "merchant": "Merchant",
+      "title": "Create your account",
+      "subtitle": "Join Abyssinia Booking to manage reservations and save your favorite spots.",
+      "fullName": "Full name",
+      "ownerName": "Full name (owner/manager)",
+      "namePlaceholder": "Abebe Bikila",
+      "ownerPlaceholder": "e.g., Dawit Bekele",
+      "email": "Email address",
+      "workEmail": "Work email",
+      "phone": "Phone number",
+      "optional": "(optional)",
+      "phoneWhy": "for booking SMS updates",
+      "password": "Password",
+      "passwordMin": "Minimum 8 characters",
+      "passwordHelp": "Use 8+ characters with an uppercase letter and a number",
+      "confirm": "Confirm password",
+      "confirmPlaceholder": "Re-enter your password",
+      "language": "Preferred language",
+      "terms": "I agree to the <terms>Terms</terms> and <privacy>Privacy Policy</privacy>",
+      "merchantTerms": "I agree to the <a>Merchant Terms</a> and acknowledge the Addis Ababa hospitality compliance guidelines.",
+      "submit": "Create account",
+      "creating": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "signInInstead": "Sign in instead",
+      "alreadyPartner": "Already a partner?",
+      "quote": "“Reserve Addis Ababa’s finest boutique stays and dining tables with instant confirmation and transparent ETB pricing.”",
+      "quoteBy": "— Curated hospitality across Bole, Kazanchis & Piassa",
+      "points": {
+        "verified": {
+          "title": "Verified local properties",
+          "body": "Every hotel, guesthouse, and restaurant is checked before it goes live."
+        },
+        "pricing": {
+          "title": "Transparent ETB pricing",
+          "body": "Clear breakdown of base rate, service charge, and VAT before you book."
+        },
+        "holds": {
+          "title": "Real-time table & room holds",
+          "body": "Lock in your spot immediately with SMS updates to your Ethiopian mobile."
+        }
+      },
+      "mChip": "For Addis Ababa Hospitality",
+      "mTitle": "Reach guests across Addis Ababa",
+      "mBody": "Manage real-time room and table inventory, accept instant local bookings, and grow your hospitality business with confidence.",
+      "mPoints": {
+        "floor": {
+          "title": "Live floor map",
+          "body": "Track free, held, and booked tables or rooms in real time from any device."
+        },
+        "payouts": {
+          "title": "Instant ETB payouts",
+          "body": "Transparent ETB pricing with direct, reliable settlements to your local bank."
+        },
+        "badge": {
+          "title": "Verified badge",
+          "body": "Build instant trust with travelers and local diners across Bole, Kirkos, and beyond."
+        }
+      },
+      "mTrusted": "Trusted by venues across Addis Ababa",
+      "verified": "Verified",
+      "mFormTitle": "Create your merchant account",
+      "mFormSub": "Start listing your hotel, pension, restaurant, or café in minutes.",
+      "businessType": "Business type",
+      "selectType": "Select business type",
+      "types": {
+        "hotel": "Hotel",
+        "pension": "Pension / Guesthouse",
+        "restaurant": "Restaurant",
+        "cafe": "Café",
+        "both": "Both stay & dine"
+      },
+      "subcity": "Sub-city (Addis Ababa)",
+      "selectSubcity": "Select sub-city",
+      "mSubmit": "Create merchant account",
+      "nextTitle": "What happens next",
+      "current": "Current",
+      "next": {
+        "account": "Create account",
+        "details": "Business details & documents (trade licence, TIN, owner ID)",
+        "review": "Review within 48 h",
+        "live": "Build your floor map and go live"
+      },
+      "err": {
+        "fullName": "Enter your full name.",
+        "email": "Enter a valid email address.",
+        "phone": "Enter a valid 9-digit Ethiopian mobile number starting with 9 or 7 (e.g., 91 234 5678).",
+        "phoneRequired": "A phone number is required for merchant accounts.",
+        "password": "Weak password — please meet all requirements.",
+        "confirm": "Passwords don't match.",
+        "businessType": "Choose your business type.",
+        "subcity": "Choose your sub-city.",
+        "terms": "Please accept the terms to continue.",
+        "taken": "This email is already registered",
+        "invalid": "Some details are not valid. Check the form and try again.",
+        "failed": "We couldn't create your account. Try again."
+      }
+    },
+    "verify": {
+      "title": "Check your email",
+      "lead": "We sent a 6-digit code to <b>{email}</b>",
+      "codeLabel": "Verification code",
+      "verify": "Verify",
+      "checking": "Checking…",
+      "wrong": "Incorrect code. Please check and try again.",
+      "wrongLeft": "Incorrect code. {count, plural, one {# attempt} other {# attempts}} left.",
+      "expiredTitle": "This verification code has expired.",
+      "resendNew": "Resend new code",
+      "devTitle": "Development mode",
+      "dev": "No email service is configured. Your code is {code}.",
+      "resendIn": "Resend code in <b>{time}</b>",
+      "resend": "Resend code",
+      "change": "Change email",
+      "sent": "A new code is on its way.",
+      "sendFailed": "We couldn't send a code. Try again in a moment.",
+      "doneTitle": "Email verified!",
+      "done": "Continuing to the next step…"
+    },
+    "recovery": {
+      "back": "Back to sign in",
+      "title": "Account recovery",
+      "lead": "Recover your Abyssinia Booking access or set a new password below.",
+      "forgotTitle": "Forgot password",
+      "forgotLead": "Enter your email address and we will send you a secure reset link.",
+      "email": "Email address",
+      "send": "Send reset link",
+      "sending": "Sending…",
+      "sent": "If an account exists for this email, a reset link is on its way.",
+      "remembered": "Remembered it?",
+      "signIn": "Sign in",
+      "resetTitle": "Reset password",
+      "resetLead": "Choose a strong password for your account.",
+      "newPassword": "New password",
+      "confirm": "Confirm password",
+      "update": "Update password",
+      "updating": "Updating…",
+      "updated": "Password updated, sign in",
+      "weak": "Choose a stronger password: 8+ characters, an uppercase letter and a number.",
+      "mismatch": "Passwords don't match.",
+      "invalidTitle": "Link invalid or expired",
+      "invalid": "This reset link is invalid or has expired.",
+      "requestNew": "Request a new link"
+    },
+    "route": {
+      "eyebrow": "Welcome back",
+      "merchant": "Merchant",
+      "browse": "Browse venues",
+      "notStarted": {
+        "heading": "Let's set up your business",
+        "lead": "Your merchant account is ready. One more step before guests can book you.",
+        "chip": "Merchant · Not started",
+        "title": "Finish setting up your business",
+        "body": "Complete your property profile, upload your trade licence, and configure ETB payout details to start accepting bookings.",
+        "action": "Start application"
+      },
+      "pending": {
+        "heading": "Thanks — we're reviewing",
+        "lead": "We'll let you know as soon as your business is verified.",
+        "chip": "Pending review",
+        "title": "Your application is under review",
+        "body": "Submitted {date} · usually within 48 h. We will notify you by email and SMS as soon as verification is complete.",
+        "action": "View submitted details"
+      },
+      "returned": {
+        "heading": "Your application needs a fix",
+        "lead": "A reviewer sent your application back. Fix the item below and resubmit.",
+        "chip": "Action required",
+        "feedback": "Reviewer feedback",
+        "noNote": "Open your application to see what needs changing.",
+        "action": "Fix & resubmit"
+      },
+      "hold": {
+        "heading": "Your spot is still held",
+        "lead": "You were signed out while holding a spot. Pick up where you left off.",
+        "chip": "{time} left",
+        "who": "Guest · Held spot",
+        "title": "Your hold on {room} is still active",
+        "left": "{time} left",
+        "body": "Complete your reservation before the timer expires to lock in your ETB rate at {venue}.",
+        "action": "Continue to payment",
+        "later": "Not now"
+      }
+    }
   },
   "home": {
     "title": "Book hotels & restaurants on an interactive map",
@@ -69,7 +340,15 @@
     "hotelsInArea": "{count} Hotels",
     "liveView": "Live View",
     "mapLabel": "Interactive map of Addis Ababa",
-    "searchPrompt": "Search to explore premium hotels on the live map."
+    "searchPrompt": "Search to explore premium hotels on the live map.",
+    "floorTitle": "The floor uses three colors",
+    "floorFree": "Blue chairs are free",
+    "floorTaken": "Red chairs are taken",
+    "floorSelected": "A green check is the table you picked",
+    "dineLead": "Bole Kitchen",
+    "dineHint": "A restaurant floor you can walk before you reserve a table.",
+    "openKitchen": "Open the floor",
+    "resultsTitle": "Places"
   },
   "bookings": {
     "title": "My Bookings",
@@ -123,6 +402,15 @@
   "property": {
     "floorPlan": "Interactive Floor Map",
     "floorPlanHint": "Select an available room on the map to see details and book.",
+    "back": "Search",
+    "live": "Live",
+    "seats": "{count} seats",
+    "selectTable": "Select a free table",
+    "tapTable": "Choose a blue table to reserve it.",
+    "bookTable": "Reserve this table",
+    "reserveWindow": "Reservation window",
+    "loginToReserve": "Log in to reserve this table",
+    "locking": "Locking…",
     "about": "About the Property",
     "dates": "Stay dates",
     "selectRoom": "Select a room on the map",
@@ -131,12 +419,17 @@
     "booked": "Booked",
     "pending": "Pending",
     "offline": "Offline",
-    "bookRoom": "Book this Room"
+    "bookRoom": "Book this Room",
+    "selectSpot": "{kind, select, bed {Select a free bed} other {Select a free table}}",
+    "tapSpot": "{kind, select, bed {Choose a blue bed to book it.} other {Choose a blue table to reserve it.}}",
+    "bookSpot": "{kind, select, bed {Book this bed} other {Reserve this table}}",
+    "loginToBook": "{kind, select, bed {Log in to book this bed} other {Log in to reserve this table}}",
+    "spotDetails": "{kind, select, bed {Sleeps {count}} other {{count} seats}}"
   },
   "merchant": {
     "welcomeBack": "Welcome back",
     "nav": {
-      "portal": "Merchant Portal",
+      "portal": "Merchant portal",
       "dashboard": "Dashboard",
       "properties": "My Properties",
       "floorPlans": "Floor Plans",
@@ -146,7 +439,8 @@
       "settings": "Settings",
       "verified": "Verified Merchant",
       "help": "Help Center",
-      "logout": "Log Out"
+      "logout": "Log Out",
+      "onboarding": "Onboarding"
     },
     "dashboard": {
       "breadcrumb": "Merchant Dashboard / Welcome back, Selam",
@@ -166,56 +460,58 @@
       "revenueHint": "Monthly revenue is up 18% compared to last period.",
       "downloadReport": "Download Report",
       "privacy": "Privacy Policy",
-      "terms": "Terms of Service"
-    },
-    "apply": {
-      "title": "Join the Merchant Ecosystem",
-      "stepOf": "Step {current} of {total}",
-      "steps": {
-        "businessInfo": "Business Info",
-        "verification": "Verification",
-        "payout": "Payout Details",
-        "preview": "Live Preview"
+      "terms": "Terms of Service",
+      "start": {
+        "title": "Get your first listing live",
+        "progress": "{done} of {total} done",
+        "changesRequested": "{name}: the reviewer asked for changes",
+        "fixFloor": "Edit floor plan",
+        "fixDetails": "Edit details and resubmit",
+        "steps": {
+          "approved": "Merchant approved",
+          "property": "Add a property",
+          "floor": "Build the floor plan",
+          "submit": "Submit for review",
+          "live": "Live for guests"
+        }
       },
-      "businessDetails": "Business Details",
-      "businessDetailsHint": "Provide legal information as it appears on your trade license.",
-      "legalName": "Business Legal Name",
-      "tradeName": "Trade Name (Brand Name)",
-      "category": "Category",
-      "roomCount": "Number of Rooms",
-      "subcity": "Subcity",
-      "phone": "Phone Number",
-      "whyTitle": "Why this info?",
-      "whyBody": "We use your legal name for tax and invoicing. Your trade name determines how guests discover your property across Ethiopia.",
-      "verificationTitle": "Upload Documents",
-      "verificationHint": "Trade license, TIN certificate, and owner ID.",
-      "documents": {
-        "tradeLicense": "Trade License",
-        "tinCertificate": "TIN Certificate",
-        "ownerId": "Owner ID"
-      },
-      "upload": "Upload",
-      "payoutTitle": "Payout Details",
-      "payoutHint": "Where should we send your earnings?",
-      "bankName": "Bank Name",
-      "accountNumber": "Account Number",
-      "payoutPlaceholder": "Phase B: real payout integration coming soon.",
-      "previewTitle": "Review & Submit",
-      "back": "Back",
-      "continue": "Continue",
-      "submit": "Submit Application"
-    },
-    "pending": {
-      "badge": "Pending Review",
-      "title": "Your application is under review",
-      "body": "We've received your merchant registration for {business}. Our team is validating your documents.",
-      "refId": "Reference ID",
-      "estimated": "Estimated Completion",
-      "estimatedValue": "24–48 business hours",
-      "support": "Need Support?",
-      "refresh": "Refresh Status",
-      "demoApprove": "Demo only:",
-      "demoApproveLink": "Simulate approval"
+      "ops": {
+        "title": "Merchant Dashboard",
+        "subtitle": "{count, plural, one {# live property} other {# live properties}} · {names} · Real-time operations overview",
+        "subtitleNone": "No property is live yet. Finish the steps above to start taking bookings.",
+        "updated": "Updated {time}",
+        "loadError": "Couldn't refresh the dashboard. Showing the last numbers we had.",
+        "arrivals": "Today's arrivals",
+        "nextAt": "Next arrival at {time}",
+        "noMoreToday": "No more arrivals today",
+        "liveOccupancy": "Live occupancy",
+        "spotsTaken": "{booked}/{total} spots",
+        "monthOccupancy": "This month so far: {rate}%",
+        "noLastMonth": "No bookings in the same days last month",
+        "vsLastMonth": "{change} vs same days last month",
+        "awaitingReview": "{count, plural, one {# listing} other {# listings}} awaiting review",
+        "allTime": "Confirmed, all time",
+        "todayTitle": "Today's arrivals & reservations",
+        "todayHint": "Guests checking in or dining with you today",
+        "noArrivals": "No arrivals today.",
+        "spot": "Spot",
+        "time": "Time",
+        "payment": "Payment",
+        "paidVia": "Paid via {method}",
+        "paid": "Paid",
+        "floorTitle": "Live floor snapshot",
+        "floorHint": "What every spot is doing right now",
+        "spotsTotal": "{count} spots total",
+        "free": "Free",
+        "held": "Held",
+        "booked": "Booked",
+        "offline": "Out of service",
+        "manageFloor": "Manage floor map",
+        "blockSpot": "Take a spot out of service",
+        "trendTitle": "Revenue trend",
+        "trendHint": "Confirmed bookings in ETB by check-in week (last 6 weeks)",
+        "thisWeek": "This week"
+      }
     },
     "properties": {
       "title": "My Properties",
@@ -235,7 +531,30 @@
       "edit": "Edit",
       "missingPhotos": "Missing: high-quality photos",
       "resume": "Resume Editing",
-      "portfolioValue": "Portfolio Value"
+      "portfolioValue": "Portfolio Value",
+      "changesRequested": "Changes requested by the reviewer",
+      "status": {
+        "draft": "Draft",
+        "pending": "Pending review",
+        "live": "Live",
+        "changes_requested": "Changes requested"
+      },
+      "empty": {
+        "noneTag": "No properties yet",
+        "countTag": "{count, plural, one {# property} other {# properties}}",
+        "firstTitle": "Add your first property",
+        "anotherTitle": "Add another property",
+        "firstBody": "List your hotel, pension, or restaurant in Addis Ababa to start accepting real-time ETB bookings.",
+        "mapTag": "Empty floor map",
+        "mapTitle": "Your floor map is empty",
+        "mapTitleFor": "{name}: floor map is empty",
+        "mapBody": "Add rooms, tables, or seating zones so guests can pick their exact spot.",
+        "mapBodyFirst": "Add a property first, then draw its rooms, tables, or seating zones so guests can pick their exact spot.",
+        "openBuilder": "Open Floor-Map Builder",
+        "useTemplate": "Use a template",
+        "stripTitle": "Transparent ETB Pricing & Instant Payouts",
+        "stripBody": "Once your property and floor map are live, guests can hold spots in real time and pay in ETB."
+      }
     },
     "newProperty": {
       "title": "Property Basics",
@@ -248,7 +567,8 @@
       "categories": {
         "hotel": "Hotel",
         "apartment": "Apartment",
-        "guesthouse": "Guesthouse"
+        "guesthouse": "Guesthouse",
+        "restaurant": "Restaurant / Café"
       },
       "subcity": "Subcity",
       "area": "Specific Area",
@@ -261,7 +581,9 @@
       "autosaved": "Auto-saved at 14:22",
       "discard": "Discard Changes",
       "saveDraft": "Save Draft",
-      "submitReview": "Submit for Review"
+      "submitReview": "Submit for Review",
+      "setupFloor": "Set up floor",
+      "floorNext": "After saving, you will set up your tables or rooms and beds on a 3D floor."
     },
     "floorPlan": {
       "title": "Floor Plan Manager",
@@ -274,9 +596,92 @@
       "unmappedWarning": "Zones without metadata won't appear in the guest booking view.",
       "roomDetails": "Room Details",
       "capacity": "Maximum Capacity",
-      "price": "Base Price",
+      "price": "Price (ETB)",
       "discard": "Discard",
-      "save": "Save Changes"
+      "save": "Save Changes",
+      "isometricHint": "Table positions stay as saved. You can change the name, price, and seat count.",
+      "breadcrumbRoot": "Floor Plans",
+      "toolbar": "Floor tools",
+      "addTable": "Add table",
+      "tableShapes": {
+        "square": "Square",
+        "rect": "Long",
+        "round": "Round"
+      },
+      "addRoom": "New room",
+      "bedShapes": {
+        "single": "Single bed",
+        "double": "Double bed"
+      },
+      "addBedTo": "Add a bed to {area}",
+      "startOver": "Change layout",
+      "startOverConfirm": "Replace the whole floor with this layout? Your current tables and beds and any unsaved changes will be replaced.",
+      "startTitle": "Start with a layout",
+      "startHint": "Pick the layout closest to your place. You can move, add, rename, and remove everything afterwards.",
+      "basePrice": "Typical price (ETB)",
+      "back": "Back to my floor",
+      "templates": {
+        "cafe": {
+          "title": "Café",
+          "desc": "6 tables: square tables for 4 and round tables for 2."
+        },
+        "restaurant": {
+          "title": "Restaurant",
+          "desc": "12 tables, including long tables for 6."
+        },
+        "guesthouse": {
+          "title": "Guest house",
+          "desc": "4 rooms, each with a double bed."
+        },
+        "hotel": {
+          "title": "Hotel floor",
+          "desc": "6 rooms: double-bed rooms and twin rooms with 2 single beds."
+        },
+        "dorm": {
+          "title": "Shared dorm",
+          "desc": "One room with 4 single beds, each booked on its own."
+        },
+        "empty": {
+          "title": "Empty floor",
+          "desc": "Start from nothing and add tables or beds yourself."
+        }
+      },
+      "legacyTitle": "Move to the new 3D floor",
+      "legacyHint": "This property uses the older flat map with {count, plural, one {# room} other {# rooms}}. Convert it and each room becomes a bed you can move, rename, and split into more beds. Existing bookings stay attached.",
+      "convert": "Convert to 3D floor",
+      "floorSize": "Floor size (meters)",
+      "width": "Width",
+      "depth": "Depth",
+      "dragHint": "Drag a table or bed to move it. Click one to edit it.",
+      "summary": "{tables, plural, one {# table} other {# tables}} · {beds, plural, one {# bed} other {# beds}}",
+      "emptyFloor": "Nothing on the floor yet. Add a table or a room from the toolbar.",
+      "selectSpot": "Click a table or bed on the floor to edit it.",
+      "name": "Name",
+      "kind": "Type",
+      "kinds": {
+        "table": "Table",
+        "bed": "Bed"
+      },
+      "shape": "Shape",
+      "seats": "Seats",
+      "sleeps": "Sleeps",
+      "room": "Room",
+      "area": "Area",
+      "areaPlaceholder": "e.g. Terrace",
+      "areaHint": "Spots with the same name are grouped together on the floor.",
+      "applyPriceAll": "Use this price for every {kind, select, bed {bed} other {table}}",
+      "rotation": "Turn",
+      "turnLeft": "Turn left",
+      "turnRight": "Turn right",
+      "available": "Bookable",
+      "availableHint": "untick to hide it from guests without deleting it",
+      "duplicate": "Duplicate",
+      "remove": "Remove",
+      "unsaved": "Unsaved changes",
+      "saved": "All changes saved",
+      "saving": "Saving…",
+      "nameRequired": "Every table and bed needs a name.",
+      "priceRequired": "Every table and bed needs a price above 0."
     },
     "bookings": {
       "title": "Bookings Management",
@@ -339,41 +744,1587 @@
       "title": "Payouts",
       "breadcrumb": "Payouts",
       "placeholder": "Payout history and bank transfers coming in Phase B."
+    },
+    "apply": {
+      "title": "Merchant application",
+      "resubmitTitle": "Fix and resubmit your application",
+      "subtitle": "Four short steps. An administrator reviews every application, usually within 1–2 business days.",
+      "rejectedTitle": "Your application was not approved ({date})",
+      "rejectedHint": "Your previous answers are filled in below. Correct what the reviewer asked for and submit again.",
+      "steps": {
+        "business": "Business",
+        "documents": "Documents",
+        "payout": "Payout",
+        "review": "Review"
+      },
+      "stepTitles": {
+        "business": "Business details",
+        "documents": "Verification documents",
+        "payout": "Payout account",
+        "review": "Review and submit"
+      },
+      "stepHints": {
+        "business": "Use the details exactly as they appear on your trade licence.",
+        "documents": "Upload a clear scan or photo of each document. Reviewers reject blurry or cropped files.",
+        "payout": "Guest payments are paid out to this account. The account name should match your business or owner name.",
+        "review": "Check everything before you submit. You cannot change the application while it is being reviewed."
+      },
+      "stepOf": "Step {current} of {total}",
+      "fields": {
+        "legalName": "Legal business name",
+        "tradeName": "Trade name (shown to guests)",
+        "category": "Business type",
+        "rooms": "Number of rooms",
+        "tables": "Number of tables",
+        "subcity": "Sub-city",
+        "phone": "Business phone",
+        "bank": "Bank",
+        "accountName": "Account holder name",
+        "accountNumber": "Account number",
+        "documents": "Documents"
+      },
+      "help": {
+        "legalName": "As registered with the Ministry of Trade.",
+        "tradeName": "Leave empty to use the legal name.",
+        "accountName": "Must match the name on the bank account."
+      },
+      "categories": {
+        "hotel": "Hotel",
+        "guesthouse": "Guesthouse",
+        "apartment": "Apartment",
+        "restaurant": "Restaurant"
+      },
+      "documents": {
+        "tradeLicense": "Trade licence",
+        "tinCertificate": "TIN certificate",
+        "ownerId": "Owner ID (Kebele ID, passport or Fayda)"
+      },
+      "documentHints": {
+        "tradeLicense": "Current, renewed licence",
+        "tinCertificate": "Taxpayer registration certificate",
+        "ownerId": "Front side, all corners visible"
+      },
+      "documentRules": "PDF, JPEG, PNG or WebP, up to 5 MB each. Files are stored privately and only reviewers can open them.",
+      "upload": "Upload",
+      "replace": "Replace",
+      "uploading": "Uploading…",
+      "confirm": "I confirm these details are correct and I am authorised to register this business.",
+      "back": "Back",
+      "continue": "Continue",
+      "submit": "Submit application",
+      "submitting": "Submitting…",
+      "errors": {
+        "legalName": "Enter the legal business name.",
+        "phone": "Enter a phone number with at least 9 digits.",
+        "rooms": "Enter how many rooms or tables you have.",
+        "documents": "Upload all three documents to continue.",
+        "accountName": "Enter the account holder name.",
+        "accountNumber": "Enter a valid account number (digits only).",
+        "confirm": "Tick the confirmation box to submit.",
+        "fileType": "Upload a PDF, JPEG, PNG or WebP file.",
+        "fileSize": "Files must be 5 MB or smaller.",
+        "upload": "The file could not be uploaded.",
+        "submit": "The application could not be submitted."
+      }
+    },
+    "pending": {
+      "crumb": "Application status",
+      "title": "Your application is under review",
+      "badge": "Pending review",
+      "body": "We received the application for {business}. An administrator is checking your details and documents.",
+      "yourBusiness": "your business",
+      "refresh": "Check now",
+      "progress": "Progress",
+      "track": {
+        "account": "Account created",
+        "submitted": "Application submitted",
+        "review": "Admin review",
+        "property": "Add your property and floor plan",
+        "listing": "Listing review",
+        "live": "Live for guests"
+      },
+      "trackHint": {
+        "account": "",
+        "submitted": "",
+        "review": "",
+        "property": "Unlocked once you are approved",
+        "listing": "An administrator checks your floor before guests see it",
+        "live": "Guests can book your rooms and tables"
+      },
+      "waitingFor": "Waiting {age}. Usually 1–2 business days.",
+      "autoRefresh": "This page checks for a decision every 20 seconds. Last checked {time}.",
+      "application": "Application",
+      "history": "History",
+      "documentsCount": "{count} of 3 uploaded",
+      "support": "Questions?",
+      "quoteRef": "quote your reference number"
+    },
+    "onboard": {
+      "frame": "Merchant Onboarding",
+      "saveLater": "Save & continue later",
+      "saved": "Draft saved",
+      "progress": "Application progress",
+      "back": "Back",
+      "appId": "Application ID: {id}",
+      "steps": {
+        "business": "Business details",
+        "documents": "Documents",
+        "payout": "Payout account",
+        "review": "Review & submit"
+      },
+      "stepState": {
+        "done": "Completed",
+        "current": "Current step",
+        "next": "Up next",
+        "final": "Final step",
+        "action": "Action required",
+        "saved": "Saved"
+      },
+      "returned": {
+        "title": "Application returned — Action required:",
+        "body": "All other previously submitted details and documents have been preserved. Replace the flagged document below to resubmit for review."
+      },
+      "business": {
+        "title": "Tell us about your business",
+        "lead": "Provide your registered business details and Addis Ababa location so guests can discover and book with confidence.",
+        "legalName": "Legal name",
+        "tradeName": "Trade name",
+        "type": "Business type",
+        "stay": "Stay",
+        "staySub": "Hotels, pensions & guesthouses",
+        "dine": "Dining",
+        "dineSub": "Restaurants, cafes & lounges",
+        "subcity": "Sub-city",
+        "address": "Street address",
+        "phone": "Ethiopian phone number",
+        "description": "Short description",
+        "descriptionPh": "What makes your place special? Rooms, views, cuisine, service…",
+        "count": "{count} / {min} min characters",
+        "next": "Continue to Documents"
+      },
+      "docs": {
+        "title": "Verify your business documents",
+        "titleReturned": "Required Business Documents",
+        "lead": "Upload clear scans or photos of your official Ethiopian business documents (PDF, JPG, or PNG, max 5 MB each).",
+        "leadReturned": "Verify your uploaded files for <b>{name} ({place})</b>.",
+        "names": {
+          "tradeLicense": "Trade Licence",
+          "tinCertificate": "TIN Certificate",
+          "ownerId": "Owner ID (Kebele / Passport)"
+        },
+        "short": {
+          "tradeLicense": "Trade Licence",
+          "tinCertificate": "TIN Certificate",
+          "ownerId": "Owner ID"
+        },
+        "hints": {
+          "tradeLicense": "Current, renewed Ministry of Trade licence",
+          "tinCertificate": "Taxpayer Identification Number certificate",
+          "ownerId": "Kebele ID, passport or Fayda — all corners visible"
+        },
+        "uploaded": "Uploaded",
+        "verified": "Verified",
+        "kind": "{kind} Document",
+        "replace": "Replace",
+        "choose": "Upload file",
+        "retry": "Retry",
+        "cancel": "Cancel upload",
+        "uploading": "Uploading… {pct}%",
+        "errSize": "Upload failed: {name} is {size}. The limit is 5 MB",
+        "errType": "Upload failed: {name} is not a PDF, JPG or PNG",
+        "errUpload": "Upload failed. Check your connection and try again",
+        "failHint": "Upload a clear PDF, JPG or PNG scan of up to 5 MB.",
+        "replaceRequired": "Flagged — Replace required",
+        "previous": "Previous file:",
+        "replaceHint": "Please upload a clear scan or PDF of the current document (max 5 MB).",
+        "rules": "Files are stored privately. Only Abyssinia Booking compliance reviewers can open them.",
+        "back": "Back to Business Details",
+        "next": "Continue to Payout Account",
+        "nextReturned": "Continue to resubmit",
+        "needAll": "Upload all three documents to continue",
+        "requiredN": "Required document 0{n}",
+        "failed": "Upload Failed",
+        "errSizeBody": "{name} is {size}. Please upload a PDF or JPG under 5 MB.",
+        "errTypeBody": "{name} cannot be uploaded. Only PDF, JPG, or PNG files are accepted.",
+        "failTitle": {
+          "size": "File is too large",
+          "type": "Unsupported file format",
+          "upload": "Upload failed"
+        },
+        "failAction": {
+          "size": "Choose a smaller file",
+          "type": "Try another file",
+          "upload": "Retry upload"
+        }
+      },
+      "payout": {
+        "title": "Payout account",
+        "lead": "Choose where you would like to receive your guest booking settlements in Ethiopian Birr (ETB).",
+        "bank": "Bank Account",
+        "telebirr": "Telebirr Merchant",
+        "bankName": "Bank name",
+        "holder": "Account holder name",
+        "holderHelp": "Must match the legal name on your Ethiopian trade license.",
+        "number": "Account number",
+        "wallet": "Telebirr merchant phone number",
+        "next": "Continue to Review",
+        "schedule": "Payout schedule",
+        "scheduleBody": "Payouts are settled in ETB every Tuesday and Friday, within 24 hours of guest check-in.",
+        "perk1": "Zero transfer fees for Commercial Bank of Ethiopia and Telebirr Merchant accounts.",
+        "perk2": "Automated ETB settlement statements with VAT breakdown available in your Payouts tab."
+      },
+      "review": {
+        "title": "Review & submit your application",
+        "lead": "Please verify your business details, uploaded documents, and payout account before submitting for approval.",
+        "business": "Business details",
+        "businessSub": "Registered entity and property location",
+        "edit": "Edit",
+        "names": "Legal & Trade Name",
+        "location": "Location",
+        "phone": "Contact Phone",
+        "phoneSub": "Primary merchant line",
+        "documents": "Documents",
+        "documentsSub": "All 3 required verification documents uploaded",
+        "payout": "Payout account",
+        "payoutBank": "ETB settlement bank account",
+        "payoutWallet": "ETB settlement Telebirr wallet",
+        "confirm": "I confirm that all submitted business information and documents are accurate and authentic.",
+        "eta": "Applications are typically reviewed within 24–48 business hours.",
+        "submit": "Submit application",
+        "resubmit": "Resubmit application",
+        "submitting": "Submitting…"
+      },
+      "errors": {
+        "legalName": "Enter the legal business name.",
+        "address": "Enter the street address.",
+        "phone": "Enter a valid +251 number",
+        "description": "Please enter at least {min} characters for guests",
+        "accountName": "Enter the account holder name.",
+        "accountNumber": "Enter a valid account number (digits only).",
+        "wallet": "Enter the Telebirr number as +251 9X XXX XXXX.",
+        "confirm": "Tick the confirmation box to submit.",
+        "submit": "The application could not be submitted."
+      },
+      "status": {
+        "portal": "Merchant Portal",
+        "auto": "Auto-refreshing",
+        "ref": "Application Reference",
+        "badge": "Under Review",
+        "title": "Merchant Verification Status",
+        "eta": "Usually reviewed within 1–2 business days.",
+        "check": "Check Status",
+        "checking": "Checking…",
+        "track": {
+          "account": "Account",
+          "submitted": "Submitted",
+          "review": "Under review",
+          "property": "Add property",
+          "listing": "Listing review",
+          "live": "Live"
+        },
+        "trackState": {
+          "done": "Completed",
+          "now": "In progress",
+          "next": "Upcoming"
+        },
+        "history": "Decision History",
+        "zone": "Addis Ababa (EAT)",
+        "nowTitle": "Manual Verification in Progress",
+        "nowBadge": "Current Stage",
+        "nowBody": "Our merchant onboarding team is reviewing your business license and TIN documentation. You will receive an SMS and email notification once approved.",
+        "events": {
+          "submitted": "Application submitted by {name}",
+          "resubmitted": "Application resubmitted by {name}",
+          "approved": "Approved by {name}",
+          "rejected": "Returned by {name}"
+        },
+        "nextTitle": "What Happens Next",
+        "nextBody": "Once your merchant account is approved, you will unlock property setup to add rooms or dining tables, upload photos, and set transparent ETB pricing.",
+        "support": "Merchant Support",
+        "supportBody": "Need help? Call",
+        "or": "or email",
+        "call": "Call Support",
+        "email": "Email Us"
+      },
+      "welcome": {
+        "portal": "Merchant Portal",
+        "badge": "Verified Business",
+        "title": "Welcome to Abyssinia Booking, {name}!",
+        "titleNoName": "Welcome to Abyssinia Booking!",
+        "body": "{business} is now approved.",
+        "yourBusiness": "Your business",
+        "started": "Getting started",
+        "progress": "{done} of {total} completed",
+        "steps": {
+          "property": "Add your first property",
+          "floor": "Build your floor map",
+          "prices": "Set prices in ETB",
+          "submit": "Submit for review"
+        },
+        "stepsSub": {
+          "property": "Set up your rooms, amenities, and photos",
+          "floor": "Arrange rooms or tables for live availability",
+          "prices": "Configure nightly rates, service charges, and VAT",
+          "submit": "Publish your listing to travelers and diners"
+        },
+        "start": "Start",
+        "upcoming": "Upcoming",
+        "done": "Done",
+        "cta": {
+          "property": "Add your first property",
+          "floor": "Build your floor map",
+          "prices": "Set your prices",
+          "submit": "Submit for review",
+          "dashboard": "Go to dashboard"
+        }
+      }
+    },
+    "builder": {
+      "title": "{name} · Floor Map",
+      "back": "Back to Property",
+      "product": "Merchant Floor-Map Builder",
+      "copy": "© {year} Abyssinia Booking. Addis Ababa, Ethiopia.",
+      "loadError": "Could not load the property.",
+      "saveFailed": "Could not save the floor map.",
+      "submitFailed": "Could not submit for review.",
+      "undo": "Undo",
+      "redo": "Redo",
+      "preview": "Preview as guest",
+      "exitPreview": "Back to editing",
+      "submit": "Submit for review",
+      "submitting": "Submitting…",
+      "submitted": "Sent for review. You will hear back within 24 hours.",
+      "live": "Live",
+      "unnamed": "Unnamed spot",
+      "returned": "Changes requested:",
+      "guests": "{count, plural, one {# guest} other {# guests}}",
+      "gridInfo": "Grid: 0.5 m snap · {rooms, plural, one {# room} other {# rooms}} · {spots, plural, one {# spot} other {# spots}}",
+      "save": {
+        "saving": "Saving…",
+        "unsaved": "Unsaved changes",
+        "retry": "Not saved · Retry",
+        "upToDate": "All changes saved",
+        "savedSec": "Saved · {s} s ago",
+        "savedMin": "Saved · {m} min ago"
+      },
+      "issues": {
+        "price": "{count, plural, one {# spot has} other {# spots have}} no price",
+        "outside": "{count, plural, one {# spot} other {# spots}} outside any room",
+        "name": "Some spots have no name",
+        "view": "View issues",
+        "priceOne": "no price",
+        "outsideOne": "outside any room",
+        "nameOne": "no name"
+      },
+      "readOnly": {
+        "title": "Read-only mode:",
+        "body": "This floor map is currently live for guests. Any changes will create a new draft version for review without affecting current bookings.",
+        "inspector": "To modify pricing, capacity, or room placement, click <b>Create new version to edit</b> above."
+      },
+      "pending": {
+        "live": "Version {version} is waiting for review. Guests keep booking the live map until it is approved.",
+        "new": "This floor map is waiting for review. You will be notified when it is approved."
+      },
+      "version": {
+        "create": "Create new version to edit",
+        "published": "Version {version} · Published",
+        "draftChip": "Draft v{version}",
+        "started": "Draft version {version} started. The live map is unchanged.",
+        "discard": "Discard draft version",
+        "discardConfirm": "Discard this draft? The live floor map stays as it is.",
+        "discarded": "Draft discarded."
+      },
+      "floors": {
+        "ground": "Ground floor",
+        "nth": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} floor",
+        "add": "Add floor",
+        "rename": "Floor name",
+        "renameHint": "Double-click to rename"
+      },
+      "zoom": {
+        "label": "Zoom and view",
+        "in": "Zoom in",
+        "out": "Zoom out",
+        "fit": "Fit"
+      },
+      "canvas": {
+        "selected": "Selected",
+        "unassigned": "Unassigned",
+        "noPrice": "No price",
+        "outside": "Outside any room — drag into a room"
+      },
+      "library": {
+        "title": "Item library",
+        "search": "Search items…",
+        "areas": "Areas",
+        "spots": "Spots",
+        "features": "Fixed features",
+        "locked": "Locked",
+        "lockedHint": "Create a new draft version to drag and drop units onto the floor map.",
+        "addHint": "Click to add, or drag onto the map",
+        "template": "Start from a template",
+        "room": "Room",
+        "hall": "Dining hall",
+        "terrace": "Terrace",
+        "vip": "VIP room",
+        "bar": "Bar",
+        "single": "Single bed",
+        "double": "Double bed",
+        "table2": "2-seat table",
+        "table4": "4-seat table",
+        "table6": "6-seat table",
+        "booth": "Booth",
+        "sofa": "Sofa",
+        "door": "Door",
+        "window": "Window",
+        "reception": "Reception",
+        "stairs": "Stairs",
+        "kitchen": "Kitchen",
+        "restroom": "Restroom",
+        "plant": "Plant"
+      },
+      "features": {
+        "door": "Door",
+        "window": "Window",
+        "reception": "Front Desk",
+        "stairs": "Stairs",
+        "kitchen": "Kitchen",
+        "restroom": "Restroom",
+        "plant": "Plant"
+      },
+      "areaTypes": {
+        "room": "Room",
+        "hall": "Dining hall",
+        "terrace": "Terrace",
+        "vip": "VIP room",
+        "bar": "Bar",
+        "common": "Common area"
+      },
+      "labels": {
+        "standard": "Standard"
+      },
+      "insp": {
+        "label": "Inspector",
+        "spot": "Selected Spot",
+        "areaTitle": "Selected Area",
+        "featureTitle": "Fixed Feature",
+        "nothing": "Inspector",
+        "nothingTitle": "Nothing selected",
+        "pick": "Select a room, spot or feature on the map to edit it. Add new ones from the library.",
+        "pickRead": "Select a spot to see its details.",
+        "name": "Name / Number",
+        "area": "Area",
+        "noArea": "Not in a room",
+        "capacity": "Capacity",
+        "seats": "Seats",
+        "less": "Fewer",
+        "more": "More",
+        "price": "Price per night",
+        "priceDine": "Price per booking",
+        "amenities": "Amenities",
+        "active": "Active",
+        "visible": "Visible for booking",
+        "hidden": "Hidden from guests",
+        "block": "Block for maintenance",
+        "blockNone": "Open on all dates.",
+        "add": "Add",
+        "edit": "Edit",
+        "done": "Done",
+        "from": "From",
+        "until": "Until",
+        "clearBlock": "Remove block",
+        "rotate": "Rotation",
+        "rotateLeft": "Rotate left",
+        "rotateRight": "Rotate right",
+        "duplicate": "Duplicate",
+        "delete": "Delete",
+        "type": "Type",
+        "tag": "Tag on map",
+        "tagPh": "e.g. Standard, Twin",
+        "width": "Width (m)",
+        "depth": "Length (m)",
+        "areaSpots": "{count, plural, =0 {No spots inside yet. Drag spots from the library into this area.} one {# spot inside.} other {# spots inside.}}",
+        "featureHint": "Fixed features are not bookable. They help guests find their way around."
+      },
+      "templates": {
+        "title": "Start a new floor map",
+        "lead": "Choose a layout template and set your floor dimensions in metres.",
+        "smallHotel": "Small hotel floor",
+        "smallHotelSub": "6 rooms + corridor",
+        "pension": "Pension corridor",
+        "pensionSub": "8 rooms + reception",
+        "restaurant": "Restaurant hall",
+        "restaurantSub": "12 tables + kitchen",
+        "cafe": "Café",
+        "cafeSub": "6 tables + bar counter",
+        "blank": "Blank",
+        "blankSub": "Start from an empty grid",
+        "dims": "Floor dimensions",
+        "width": "Width (m)",
+        "length": "Length (m)",
+        "floorName": "Floor name",
+        "cancel": "Cancel",
+        "create": "Create floor map",
+        "replaceConfirm": "Replace the current map with this template? You can undo afterwards."
+      },
+      "mobile": {
+        "topDown": "{floor} · Top-down",
+        "outside": "{name} · Outside room",
+        "tap": "Tap a spot to edit",
+        "spots": "Spots ({count})",
+        "addSpot": "Add spot",
+        "outsideTag": "Outside room",
+        "perNight": "{price} ETB / night",
+        "active": "Active",
+        "off": "Off",
+        "price": "Price (ETB)",
+        "activeFor": "Active for booking",
+        "done": "Done"
+      }
     }
   },
   "admin": {
-    "portal": "Admin Portal",
+    "portal": "Admin console",
     "breadcrumb": "Admin — Merchant Verification",
     "logout": "Log Out",
     "nav": {
-      "verifications": "Verifications",
-      "properties": "Property Approvals"
+      "verifications": "Merchant applications",
+      "properties": "Listing review",
+      "overview": "Overview",
+      "reviewGroup": "Review queues"
+    },
+    "gate": {
+      "product": "Admin console",
+      "title": "This account is not an administrator",
+      "body": "You are signed in as {email} ({role}). Sign-ins are shared by every tab in this browser, so signing in as a merchant here signs the admin out. Use a private window for the second account.",
+      "sessionError": "Your session could not be checked: {error}",
+      "switch": "Sign in as an administrator"
+    },
+    "overview": {
+      "title": "Dashboard",
+      "subtitle": "What is waiting for a decision, oldest first.",
+      "loadFailed": "Could not load the review queues.",
+      "kpi": {
+        "applications": "Applications to review",
+        "listings": "Listings to review",
+        "merchants": "Approved merchants",
+        "live": "Live listings"
+      },
+      "kpiHint": {
+        "applications": "Merchant onboarding",
+        "listings": "Properties submitted by merchants",
+        "merchants": "Can create properties",
+        "live": "Bookable by guests"
+      },
+      "oldestApplications": "Oldest applications",
+      "listingsWaiting": "Listings waiting",
+      "openQueue": "Open queue",
+      "noApplications": "No applications waiting",
+      "noListings": "No listings waiting",
+      "waiting": "waiting {age}",
+      "spots": "{count, plural, one {# spot} other {# spots}}",
+      "flowTitle": "Onboarding flow",
+      "flow": {
+        "register": "Register",
+        "apply": "Apply",
+        "verify": "Verify merchant",
+        "build": "Property and floor",
+        "listing": "Review listing",
+        "live": "Live"
+      },
+      "flowWho": {
+        "register": "Merchant",
+        "apply": "Merchant: details, documents, payout",
+        "verify": "Admin approves or rejects with a reason",
+        "build": "Merchant",
+        "listing": "Admin approves or requests changes",
+        "live": "Guests can book"
+      }
     },
     "verifications": {
-      "title": "Verification Queue",
-      "subtitle": "Reviewing pending merchant applications and business credentials.",
-      "search": "Search MER-ID or Legal Name",
-      "filter": "Filter",
-      "merchant": "Merchant Info",
-      "applicationId": "Application ID",
-      "submitted": "Submission Date",
-      "riskColumn": "Risk Level",
-      "risk": {
-        "low": "Low Risk",
-        "new": "New Entity",
-        "flagged": "Flagged"
+      "title": "Merchant applications",
+      "subtitle": "Check each business's details and documents, then approve it or reject it with a reason the merchant will see.",
+      "loadFailed": "Could not load applications.",
+      "actionFailed": "The decision could not be saved.",
+      "errorTitle": "The queue could not be loaded",
+      "tabs": {
+        "pending": "To review",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "all": "All"
       },
-      "documentReview": "Document Review",
-      "tradeLicense": "Trade License",
-      "tinCertificate": "TIN Certificate",
-      "validated": "System Validated",
-      "approve": "Approve Merchant",
-      "reject": "Reject Application",
-      "auditNote": "Action will be logged under Admin: Admin_Account_01."
+      "search": "Search reference, business, email or phone",
+      "empty": {
+        "pending": "No applications waiting",
+        "approved": "No approved merchants yet",
+        "rejected": "No rejected applications",
+        "all": "No applications yet"
+      },
+      "emptyPendingBody": "New applications appear here as soon as a merchant submits them.",
+      "cols": {
+        "ref": "Reference",
+        "business": "Business",
+        "applicant": "Applicant",
+        "documents": "Documents",
+        "submitted": "Submitted",
+        "status": "Status"
+      },
+      "status": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "categories": {
+        "hotel": "Hotel",
+        "guesthouse": "Guesthouse",
+        "apartment": "Apartment",
+        "restaurant": "Restaurant"
+      },
+      "waiting": "waiting {age}",
+      "record": "Application record",
+      "selectTitle": "Select an application",
+      "selectBody": "Its details, documents and history open here.",
+      "submittedOn": "Submitted {date}",
+      "reviewedOn": "reviewed {date}",
+      "rejectionReason": "Reason given to the merchant",
+      "sections": {
+        "business": "Business",
+        "contact": "Contact",
+        "documents": "Verification documents",
+        "payout": "Payout account",
+        "history": "History"
+      },
+      "fields": {
+        "legalName": "Legal name",
+        "tradeName": "Trade name",
+        "category": "Type",
+        "rooms": "Rooms / tables",
+        "subcity": "Sub-city",
+        "applicant": "Applicant",
+        "email": "Email",
+        "phone": "Phone",
+        "bank": "Bank",
+        "accountName": "Account name",
+        "accountNumber": "Account number"
+      },
+      "documents": {
+        "tradeLicense": "Trade licence",
+        "tinCertificate": "TIN certificate",
+        "ownerId": "Owner ID"
+      },
+      "missingDocument": "Not uploaded",
+      "open": "Open",
+      "linkUnavailable": "Link unavailable",
+      "show": "Show",
+      "hide": "Hide",
+      "noPayout": "No payout account on this application.",
+      "incompleteWarning": "Documents are missing. Reject with a note asking for them rather than approving.",
+      "approve": "Approve merchant",
+      "reject": "Reject",
+      "confirmReject": "Reject application",
+      "reasonLabel": "Reason (the merchant sees this)",
+      "reasonPlaceholder": "e.g. The trade licence photo is unreadable. Please upload a clear scan.",
+      "approveConfirm": "Approve {name}? They will be able to create properties.",
+      "approvedNotice": "{name} is approved. They can now set up properties.",
+      "rejectedNotice": "{name} was rejected. They can fix the application and resubmit."
     },
     "properties": {
-      "title": "Property Approvals",
-      "placeholder": "Property approval queue coming in Phase B."
+      "title": "Listing review",
+      "subtitle": "Check the floor and bookable spots a merchant built, then put the listing live or send it back with changes.",
+      "loadFailed": "Could not load listings.",
+      "actionFailed": "The decision could not be saved.",
+      "tabs": {
+        "pending": "To review",
+        "changes_requested": "Changes requested",
+        "live": "Live"
+      },
+      "empty": {
+        "pending": "Nothing waiting for review",
+        "changes_requested": "No listings waiting on merchant changes",
+        "live": "No live listings"
+      },
+      "emptyBody": "When an approved merchant finishes a property and its floor plan and submits it, it shows up here.",
+      "cols": {
+        "listing": "Listing",
+        "owner": "Merchant",
+        "spots": "Spots",
+        "price": "From",
+        "submitted": "Submitted",
+        "status": "Status"
+      },
+      "status": {
+        "draft": "Draft",
+        "pending": "Pending review",
+        "live": "Live",
+        "changes_requested": "Changes requested"
+      },
+      "category": {
+        "stay": "Stay",
+        "dine": "Restaurant"
+      },
+      "kind": {
+        "table": "Table",
+        "bed": "Bed"
+      },
+      "waiting": "waiting {age}",
+      "record": "Listing record",
+      "selectTitle": "Select a listing",
+      "submittedOn": "submitted {date}",
+      "legacyFloor": "This listing uses the old drawn floor plan, so there is no 3D preview.",
+      "noFloor": "No floor plan yet.",
+      "lastNote": "Last review note",
+      "sections": {
+        "checks": "Checks",
+        "spots": "Bookable spots"
+      },
+      "checks": {
+        "spots": "Spots",
+        "spotsValue": "{total} total, {bookable} bookable",
+        "floor": "Floor size",
+        "price": "Price from",
+        "photos": "Photos"
+      },
+      "spotCols": {
+        "name": "Spot",
+        "kind": "Kind",
+        "seats": "Seats / sleeps",
+        "price": "Price"
+      },
+      "offline": "Not bookable",
+      "approve": "Approve and publish",
+      "reject": "Request changes",
+      "confirmReject": "Send back to merchant",
+      "reasonLabel": "What should the merchant change?",
+      "reasonPlaceholder": "e.g. Room 3 has no price. Add prices for every room and resubmit.",
+      "approveConfirm": "Publish {name}? Guests will be able to book it.",
+      "approvedNotice": "{name} is live for guests.",
+      "rejectedNotice": "{name} was sent back to the merchant with your notes.",
+      "openGuestView": "Open guest view"
+    },
+    "shell": {
+      "portal": "Admin Portal",
+      "navLabel": "Admin sections",
+      "role": "Compliance officer",
+      "nav": {
+        "overview": "Dashboard",
+        "verifications": "Verification Queue",
+        "properties": "Listings & Floor Maps"
+      }
+    },
+    "sla": {
+      "done": "Completed",
+      "track": "On track",
+      "due": "Due in {hours}h",
+      "today": "Due today",
+      "late": "Action needed"
+    },
+    "docs": {
+      "tradeLicense": "Trade Licence",
+      "tinCertificate": "TIN Certificate",
+      "ownerId": "Owner ID"
+    },
+    "reject": {
+      "close": "Close",
+      "primary": "Select a primary rejection reason",
+      "replace": "Documents the merchant must replace",
+      "note": "Custom reason / detailed note",
+      "placeholder": "Provide specific details to help the merchant resolve the issue and resubmit…",
+      "counter": "Minimum {min} characters required · {count}/{min}",
+      "cancel": "Cancel",
+      "saving": "Saving…"
+    },
+    "preview": {
+      "close": "Close",
+      "missing": "Not uploaded",
+      "noLink": "The download link has expired. Close and reopen the application.",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Fit to width",
+      "download": "Download",
+      "downloadPdf": "Download PDF",
+      "count": "{index} of {total} documents",
+      "previous": "Previous",
+      "next": "Next",
+      "flag": "Flag Document",
+      "flagged": "Flagged",
+      "approve": "Approve Document",
+      "approved": "Approved"
+    },
+    "history": {
+      "empty": "No decisions yet.",
+      "someone": "someone",
+      "submitted": "Submitted by {by}",
+      "resubmitted": "Resubmitted by {by}",
+      "approved": "Approved by {by}",
+      "rejected": "Returned by {by}",
+      "submittedVersion": "v{version} draft submitted by {by}",
+      "resubmittedVersion": "v{version} resubmitted by {by}",
+      "approvedVersion": "v{version} published by {by}",
+      "rejectedVersion": "v{version} returned for edits by {by}"
+    },
+    "queue": {
+      "crumbAdmin": "Admin",
+      "title": "Verification Queue",
+      "subtitle": "Review and verify merchant onboarding applications",
+      "queueClear": "Queue Clear",
+      "loadFailed": "Could not load applications.",
+      "retry": "Try again",
+      "kpi": {
+        "pending": "Pending Review",
+        "pendingHint": "Awaiting a decision",
+        "returned": "Returned",
+        "returnedHint": "Merchant action needed",
+        "approved": "Approved",
+        "approvedHint": "Verified merchants",
+        "avg": "Avg. Review Time",
+        "target": "Target 1–2 business days",
+        "hours": "{n} h",
+        "days": "{n} d"
+      },
+      "search": "Search by business name, legal name, or reference (e.g. MV-2026-0142)…",
+      "typeLabel": "Business type",
+      "typeAll": "Business Type: All",
+      "typeStay": "Stay",
+      "typeDining": "Dining",
+      "subcityLabel": "Sub-city",
+      "subcityAll": "Sub-city: All",
+      "filters": {
+        "all": "All ({count})",
+        "pending": "Pending ({count})",
+        "rejected": "Returned ({count})",
+        "approved": "Approved ({count})"
+      },
+      "cols": {
+        "ref": "Reference",
+        "business": "Business & Legal Name",
+        "type": "Type",
+        "subcity": "Sub-city",
+        "submitted": "Submitted (Gregorian + EC)",
+        "documents": "Documents",
+        "sla": "SLA",
+        "status": "Status"
+      },
+      "kind": {
+        "stay": "Stay",
+        "dining": "Dining"
+      },
+      "docs": "{count}/{total} uploaded",
+      "status": {
+        "pending": "Under Review",
+        "approved": "Approved",
+        "rejected": "Returned"
+      },
+      "caughtUp": {
+        "title": "All caught up",
+        "body": "Every merchant verification application in the queue has been reviewed.",
+        "viewApproved": "View Approved ({count})",
+        "refresh": "Refresh queue"
+      },
+      "noMatch": {
+        "title": "No applications match",
+        "body": "Try another search or clear the filters."
+      },
+      "showing": "Showing {from}–{to} of {total} applications",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "review": {
+      "loadFailed": "Could not load this application.",
+      "retry": "Try again",
+      "actionFailed": "The decision could not be saved.",
+      "previous": "Previous",
+      "next": "Next",
+      "anAdmin": "an administrator",
+      "decided": "Already {decision} by {by} · {when}. This application is read-only.",
+      "submitted": "Submitted {greg} / {ec} · {time}",
+      "slaTarget": "SLA Target",
+      "slaTargetValue": "1–2 business days target",
+      "slaLate": "Overdue by {hours}h",
+      "slaDone": "Decision made",
+      "details": {
+        "title": "Business & Payout Details",
+        "registry": "Ethiopian Registry",
+        "legalName": "Legal Name",
+        "tradeName": "Trade Name",
+        "type": "Business Type",
+        "phone": "Phone",
+        "applicant": "Applicant",
+        "email": "Email",
+        "address": "Sub-city & Address",
+        "description": "About the business",
+        "payout": "Payout Account",
+        "payoutTelebirr": "Payout Account · Telebirr",
+        "show": "Show",
+        "hide": "Hide",
+        "noPayout": "No payout account on this application",
+        "accountName": "Account name: {name}",
+        "match": "Verified match",
+        "noMatch": "Name differs — check"
+      },
+      "docs": {
+        "title": "Document Verification",
+        "subtitle": "Inspect each uploaded document before final approval.",
+        "count": "{count} of {total} uploaded",
+        "missing": "Not uploaded",
+        "preview": "Preview",
+        "approve": "Approve",
+        "flag": "Flag",
+        "verified": "Verified",
+        "flagged": "Flagged",
+        "undo": "Click to undo"
+      },
+      "actions": {
+        "title": "Decision & Review Actions",
+        "checklist": "Compliance Checklist",
+        "checks": {
+          "details": "Business details match",
+          "documents": "All {count} documents legible & valid",
+          "payout": "Payout account matches legal name"
+        },
+        "reason": "Reason for Return / Rejection",
+        "reasonPlaceholder": "Select a reason (if returning)…",
+        "notes": "Reviewer Notes",
+        "notesPlaceholder": "Add internal compliance notes or instructions for the merchant…",
+        "approve": "Approve & Verify Business",
+        "return": "Return Application",
+        "saving": "Saving…",
+        "hintMissing": "All three documents are needed before approval. Return the application to ask for them.",
+        "hintFlagged": "A document is flagged. Return the application so the merchant can replace it.",
+        "hintChecks": "Tick every checklist item to approve."
+      },
+      "history": "Decision History",
+      "reasons": [
+        "Expired or illegible Trade Licence",
+        "TIN number mismatch",
+        "Owner ID does not match applicant",
+        "Payout account name mismatch",
+        "Incomplete or invalid address"
+      ],
+      "rejectTitle": "Reject Application · {ref}",
+      "confirmReject": "Confirm Rejection"
+    },
+    "listings": {
+      "title": "Listings & Floor Maps",
+      "subtitle": "New listings and new floor-map versions of live listings, oldest first.",
+      "queueClear": "Queue Clear",
+      "loadFailed": "Could not load listings.",
+      "retry": "Try again",
+      "kpi": {
+        "pending": "New Listings",
+        "pendingHint": "First review before going live",
+        "versions": "New Versions",
+        "versionsHint": "Live listings with a draft",
+        "changes": "Returned for Edits",
+        "changesHint": "Waiting on the merchant",
+        "live": "Live Listings",
+        "liveHint": "Bookable by guests"
+      },
+      "search": "Search by listing, sub-city or merchant…",
+      "typeLabel": "Listing type",
+      "typeAll": "Type: All",
+      "typeStay": "Stay",
+      "typeDining": "Dining",
+      "tabs": {
+        "pending": "To review ({count})",
+        "changes_requested": "Returned ({count})",
+        "live": "Live ({count})"
+      },
+      "empty": {
+        "pending": "All caught up",
+        "changes_requested": "Nothing waiting on merchants",
+        "live": "No live listings yet"
+      },
+      "emptyBody": "When a merchant submits a listing or a new floor-map version, it shows up here.",
+      "noMatch": "No listings match",
+      "viewLive": "View Live ({count})",
+      "refresh": "Refresh queue",
+      "cols": {
+        "listing": "Listing & Merchant",
+        "type": "Type",
+        "subcity": "Sub-city",
+        "spots": "Spots",
+        "submitted": "Submitted (Gregorian + EC)",
+        "sla": "SLA",
+        "status": "Status"
+      },
+      "kind": {
+        "stay": "Stay",
+        "dine": "Dining"
+      },
+      "status": {
+        "pending": "New listing",
+        "version": "New version",
+        "live": "Live",
+        "changes_requested": "Returned"
+      }
+    },
+    "listing": {
+      "loadFailed": "Could not load this listing.",
+      "retry": "Try again",
+      "actionFailed": "The decision could not be saved.",
+      "previous": "Previous",
+      "next": "Next",
+      "groundFloor": "Ground floor",
+      "floorsCount": "{count} floors",
+      "versionDraft": "v{version} Draft",
+      "versionPending": "Version {version} · Pending Review",
+      "versionLive": "Version {version} · Live",
+      "submittedBy": "Submitted by",
+      "slaTarget": "SLA Target:",
+      "slaValue": "24h review target",
+      "slaLate": "overdue by {hours}h",
+      "notPendingLive": "This listing is live and not waiting for review (last decision {when}).",
+      "notPendingReturned": "Returned to the merchant: “{note}”",
+      "notPendingDraft": "The merchant has not submitted this listing yet.",
+      "tabs": {
+        "map": "Floor Map Diff & Preview",
+        "photos": "Listing Photos & Amenities ({count})",
+        "pricing": "Pricing & ETB Rates"
+      },
+      "floorsLabel": "Floors",
+      "floorTab": "{name} ({count, plural, one {# spot} other {# spots}})",
+      "compare": "Compare with Live v{version}",
+      "compareNone": "There is no live version to compare with yet",
+      "emptyFloor": "Nothing on this floor yet.",
+      "common": "Common Area",
+      "areaType": {
+        "room": "Room",
+        "hall": "Dining hall",
+        "terrace": "Terrace",
+        "vip": "VIP room",
+        "bar": "Bar",
+        "common": "Common Area"
+      },
+      "feature": {
+        "door": "Door",
+        "window": "Window",
+        "reception": "Reception",
+        "stairs": "Stairs",
+        "kitchen": "Kitchen",
+        "restroom": "Restroom",
+        "plant": "Plants"
+      },
+      "cardStatus": {
+        "unchanged": "Verified",
+        "price": "Updated price",
+        "updated": "Updated",
+        "new": "New",
+        "removed": "Removed",
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "summary": {
+        "single": "Single Bed · {guests, plural, one {# guest} other {# guests}}",
+        "double": "Double Bed · {guests, plural, one {# guest} other {# guests}}",
+        "twin": "Twin Beds · {guests} guests",
+        "beds": "{count} beds · {guests} guests",
+        "table": "Table · {guests, plural, one {# seat} other {# seats}}",
+        "tables": "{count} tables · {guests} seats"
+      },
+      "baseRate": "Base Rate",
+      "perNight": "{price} ETB/night",
+      "guests": "{count, plural, one {# guest} other {# guests}}",
+      "auto": {
+        "title": "AUTOMATED CHECKS:",
+        "insideOk": "All spots inside valid rooms",
+        "insideBad": "{count, plural, one {# spot is} other {# spots are}} outside any room",
+        "pricedOk": "All active spots have ETB pricing",
+        "pricedBad": "{count, plural, one {# active spot has} other {# active spots have}} no price",
+        "overlapOk": "No overlapping spots",
+        "overlapBad": "{count, plural, one {# pair of spots overlaps} other {# pairs of spots overlap}}",
+        "namesOk": "Every spot is named",
+        "namesBad": "{count, plural, one {# spot has} other {# spots have}} no name",
+        "photosOk": "{count} photos uploaded (3+ required)",
+        "photosBad": "Only {count} of 3 required photos uploaded",
+        "coverOk": "Cover photo set",
+        "coverBad": "No cover photo"
+      },
+      "photos": {
+        "title": "Submitted Photos ({count})",
+        "subtitle": "Verify room accuracy, lighting, and compliance with {name} v{version}",
+        "verifiedCount": "{done} of {count} assets verified",
+        "none": "No photos uploaded",
+        "noneBody": "Return the listing and ask for at least three photos.",
+        "open": "Open photo {n}",
+        "verified": "Verified",
+        "flagged": "Flagged",
+        "cover": "Cover",
+        "photo": "Photo {n}",
+        "coverHint": "Cover photo",
+        "approve": "Mark verified",
+        "flag": "Flag photo"
+      },
+      "amenities": {
+        "title": "Property & Room Amenities",
+        "connectivity": "Connectivity & Work",
+        "comfort": "Comfort & Stay",
+        "hospitality": "Hospitality & Access",
+        "none": "No amenities listed on any spot."
+      },
+      "pricing": {
+        "title": "Pricing & ETB Rates",
+        "subtitle": "Nightly or per-booking rates for every bookable spot.",
+        "from": "From {price} ETB",
+        "spot": "Spot",
+        "area": "Room / Area",
+        "capacity": "Capacity",
+        "live": "Live v{version}",
+        "proposed": "Proposed v{version}",
+        "rate": "Rate",
+        "change": "Change",
+        "inactive": "Inactive",
+        "noPrice": "No price",
+        "changes": {
+          "same": "—",
+          "new": "New spot",
+          "removed": "Removed"
+        },
+        "vatNote": "Prices include VAT & service charge as shown to guests"
+      },
+      "actions": {
+        "title": "Quality & Compliance Checklist",
+        "checks": {
+          "layout": "Floor map layout matches property photos",
+          "pricing": "ETB pricing & VAT/service charge transparent",
+          "capacity": "Capacity & bed/table counts accurate",
+          "amenities": "No misleading amenities"
+        },
+        "reason": "Reason for Return / Changes Requested",
+        "reasonPlaceholder": "Select a reason if returning…",
+        "notes": "Reviewer Notes",
+        "notesPlaceholder": "Add feedback for the merchant…",
+        "approve": "Approve & Publish Listing",
+        "return": "Return for Edits",
+        "saving": "Saving…",
+        "hint": "Tick every checklist item to publish."
+      },
+      "history": "Version & Audit History",
+      "liveNow": "v{version} is live for guests",
+      "reasons": [
+        "Floor map does not match photos",
+        "Missing or unclear pricing",
+        "Capacity or bed counts look wrong",
+        "Misleading amenities",
+        "Photos too few or low quality"
+      ],
+      "returnTitle": "Return for Edits · {name}",
+      "confirmReturn": "Return to Merchant"
+    }
+  },
+  "erp": {
+    "refresh": "Refresh",
+    "cancel": "Cancel",
+    "signOut": "Sign out",
+    "guestSite": "Guest website",
+    "breadcrumb": "Breadcrumb",
+    "language": "Language",
+    "locked": "Locked",
+    "lockedHint": "Available after your merchant application is approved",
+    "roles": {
+      "guest": "Guest",
+      "merchant": "Merchant",
+      "admin": "Administrator"
+    },
+    "history": {
+      "submitted": "Application submitted",
+      "resubmitted": "Application resubmitted",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    }
+  },
+  "guest": {
+    "nav": {
+      "discover": "Discover",
+      "bookings": "My Bookings",
+      "listProperty": "List your property",
+      "myProperties": "My properties",
+      "application": "My application",
+      "admin": "Admin console",
+      "signIn": "Sign in",
+      "register": "Register",
+      "signOut": "Sign out",
+      "account": "Account",
+      "stays": "Stays",
+      "dining": "Dining",
+      "howItWorks": "How it works",
+      "merchantPortal": "Merchant Portal",
+      "upcoming": "Upcoming: {venue} · {date} · {spot}"
+    },
+    "footer": {
+      "copy": "© {year} Abyssinia Booking. Addis Ababa, Ethiopia.",
+      "stays": "Stays",
+      "dining": "Dining",
+      "help": "Help Center",
+      "terms": "Terms",
+      "privacy": "Privacy"
+    },
+    "home": {
+      "title": "Addis Ababa, reserved.",
+      "subtitle": "Verified stays & dining with live availability and transparent ETB pricing.",
+      "stay": "Stay",
+      "dine": "Dine",
+      "subcity": "Sub-city",
+      "anyArea": "All of Addis Ababa",
+      "dates": "Dates",
+      "date": "Date",
+      "time": "Time",
+      "guests": "Guests",
+      "guestCount": "{count, plural, one {# guest} other {# guests}}",
+      "search": "Search",
+      "searchIn": "Search {kind, select, stay {stays} other {tables}} in {area}",
+      "availableNow": "Available now",
+      "verified": "Verified",
+      "under": "Under {amount} ETB",
+      "inventoryNote": "Showing live inventory in Ethiopian Birr (ETB)",
+      "liveTitle": "Live in Addis Ababa",
+      "resultsTitle": "{kind, select, stay {Stays} other {Restaurants}} in {area}",
+      "venues": "{count, plural, one {# venue} other {# venues}}",
+      "clear": "Show everything",
+      "spotsFree": "{kind, select, stay {{count, plural, one {# room free} other {# rooms free}}} other {{count, plural, one {# table free} other {# tables free}}}}",
+      "spotsHeld": "{count} being booked",
+      "new": "New",
+      "perNight": "/ night",
+      "perTable": "/ table",
+      "reserve": "Reserve",
+      "loading": "Loading venues…",
+      "loadError": "We couldn't load venues. Check your connection and try again.",
+      "retry": "Try again",
+      "emptyTitle": "Nothing free for these dates",
+      "emptyBody": "Try other dates, another sub-city or fewer filters.",
+      "noneLiveTitle": "No venues are live yet",
+      "noneLiveBody": "New hotels and restaurants appear here as soon as they are approved.",
+      "dateError": "Check-out must be after check-in.",
+      "noSpots": {
+        "title": "No available spots in {area}",
+        "body": "We couldn't find open {kind, select, stay {rooms} other {tables}} for {date} ({eth}). Try nearby sub-cities or shift your dates.",
+        "searchNearby": "Search {a} & {b}",
+        "tryDates": "Try {dates}",
+        "from": "From",
+        "fullyBooked": "· Fully booked for these dates",
+        "noReviewsTitle": "No reviews yet",
+        "noReviewsBody": "Be the first guest to share your experience at {name} after your stay.",
+        "writeReview": "Write a review",
+        "reviewAfterStay": "Available after your stay"
+      }
+    },
+    "venue": {
+      "back": "Back to search",
+      "liveFloor": "Live floor",
+      "map": "Interactive map",
+      "list": "List view",
+      "free": "Free",
+      "held": "Held",
+      "booked": "Booked",
+      "selected": "Selected",
+      "offline": "Unavailable",
+      "floorTitle": "{kind, select, stay {Choose your room} other {Choose your table}}",
+      "floorHint": "Select an available {kind, select, stay {room} other {table}} to hold it for 10 minutes while you pay.",
+      "checkinTag": "{date} · {nights, plural, one {# night} other {# nights}}",
+      "dineTag": "{date}",
+      "sleeps": "Sleeps {count}",
+      "seats": "{count} seats",
+      "otherSpots": "Other spots",
+      "walkway": "Shared walkway",
+      "walkwayNote": "Ask the venue for directions on arrival",
+      "breakdown": "Price breakdown",
+      "breakdownSub": "Transparent ETB pricing for {name}",
+      "lineStay": "{spot} ({nights, plural, one {# night} other {# nights}} × {rate})",
+      "lineDine": "{spot} (table)",
+      "serviceFee": "Service fee (7%)",
+      "vat": "VAT (15%)",
+      "total": "Total",
+      "nothingAdded": "Nothing added at checkout",
+      "pick": "Pick a free {kind, select, stay {room} other {table}} to see the price.",
+      "hold": "Hold & continue to pay ({total})",
+      "holding": "Holding…",
+      "signInToHold": "Sign in to book",
+      "about": "About this venue",
+      "policy": "Cancellation",
+      "policyText": "{policy, select, non_refundable {This booking can't be refunded.} moderate {Cancel up to 24 hours before check-in for a 50% refund.} other {Free cancellation until 24 hours before check-in.}}",
+      "taken": "Someone just took this spot. Please choose another one.",
+      "notFound": "This venue isn't available.",
+      "notFoundBody": "It may be under review or no longer listed.",
+      "noFloor": "This venue hasn't published its floor yet.",
+      "verified": "Verified business",
+      "tooSmall": "Too small for {count}",
+      "heldFor": "held for {time} while you complete payment",
+      "holdExpired": "Your 10-minute hold ended. Choose the spot again to continue.",
+      "conflict": {
+        "takenChip": "Spot Unavailable",
+        "takenTitle": "This spot was just taken",
+        "takenBody": "{name} was just booked by another guest. Pick one of these nearby free spots instead.",
+        "takenNone": "{name} was just booked by another guest, and nothing nearby is free for these dates. Try other dates or another venue.",
+        "nearby": "Nearby Free Spots",
+        "instant": "Instant confirmation",
+        "chip": "{name}{area, select, other { · {area}} none {}} (Free)",
+        "rate": "No extra fee · {price} rate",
+        "select": "Select {name}",
+        "dismiss": "Dismiss",
+        "expiredChip": "Hold Expired",
+        "expiredTitle": "Your hold expired",
+        "expiredBody": "Your 10-minute hold on {name} ended at <b>{time}</b>. Hold it again if it is still free.",
+        "perNight": "per night",
+        "perBooking": "per booking",
+        "pickAnother": "Pick another {kind, select, stay {room} other {table}}",
+        "holdAgain": "Hold {name} again"
+      },
+      "loading": "Loading the floor map…"
+    },
+    "checkout": {
+      "title": "Checkout · {name}",
+      "back": "Back to venue",
+      "held": "{spot} held for {time} · Complete payment before the timer runs out",
+      "expired": "Your hold expired. Go back and choose the spot again.",
+      "contact": "Guest contact details",
+      "required": "Required for check-in",
+      "fullName": "Full name",
+      "phone": "Ethiopian phone number",
+      "phoneHint": "Your confirmation and receipt are also saved in My Bookings.",
+      "phoneError": "Enter a valid Ethiopian number, e.g. +251 91 123 4567",
+      "nameError": "Enter the name on your ID",
+      "method": "Payment method",
+      "encrypted": "Encrypted",
+      "recommended": "Recommended",
+      "methods": {
+        "telebirr": "Telebirr",
+        "telebirrSub": "Fast mobile money · USSD or app approval",
+        "mpesa": "M-Pesa",
+        "mpesaSub": "Safaricom Ethiopia mobile wallet",
+        "ethiopay": "Bank transfer",
+        "ethiopaySub": "CBE / Dashen / Awash",
+        "card": "Card",
+        "cardSub": "Visa / Mastercard"
+      },
+      "guests": "{count, plural, one {# guest} other {# guests}}",
+      "nights": "{count, plural, one {# night} other {# nights}}",
+      "pay": "Pay {total} via {method}",
+      "paying": "Confirming payment…",
+      "demo": "Test mode: payments are simulated and no money is charged.",
+      "failed": "Payment didn't go through",
+      "failedBody": "Nothing was charged. Check your details and try again.",
+      "failedTitle": "Payment could not be completed",
+      "failedLead": "Your {method} payment was declined or timed out. Your spot is still held for <b>{time}</b>.",
+      "retryWith": "Retry {method} payment",
+      "switchTo": "Switch to {methods}",
+      "or": " or ",
+      "lastDeclined": "Last attempt declined",
+      "pendingTitle": "Waiting for payment confirmation",
+      "pendingBody": "Approve the {method} request sent to {phone}. Keep this page open — it updates by itself."
+    },
+    "booking": {
+      "confirmed": "Booking confirmed!",
+      "savedTo": "Your receipt is saved to {email}",
+      "ref": "Booking ref",
+      "copy": "Copy reference",
+      "copied": "Copied",
+      "detail": "Booking details",
+      "cancelledTitle": "Booking cancelled",
+      "pastTitle": "Stay completed",
+      "reserved": "{kind, select, stay {Reserved room} other {Reserved table}}",
+      "sleeps": "Sleeps {count}",
+      "checkIn": "Check-in",
+      "checkOut": "Check-out",
+      "reservation": "Reservation",
+      "receipt": "Payment receipt",
+      "paidVia": "Paid via {method}",
+      "paid": "Paid",
+      "freeUntil": "Free cancellation until {date}",
+      "noRefund": "Non-refundable",
+      "directions": "Get directions",
+      "download": "Download receipt",
+      "home": "Back to home",
+      "myBookings": "View my bookings",
+      "cancel": "Cancel booking",
+      "cancelling": "Cancelling…",
+      "cancelConfirm": "Cancel this booking? The refund depends on the venue's policy.",
+      "refund": "Cancelled. Refund of {amount} is being processed to your original payment method.",
+      "notFound": "We couldn't find this booking.",
+      "status": {
+        "confirmed": "Confirmed",
+        "cancelled": "Cancelled",
+        "pending": "Pending"
+      }
+    },
+    "bookings": {
+      "title": "My Bookings",
+      "subtitle": "Your stays and dining reservations across Addis Ababa.",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "cancelled": "Cancelled",
+      "confirmedPaid": "Confirmed · Paid {amount}",
+      "stay": "Stay",
+      "dine": "Table",
+      "directions": "Directions",
+      "details": "Details",
+      "freeUntil": "Free cancellation until {date}",
+      "noRefund": "Non-refundable",
+      "started": "In progress",
+      "pastTitle": "Past bookings",
+      "completed": "Completed",
+      "cancelledPill": "Cancelled",
+      "emptyUpcomingTitle": "No bookings yet",
+      "emptyUpcomingBody": "Your upcoming hotel stays and dining reservations in Addis Ababa will appear here.",
+      "emptyPastTitle": "No past bookings",
+      "emptyPastBody": "Once you complete a stay or dining visit, your receipts and history will live here.",
+      "emptyCancelledTitle": "Nothing cancelled",
+      "emptyCancelledBody": "Bookings you cancel are kept here for your records.",
+      "browse": "Discover venues",
+      "loadError": "We couldn't load your bookings.",
+      "offlineBanner": "You are offline · Showing cached bookings",
+      "cachedLabel": "Cached reservations",
+      "lastSynced": "Last synced {minutes, plural, one {# min} other {# mins}} ago",
+      "activeCount": "{count} active reservations",
+      "completedCount": "{count} completed visits",
+      "discover": "Discover stays & dining",
+      "browsePopular": "Browse popular venues",
+      "emptyUpcomingFoot": "Instant confirmation & transparent ETB pricing",
+      "emptyPastFoot": "Downloadable VAT receipts available after checkout"
+    },
+    "landing": {
+      "liveChip": "Live inventory across {count} Addis Ababa sub-cities",
+      "title": "Book the exact room or table you want in Addis Ababa",
+      "subtitle": "Browse interactive floor maps with real-time availability, hold your chosen spot for 10 minutes, and pay transparently in ETB with VAT included.",
+      "heroAlt": "A sunlit boutique hotel lobby and café in Addis Ababa",
+      "checkIn": "Check-in",
+      "checkOut": "Check-out",
+      "party": "Party size",
+      "fewer": "Fewer guests",
+      "more": "More guests",
+      "quick": "Quick filters:",
+      "under": "Under ETB {amount}",
+      "trustLabel": "Why book with us",
+      "trust": {
+        "verified": {
+          "title": "Verified venues",
+          "body": "Business licence checked"
+        },
+        "maps": {
+          "title": "Live floor maps",
+          "body": "Pick your exact room or table"
+        },
+        "pricing": {
+          "title": "Transparent ETB pricing",
+          "body": "All rates shown incl. 15% VAT"
+        },
+        "payments": {
+          "title": "Local payments",
+          "body": "Pay with Telebirr / CBE Birr / Chapa"
+        }
+      },
+      "liveEyebrow": "Real-time inventory",
+      "resultsEyebrow": "Search results",
+      "liveTitle": "Live right now in Addis Ababa",
+      "viewAll": "View all venues",
+      "restaurant": "Restaurant",
+      "stayType": "Boutique Stay",
+      "held": "{count} held",
+      "perDeposit": "/ deposit",
+      "perNight": "/ night",
+      "howEyebrow": "Simple 3-step flow",
+      "howTitle": "How Abyssinia Booking works",
+      "how": {
+        "pick": {
+          "title": "Pick your spot on the live map",
+          "body": "View exact room numbers or restaurant tables with real-time Free, Held, and Booked status indicators."
+        },
+        "hold": {
+          "title": "Hold it for 10 minutes",
+          "body": "Lock your selected room or table with a live countdown timer while you review the ETB breakdown."
+        },
+        "pay": {
+          "title": "Pay in ETB and get instant confirmation",
+          "body": "Complete checkout via Telebirr, CBE Birr, or Chapa and receive your VAT-compliant receipt immediately."
+        }
+      },
+      "areasEyebrow": "Explore Addis Ababa",
+      "areasTitle": "Browse by sub-city",
+      "mEyebrow": "For hospitality merchants",
+      "mTitle": "List your hotel or restaurant",
+      "mBody": "Manage live room and table inventory, accept Telebirr and CBE Birr, and eliminate double-bookings with an easy-to-use floor map.",
+      "mCta": "List your property",
+      "mMore": "Learn more",
+      "step": "Step {n}",
+      "mSteps": {
+        "register": {
+          "title": "Register",
+          "body": "Create your merchant account with your Addis Ababa venue details."
+        },
+        "verify": {
+          "title": "Verify business (48 h)",
+          "body": "Upload your Ethiopian business licence for our 48-hour verification badge."
+        },
+        "draw": {
+          "title": "Draw your floor map",
+          "body": "Place rooms or dining tables visually and set transparent ETB rates."
+        },
+        "live": {
+          "title": "Go live",
+          "body": "Start receiving instant reservations and ETB payouts directly."
+        }
+      },
+      "faqEyebrow": "Frequently asked questions",
+      "faqTitle": "Everything you need to know",
+      "faq": {
+        "hold": {
+          "q": "How does the 10-minute spot hold work?",
+          "a": "When you select a free room or table on the live floor map, it is reserved for you under a \"Held\" status for 10 minutes. That gives you time to review the ETB breakdown and pay without someone else booking your exact spot."
+        },
+        "cancel": {
+          "q": "What is the cancellation policy?",
+          "a": "Each venue sets its own policy and shows it before you pay. Most allow free cancellation up to 24 hours before check-in; your booking page shows the exact deadline and refund amount."
+        },
+        "payments": {
+          "q": "Which payment methods are supported?",
+          "a": "Telebirr, CBE Birr, Chapa and international cards. Every price is in Ethiopian Birr (ETB)."
+        },
+        "vat": {
+          "q": "Do prices include VAT and do I get a receipt?",
+          "a": "Yes. Prices include 15% VAT and the service charge, broken down before you pay. A VAT-compliant receipt is available on your booking page right after payment."
+        },
+        "verified": {
+          "q": "How are venues verified on Abyssinia Booking?",
+          "a": "Every merchant submits a trade licence, TIN certificate and owner ID. Our team checks them, usually within 48 hours, before the venue and its floor map can go live."
+        }
+      }
+    }
+  },
+  "system": {
+    "notFound": {
+      "chip": "Error 404",
+      "tag": "Route Missing",
+      "title": "Page not found",
+      "body": "The page or venue link you followed may have moved or been removed.",
+      "action": "Back to Home"
+    },
+    "server": {
+      "chip": "Error 500",
+      "tag": "Server Issue",
+      "title": "Something went wrong",
+      "body": "We hit a temporary server issue. Reference code: {code}.",
+      "retry": "Try again",
+      "support": "Contact support"
+    },
+    "session": {
+      "chip": "Session Expired",
+      "tag": "Security Timeout",
+      "title": "Your session expired",
+      "body": "For your security, please sign in again. Your booking progress is saved.",
+      "bodyAdmin": "For your security, please sign in again to continue reviewing.",
+      "action": "Sign in & continue"
+    },
+    "forbidden": {
+      "chip": "Error 403",
+      "tag": "Access Restricted",
+      "title": "Access restricted",
+      "bodyMerchant": "Your merchant account ({email}) does not have permission to open the Admin Console.",
+      "bodyGuest": "The account {email} does not have permission to open the Admin Console.",
+      "merchantPortal": "Go to Merchant Portal",
+      "switch": "Sign in as an administrator"
+    },
+    "offline": {
+      "banner": "You are offline · Some information may be out of date",
+      "retry": "Retry",
+      "back": "Back online · All bookings synced"
     }
   }
 }

@@ -7,8 +7,9 @@ import { Suspense, useEffect, useState } from 'react';
 import { MerchantLayout } from '@/components/merchant/MerchantLayout';
 import { api, getToken } from '@/lib/api-client';
 
-const DEFAULT_SVG =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200"><rect id="room-101" x="20" y="20" width="160" height="160" fill="#22c55e" rx="8"/><text x="100" y="105" text-anchor="middle" fill="white" font-size="14">101</text><rect id="room-102" x="220" y="20" width="160" height="160" fill="#22c55e" rx="8"/><text x="300" y="105" text-anchor="middle" fill="white" font-size="14">102</text></svg>';
+type PropertyType = 'hotel' | 'apartment' | 'guesthouse' | 'restaurant';
+
+const PROPERTY_TYPES: PropertyType[] = ['hotel', 'guesthouse', 'apartment', 'restaurant'];
 
 function NewPropertyForm() {
   const t = useTranslations('merchant.newProperty');
@@ -18,7 +19,7 @@ function NewPropertyForm() {
   const editId = searchParams.get('id');
 
   const [name, setName] = useState('');
-  const [category, setCategory] = useState<'hotel' | 'apartment' | 'guesthouse'>('hotel');
+  const [category, setCategory] = useState<PropertyType>('hotel');
   const [subcity, setSubcity] = useState('Bole');
   const [specificArea, setSpecificArea] = useState('');
   const [description, setDescription] = useState('');
@@ -33,6 +34,7 @@ function NewPropertyForm() {
     if (!token) return;
     api.getMerchantProperty(editId, token).then((p) => {
       setName(p.name ?? '');
+      if (p.category === 'dine') setCategory('restaurant');
       setSubcity(p.subcity ?? 'Bole');
       setDescription(p.description ?? '');
       setPriceFrom(p.priceFrom ? String(p.priceFrom) : '');
@@ -40,97 +42,61 @@ function NewPropertyForm() {
     }).catch(console.error);
   }, [editId]);
 
-  async function saveDraft() {
+  /** Creates or updates the property and returns its id. */
+  async function persist(token: string): Promise<string> {
+    const body = {
+      name,
+      propertyType: category,
+      category: category === 'restaurant' ? ('dine' as const) : ('stay' as const),
+      subcity,
+      specificArea: specificArea || undefined,
+      description,
+      priceFrom: priceFrom ? Number(priceFrom) : undefined,
+    };
+    if (propertyId) {
+      await api.updateMerchantProperty(propertyId, body, token);
+      return propertyId;
+    }
+    const created = await api.createMerchantProperty(body, token);
+    if (!created.id) throw new Error('Property not created');
+    setPropertyId(created.id);
+    return created.id;
+  }
+
+  async function run(action: (token: string) => Promise<void>, fallback: string) {
     const token = getToken();
     if (!token) return;
     setSaving(true);
     setError('');
     try {
-      const body = {
-        name,
-        propertyType: category,
-        category: 'stay' as const,
-        subcity,
-        specificArea: specificArea || undefined,
-        description,
-        priceFrom: priceFrom ? Number(priceFrom) : undefined,
-      };
-      if (propertyId) {
-        await api.updateMerchantProperty(propertyId, body, token);
-      } else {
-        const created = await api.createMerchantProperty(body, token);
-        setPropertyId(created.id ?? null);
-      }
+      await action(token);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not save');
+      setError(err instanceof Error ? err.message : fallback);
     } finally {
       setSaving(false);
     }
   }
 
-  async function submitReview() {
-    const token = getToken();
-    if (!token) return;
-    setSaving(true);
-    setError('');
-    try {
-      let id = propertyId;
-      if (!id) {
-        const created = await api.createMerchantProperty(
-          {
-            name,
-            propertyType: category,
-            category: 'stay',
-            subcity,
-            specificArea: specificArea || undefined,
-            description,
-            priceFrom: priceFrom ? Number(priceFrom) : undefined,
-          },
-          token,
-        );
-        id = created.id ?? null;
-        setPropertyId(id);
-      } else {
-        await api.updateMerchantProperty(
-          id,
-          {
-            name,
-            propertyType: category,
-            category: 'stay',
-            subcity,
-            specificArea: specificArea || undefined,
-            description,
-            priceFrom: priceFrom ? Number(priceFrom) : undefined,
-          },
-          token,
-        );
-      }
-      if (!id) throw new Error('Property not created');
+  const saveDraft = () => run(async (token) => void (await persist(token)), 'Could not save');
 
-      const hasPlan = await api.getMerchantProperty(id, token);
-      if (!hasPlan.floorPlans?.length) {
-        await api.upsertFloorPlan(
-          id,
-          {
-            svgContent: DEFAULT_SVG,
-            planName: 'Main Floor',
-            rooms: [
-              { zoneId: 'room-101', name: 'Room 101', price: Number(priceFrom) || 3500, capacity: 2 },
-              { zoneId: 'room-102', name: 'Room 102', price: Number(priceFrom) || 3200, capacity: 2 },
-            ],
-          },
-          token,
-        );
-      }
+  const setupFloor = () =>
+    run(async (token) => {
+      const id = await persist(token);
+      router.push(`/${locale}/merchant/properties/${id}/floor-plan`);
+    }, 'Could not save');
 
+  /** Submits for review once the floor has at least one table or bed; otherwise opens the floor builder. */
+  const submitReview = () =>
+    run(async (token) => {
+      const id = await persist(token);
+      const saved = await api.getMerchantProperty(id, token);
+      if (!saved.floorPlans?.length || !saved.rooms?.length) {
+        router.push(`/${locale}/merchant/properties/${id}/floor-plan`);
+        return;
+      }
       await api.submitPropertyForReview(id, token);
       router.push(`/${locale}/merchant/properties`);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not submit');
-    } finally {
-      setSaving(false);
-    }
-  }
+    }, 'Could not submit');
 
   return (
     <MerchantLayout breadcrumb={t('breadcrumb')}>
@@ -151,8 +117,8 @@ function NewPropertyForm() {
 
           <div className="field mt-1">
             <label>{t('category')}</label>
-            <div className="category-toggle category-toggle--triple">
-              {(['hotel', 'apartment', 'guesthouse'] as const).map((c) => (
+            <div className="category-toggle category-toggle--quad">
+              {PROPERTY_TYPES.map((c) => (
                 <button key={c} type="button" className={category === c ? 'is-active' : ''} onClick={() => setCategory(c)}>
                   {t(`categories.${c}`)}
                 </button>
@@ -197,6 +163,9 @@ function NewPropertyForm() {
             </p>
           )}
           <div className="alert alert--info mt-2">{t('previewNote')}</div>
+          <p className="text-muted mt-1" style={{ fontSize: '0.85rem' }}>
+            {t('floorNext')}
+          </p>
         </aside>
       </div>
 
@@ -211,11 +180,9 @@ function NewPropertyForm() {
           <button type="button" className="btn btn--ghost" disabled={saving} onClick={() => void saveDraft()}>
             {t('saveDraft')}
           </button>
-          {propertyId && (
-            <Link href={`/${locale}/merchant/properties/${propertyId}/floor-plan`} className="btn btn--ghost">
-              Floor plan
-            </Link>
-          )}
+          <button type="button" className="btn btn--ghost" disabled={saving || !name} onClick={() => void setupFloor()}>
+            {t('setupFloor')}
+          </button>
           <button type="button" className="btn" disabled={saving || !name} onClick={() => void submitReview()}>
             {saving ? '…' : t('submitReview')}
           </button>

@@ -49,9 +49,13 @@ export function PaymentFlow({
   const [instructions, setInstructions] = useState('');
   const [error, setError] = useState('');
 
-  const serviceFee = Math.round(amount * 0.07);
-  const vat = Math.round((amount + serviceFee) * 0.15);
-  const total = amount + serviceFee + vat;
+  // Same formula as the API's priceReservation (nights × price for a stay, once for a table); the
+  // server's figure from initiatePayment is what is charged.
+  const nights = Math.max(1, Math.ceil((Date.parse(checkOut ?? '') - Date.parse(checkIn ?? '')) / 86_400_000) || 1);
+  const subtotal = amount * nights;
+  const serviceFee = Math.round(subtotal * 0.07);
+  const vat = Math.round((subtotal + serviceFee) * 0.15);
+  const total = subtotal + serviceFee + vat;
   const usdApprox = Math.round(total / 57.5);
 
   async function handlePay() {
@@ -221,8 +225,11 @@ export function PaymentFlow({
 
         <div className="mt-2">
           <div className="summary-row">
-            <span>{t('ratePerNight')}</span>
-            <span>{amount.toLocaleString()} ETB</span>
+            <span>
+              {t('ratePerNight')}
+              {nights > 1 && ` × ${nights}`}
+            </span>
+            <span>{subtotal.toLocaleString()} ETB</span>
           </div>
           <div className="summary-row">
             <span>{t('serviceFee')}</span>

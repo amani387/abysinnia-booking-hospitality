@@ -7,8 +7,10 @@ Machine-readable contracts and behavioral specs for the Ethiopia Booking Platfor
 | Path | Purpose |
 |------|---------|
 | `openapi/api.yaml` | REST API contract (OpenAPI 3.1) — **source of truth** |
-| `asyncapi/floorplan.yaml` | Realtime event contract (Supabase Realtime) |
+| `asyncapi/floorplan.yaml` | Realtime event contract (Supabase Realtime). Status only; table positions are not events. |
+| `features/dine_floor.feature` | Isometric dine floor. Stay floors stay SVG. No order cart. |
 | `features/*.feature` | Gherkin scenarios for core business flows |
+| `design/horizon-ethio.yaml` | UI tokens. `dineFloor` is the light isometric scene only. |
 
 ## Spec-Driven Workflow
 

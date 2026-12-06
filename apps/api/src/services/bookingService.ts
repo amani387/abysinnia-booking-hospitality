@@ -9,58 +9,23 @@ import type {
   PaymentInitiateResponse,
   PropertyDetail,
   PropertySummary,
-  RegisterRequest,
   RoomStatus,
   TokenResponse,
-  UserResponse,
 } from '@ethiopia-booking/api-types';
 import { config } from '../config.js';
 import { relField, relName } from '../lib/params.js';
-import { badRequest, conflict, forbidden, notFound } from '../lib/errors.js';
-import { getSupabase } from '../lib/supabase.js';
+import { badRequest, conflict, forbidden, notFound, unauthorized } from '../lib/errors.js';
+import { attachLayout, blockedDuring, mapFloorPlan, readLayout } from '../lib/floorPlan.js';
+import { DAY_MS, priceReservation } from '../lib/pricing.js';
+
+export { priceReservation };
+import { createAuthClient, getSupabase } from '../lib/supabase.js';
 
 const LOCK_TTL_MS = config.lockTtlMinutes * 60 * 1000;
 
-export async function registerUser(body: RegisterRequest): Promise<UserResponse> {
-  const supabase = getSupabase();
-  const { data, error } = await supabase.auth.admin.createUser({
-    email: body.email,
-    password: body.password,
-    email_confirm: true,
-    user_metadata: { full_name: body.fullName, role: body.role },
-  });
-
-  if (error) {
-    if (error.message.toLowerCase().includes('already')) {
-      throw conflict('Email already exists');
-    }
-    throw badRequest(error.message);
-  }
-
-  const userId = data.user!.id;
-  await supabase.from('profiles').upsert({
-    id: userId,
-    email: body.email,
-    full_name: body.fullName,
-    phone: body.phone ?? null,
-    role: body.role,
-  });
-
-  return {
-    id: userId,
-    email: body.email,
-    fullName: body.fullName,
-    role: body.role,
-  };
-}
-
-export async function loginUser(email: string, password: string): Promise<TokenResponse> {
-  const supabase = getSupabase();
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error || !data.session) {
-    throw badRequest('Invalid email or password');
-  }
-
+export async function refreshSession(refreshToken: string): Promise<TokenResponse> {
+  const { data, error } = await createAuthClient().auth.refreshSession({ refresh_token: refreshToken });
+  if (error || !data.session) throw unauthorized('Your session has ended. Sign in again.');
   return {
     accessToken: data.session.access_token,
     refreshToken: data.session.refresh_token,
@@ -113,23 +78,41 @@ export async function searchProperties(params: {
   const windowStart = toStayStart(params.checkIn);
   const windowEnd = toStayEnd(params.checkOut);
 
-  const available: PropertySummary[] = [];
-  for (const row of businesses) {
-    const { data: rooms } = await supabase
-      .from('rooms')
-      .select('id')
-      .eq('business_id', row.id)
-      .eq('is_active', true);
+  if (businesses.length === 0) return [];
+  const { data: rooms } = await supabase
+    .from('rooms')
+    .select('id, business_id')
+    .in('business_id', businesses.map((b) => b.id))
+    .eq('is_active', true);
+  const roomIds = (rooms ?? []).map((r) => r.id);
+  if (roomIds.length === 0) return [];
 
-    if (!rooms?.length) continue;
-
-    const roomIds = rooms.map((r) => r.id);
-    const { booked, pending } = await getOccupiedRoomIds(row.id, roomIds, windowStart, windowEnd);
-    const hasAvailable = rooms.some((r) => !booked.has(r.id) && !pending.has(r.id));
-    if (hasAvailable) available.push(mapRow(row));
+  const now = new Date().toISOString();
+  const [{ data: bookings }, { data: locks }] = await Promise.all([
+    supabase.from('bookings').select('room_id').in('room_id', roomIds).eq('status', 'confirmed').lt('check_in', windowEnd).gt('check_out', windowStart),
+    supabase
+      .from('reservation_locks')
+      .select('room_id')
+      .in('room_id', roomIds)
+      .eq('status', 'active')
+      .gt('expires_at', now)
+      .lt('check_in', windowEnd)
+      .gt('check_out', windowStart),
+  ]);
+  const booked = new Set((bookings ?? []).map((r) => r.room_id));
+  const held = new Set((locks ?? []).map((r) => r.room_id));
+  const counts = new Map<string, { free: number; held: number }>();
+  for (const room of rooms ?? []) {
+    const c = counts.get(room.business_id) ?? { free: 0, held: 0 };
+    if (booked.has(room.id)) {
+      // fully taken for these dates
+    } else if (held.has(room.id)) c.held += 1;
+    else c.free += 1;
+    counts.set(room.business_id, c);
   }
-
-  return available;
+  return businesses
+    .filter((b) => (counts.get(b.id)?.free ?? 0) > 0)
+    .map((b) => ({ ...mapRow(b), freeSpots: counts.get(b.id)?.free ?? 0, heldSpots: counts.get(b.id)?.held ?? 0 }));
 }
 
 export async function getPropertyDetail(
@@ -142,13 +125,15 @@ export async function getPropertyDetail(
     .from('businesses')
     .select('*')
     .eq('id', propertyId)
-    .single();
+    .eq('is_approved', true)
+    .maybeSingle();
 
+  // Drafts and listings under review are only visible to their merchant and to admins.
   if (error || !business) throw notFound('Property not found');
 
   const { data: floorPlans } = await supabase
     .from('floor_plans')
-    .select('id, svg_content')
+    .select('*')
     .eq('business_id', propertyId);
 
   const { data: allRooms } = await supabase.from('rooms').select('*').eq('business_id', propertyId);
@@ -156,16 +141,19 @@ export async function getPropertyDetail(
   const windowStart = checkIn ? toStayStart(checkIn) : undefined;
   const windowEnd = checkOut ? toStayEnd(checkOut) : undefined;
   const roomStatuses = await resolveRoomStatuses(propertyId, allRooms ?? [], windowStart, windowEnd);
-  const plans = (floorPlans ?? []).map((plan) => ({
-    planId: plan.id,
-    svgContent: plan.svg_content,
-    rooms: roomStatuses,
-  }));
+  const plans = (floorPlans ?? []).map((plan) => mapFloorPlan(plan, roomStatuses));
 
   return {
     id: business.id,
     name: business.name,
     description: business.description ?? '',
+    category: business.category === 'dine' ? 'dine' : 'stay',
+    subcity: business.subcity ?? undefined,
+    specificArea: business.specific_area ?? undefined,
+    rating: business.rating == null ? undefined : Number(business.rating),
+    thumbnailUrl: business.thumbnail_url ?? undefined,
+    lat: business.lat ?? undefined,
+    lng: business.lng ?? undefined,
     images: business.images ?? [],
     floorPlans: plans,
     cancellationPolicy: business.cancellation_policy ?? 'flexible',
@@ -225,6 +213,7 @@ async function resolveRoomStatuses(
     price: number;
     amenities: string[] | null;
     is_active: boolean;
+    layout?: unknown;
   }>,
   windowStart?: string,
   windowEnd?: string,
@@ -246,33 +235,51 @@ async function resolveRoomStatuses(
     capacity: room.capacity,
     price: Number(room.price),
     amenities: room.amenities ?? [],
-    status: !room.is_active
+    status: !room.is_active || blockedDuring(readLayout(room.layout), start, end === start ? new Date(Date.parse(end) + 1).toISOString() : end)
       ? 'offline'
       : booked.has(room.id)
         ? 'booked'
         : pending.has(room.id)
           ? 'pending'
           : 'available',
+    ...attachLayout(room.layout),
   }));
 }
 
 export async function createLock(userId: string, body: LockRequest): Promise<LockResponse> {
   const supabase = getSupabase();
-  const expiresAt = new Date(Date.now() + LOCK_TTL_MS).toISOString();
-  const now = new Date().toISOString();
+  const start = Date.parse(body.checkIn);
+  const end = Date.parse(body.checkOut);
+  if (Number.isNaN(start) || Number.isNaN(end) || end <= start) throw badRequest('Check-out must be after check-in');
+  if (end < Date.now()) throw badRequest('These dates are in the past');
+  if (end - start > 60 * DAY_MS) throw badRequest('Stays are limited to 60 nights');
 
+  // Named FK: floor_activity also links rooms and businesses, which makes a bare businesses(...) embed ambiguous.
+  const { data: room, error: roomError } = await supabase
+    .from('rooms')
+    .select('id, business_id, capacity, is_active, layout, businesses!rooms_business_id_fkey(is_approved)')
+    .eq('id', body.roomId)
+    .maybeSingle();
+  if (roomError) throw new Error(`Room lookup failed: ${roomError.message}`);
+  if (!room || room.business_id !== body.propertyId) throw notFound('Room not found');
+  if (relField(room.businesses, 'is_approved') !== 'true') throw notFound('Room not found');
+  if (!room.is_active) throw conflict('This spot is not bookable right now');
+  if (blockedDuring(readLayout(room.layout), body.checkIn, body.checkOut)) {
+    throw conflict('This spot is closed for maintenance on these dates');
+  }
+  if ((body.guests ?? 1) > (room.capacity ?? 1)) throw badRequest(`This spot takes at most ${room.capacity} guest(s)`);
+
+  const now = new Date().toISOString();
+  // Overlap means: existing start < requested end AND existing end > requested start.
   const { data: conflicts } = await supabase
     .from('bookings')
     .select('id')
     .eq('room_id', body.roomId)
     .eq('status', 'confirmed')
-    .lte('check_in', body.checkOut)
-    .gte('check_out', body.checkIn)
+    .lt('check_in', body.checkOut)
+    .gt('check_out', body.checkIn)
     .limit(1);
-
-  if (conflicts && conflicts.length > 0) {
-    throw conflict('Room is already booked for the selected dates');
-  }
+  if (conflicts?.length) throw conflict('Room is already booked for the selected dates');
 
   const { data: activeLocks } = await supabase
     .from('reservation_locks')
@@ -280,12 +287,15 @@ export async function createLock(userId: string, body: LockRequest): Promise<Loc
     .eq('room_id', body.roomId)
     .eq('status', 'active')
     .gt('expires_at', now)
-    .limit(1);
+    .lt('check_in', body.checkOut)
+    .gt('check_out', body.checkIn);
+  if (activeLocks?.some((lock) => lock.user_id !== userId)) throw conflict('Someone else is booking this spot right now');
 
-  if (activeLocks && activeLocks.length > 0 && activeLocks[0].user_id !== userId) {
-    throw conflict('Room is locked by another user');
-  }
+  // A guest holds at most one lock per spot: retrying replaces the previous hold.
+  const own = (activeLocks ?? []).filter((lock) => lock.user_id === userId).map((lock) => lock.id);
+  if (own.length) await supabase.from('reservation_locks').update({ status: 'released' }).in('id', own);
 
+  const expiresAt = new Date(Date.now() + LOCK_TTL_MS).toISOString();
   const { data, error } = await supabase
     .from('reservation_locks')
     .insert({
@@ -342,7 +352,24 @@ export async function initiatePayment(
   body: PaymentInitiateRequest,
 ): Promise<PaymentInitiateResponse> {
   const supabase = getSupabase();
-  await getLock(body.lockId, userId);
+  const { data: lock } = await supabase
+    .from('reservation_locks')
+    .select('id, user_id, status, expires_at, check_in, check_out, rooms(price), businesses(category)')
+    .eq('id', body.lockId)
+    .maybeSingle();
+
+  if (!lock) throw notFound('Lock not found');
+  if (lock.user_id !== userId) throw forbidden('Not your lock');
+  if (lock.status !== 'active' || new Date(lock.expires_at) < new Date()) {
+    throw conflict('Your hold on this spot has ended. Select it again to continue.');
+  }
+
+  const price = priceReservation(
+    Number(relField(lock.rooms, 'price') || 0),
+    String(relField(lock.businesses, 'category') || 'stay'),
+    lock.check_in,
+    lock.check_out,
+  );
 
   const instructions: Record<string, string> = {
     telebirr: 'Placeholder: Telebirr push notification would appear on your phone.',
@@ -357,8 +384,8 @@ export async function initiatePayment(
       lock_id: body.lockId,
       user_id: userId,
       payment_method: body.paymentMethod,
-      amount: body.amount,
-      currency: body.currency ?? 'ETB',
+      amount: price.total,
+      currency: 'ETB',
       status: 'pending',
       mode: config.paymentMockEnabled ? 'mock' : 'live',
     })
@@ -371,7 +398,8 @@ export async function initiatePayment(
     paymentId: data.id,
     instructions: instructions[body.paymentMethod],
     mode: config.paymentMockEnabled ? 'mock' : 'live',
-    redirectUrl: body.paymentMethod === 'card' ? undefined : undefined,
+    amount: price.total,
+    breakdown: price,
   };
 }
 
@@ -393,9 +421,17 @@ export async function mockConfirmPayment(
     .single();
 
   if (error || !payment) throw notFound('Payment not found');
+  if (payment.status !== 'pending') throw conflict(`This payment is already ${payment.status}`);
 
   const status = outcome === 'success' ? 'completed' : 'failed';
-  await supabase.from('payments').update({ status }).eq('id', paymentId);
+  // Only a pending payment moves on, so a replayed confirmation cannot book twice.
+  const { data: moved } = await supabase
+    .from('payments')
+    .update({ status })
+    .eq('id', paymentId)
+    .eq('status', 'pending')
+    .select('id');
+  if (!moved?.length) throw conflict('This payment was already processed');
 
   if (outcome === 'success') {
     await confirmBookingFromLock(userId, payment.lock_id, paymentId);
@@ -441,6 +477,17 @@ async function confirmBookingFromLock(
   if (lock.status !== 'active') throw conflict('Lock is not active');
   if (new Date(lock.expires_at) < new Date()) throw conflict('Lock has expired');
 
+  // Re-check at the last moment; the bookings_no_overlap constraint is the final guard.
+  const { data: clash } = await supabase
+    .from('bookings')
+    .select('id')
+    .eq('room_id', lock.room_id)
+    .eq('status', 'confirmed')
+    .lt('check_in', lock.check_out)
+    .gt('check_out', lock.check_in)
+    .limit(1);
+  if (clash?.length) throw conflict('This spot was booked by someone else for these dates');
+
   const { data: booking, error } = await supabase
     .from('bookings')
     .insert({
@@ -456,7 +503,11 @@ async function confirmBookingFromLock(
     .select('id, check_in, check_out, status')
     .single();
 
-  if (error) throw badRequest(error.message);
+  if (error) {
+    if (error.code === '23P01') throw conflict('This spot was booked by someone else for these dates');
+    if (error.code === '23505') throw conflict('This payment already confirmed a booking');
+    throw badRequest(error.message);
+  }
 
   await supabase.from('reservation_locks').update({ status: 'used' }).eq('id', lockId);
 
@@ -485,46 +536,86 @@ export async function listBookings(
   const supabase = getSupabase();
   let query = supabase
     .from('bookings')
-    .select('id, check_in, status, businesses(name), rooms(name)')
+    .select(
+      'id, check_in, check_out, status, business_id, businesses(name, category, subcity, thumbnail_url, cancellation_policy), rooms(name), payments(amount, payment_method)',
+    )
     .eq('user_id', userId)
     .order('check_in', { ascending: false });
 
   if (status === 'cancelled') query = query.eq('status', 'cancelled');
-  if (status === 'upcoming') query = query.eq('status', 'confirmed').gte('check_in', new Date().toISOString());
-  if (status === 'past') query = query.lt('check_out', new Date().toISOString());
+  if (status === 'upcoming') query = query.eq('status', 'confirmed').gte('check_out', new Date().toISOString());
+  if (status === 'past') query = query.eq('status', 'confirmed').lt('check_out', new Date().toISOString());
 
   const { data, error } = await query;
   if (error) throw badRequest(error.message);
 
-  return (data ?? []).map((row) => ({
+  return (data ?? []).map((row) => bookingSummaryFromRow(row));
+}
+
+type BookingRow = {
+  id: string;
+  check_in: string;
+  check_out: string;
+  status: string;
+  business_id: string;
+  businesses: unknown;
+  rooms: unknown;
+  payments: unknown;
+};
+
+function bookingSummaryFromRow(row: BookingRow): BookingSummary {
+  const policy = relField(row.businesses, 'cancellation_policy');
+  const amount = relField(row.payments, 'amount');
+  return {
     bookingId: row.id,
+    propertyId: row.business_id,
     propertyName: relName(row.businesses),
     roomName: relName(row.rooms),
     checkIn: row.check_in,
+    checkOut: row.check_out,
     status: row.status,
-  }));
+    category: relField(row.businesses, 'category') === 'dine' ? 'dine' : 'stay',
+    subcity: relField(row.businesses, 'subcity') || undefined,
+    thumbnailUrl: relField(row.businesses, 'thumbnail_url') || undefined,
+    amount: amount ? Number(amount) : undefined,
+    paymentMethod: relField(row.payments, 'payment_method') || undefined,
+    cancellationPolicy: policy === 'moderate' || policy === 'non_refundable' ? policy : 'flexible',
+  };
 }
 
 export async function getBookingDetail(userId: string, bookingId: string): Promise<BookingDetail> {
   const supabase = getSupabase();
   const { data, error } = await supabase
     .from('bookings')
-    .select('id, check_in, check_out, status, businesses(name), rooms(name), payments(status)')
+    .select(
+      'id, check_in, check_out, status, business_id, businesses(name, category, subcity, specific_area, thumbnail_url, cancellation_policy, lat, lng), rooms(name, capacity, price, layout), payments(status, amount, payment_method)',
+    )
     .eq('id', bookingId)
     .eq('user_id', userId)
     .single();
 
   if (error || !data) throw notFound('Booking not found');
 
+  const summary = bookingSummaryFromRow(data);
+  const room = (Array.isArray(data.rooms) ? data.rooms[0] : data.rooms) as
+    | { capacity?: number; price?: number; layout?: { area?: string } | null }
+    | null;
+  const business = (Array.isArray(data.businesses) ? data.businesses[0] : data.businesses) as
+    | { specific_area?: string | null; lat?: number | null; lng?: number | null }
+    | null;
+  const breakdown = priceReservation(Number(room?.price ?? 0), summary.category ?? 'stay', data.check_in, data.check_out);
+
   return {
-    bookingId: data.id,
-    propertyName: relName(data.businesses),
-    roomName: relName(data.rooms),
-    checkIn: data.check_in,
-    checkOut: data.check_out,
-    status: data.status,
+    ...summary,
     paymentStatus: relField(data.payments, 'status') || 'unknown',
     refundStatus: data.status === 'cancelled' ? 'processed' : 'none',
+    roomCapacity: room?.capacity ?? undefined,
+    area: room?.layout?.area || undefined,
+    specificArea: business?.specific_area ?? undefined,
+    lat: business?.lat ?? undefined,
+    lng: business?.lng ?? undefined,
+    // The amount actually paid is the truth; the breakdown explains it from the room's current rate.
+    breakdown: summary.amount && summary.amount !== breakdown.total ? undefined : breakdown,
   };
 }
 
@@ -539,6 +630,9 @@ export async function cancelBooking(userId: string, bookingId: string): Promise<
 
   if (error || !booking) throw notFound('Booking not found');
   if (booking.status === 'cancelled') throw conflict('Booking already cancelled');
+  if (new Date(booking.check_in).getTime() <= Date.now()) {
+    throw conflict('This booking has already started and can no longer be cancelled online');
+  }
 
   const policy = relField(booking.businesses, 'cancellation_policy') || 'flexible';
   const amount = Number(relField(booking.payments, 'amount') || 0);
@@ -548,7 +642,13 @@ export async function cancelBooking(userId: string, bookingId: string): Promise<
   if (policy === 'flexible' && hoursUntilCheckIn >= 24) refundAmount = Math.max(amount - 10, 0);
   else if (policy === 'moderate' && hoursUntilCheckIn >= 24) refundAmount = amount * 0.5;
 
-  await supabase.from('bookings').update({ status: 'cancelled' }).eq('id', bookingId);
+  const { data: cancelled } = await supabase
+    .from('bookings')
+    .update({ status: 'cancelled' })
+    .eq('id', bookingId)
+    .eq('status', 'confirmed')
+    .select('id');
+  if (!cancelled?.length) throw conflict('Booking already cancelled');
 
   return {
     bookingId,

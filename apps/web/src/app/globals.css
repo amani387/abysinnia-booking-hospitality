@@ -3,22 +3,22 @@
 /* ─── Horizon Ethio Design Tokens ─────────────────────────────────────────── */
 
 :root {
-  --bg: #0b1326;
-  --bg-dim: #0b1326;
-  --surface: #171f33;
-  --surface-low: #131b2e;
-  --surface-high: #222a3d;
-  --surface-highest: #2d3449;
-  --surface-bright: #31394d;
+  --bg: #f4f6f8;
+  --bg-dim: #f4f6f8;
+  --surface: #ffffff;
+  --surface-low: #f8fafc;
+  --surface-high: #ffffff;
+  --surface-highest: #f1f5f9;
+  --surface-bright: #ffffff;
 
-  --on-surface: #dae2fd;
-  --on-surface-variant: #bdc8d1;
-  --outline: #87929a;
+  --on-surface: #0f172a;
+  --on-surface-variant: #475569;
+  --outline: #64748b;
 
-  --primary: #8ed5ff;
-  --primary-container: #38bdf8;
-  --on-primary: #00354a;
-  --on-primary-container: #004965;
+  --primary: #3b82f6;
+  --primary-container: #0f172a;
+  --on-primary: #ffffff;
+  --on-primary-container: #ffffff;
 
   --secondary: #4ae176;
   --secondary-container: #00b954;
@@ -28,7 +28,7 @@
   --status-booked: #ef4444;
   --status-offline: #9ca3af;
 
-  --error: #ffb4ab;
+  --error: #b91c1c;
   --success-bg: rgba(34, 197, 94, 0.12);
   --warn-bg: rgba(234, 179, 8, 0.12);
   --info-bg: rgba(56, 189, 248, 0.12);
@@ -47,10 +47,10 @@
   --gutter: 16px;
   --margin-desktop: 64px;
 
-  --shadow-ambient: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 15px rgba(56, 189, 248, 0.4);
-  --border-subtle: rgba(255, 255, 255, 0.05);
-  --border-glass: rgba(255, 255, 255, 0.1);
+  --shadow-ambient: 0 10px 24px rgba(15, 23, 42, 0.06);
+  --shadow-glow: none;
+  --border-subtle: #e7edf3;
+  --border-glass: #dbe3ea;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --duration: 220ms;
@@ -99,10 +99,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(ellipse 70% 50% at 10% -5%, rgba(56, 189, 248, 0.08), transparent 50%),
-    radial-gradient(ellipse 50% 40% at 90% 0%, rgba(78, 225, 118, 0.04), transparent 45%),
-    var(--bg);
+  background: #f4f6f8;
   pointer-events: none;
 }
 
@@ -163,9 +160,8 @@ button {
   position: sticky;
   top: 0;
   z-index: 50;
-  backdrop-filter: blur(12px);
-  background: rgba(11, 19, 38, 0.85);
-  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #e7edf3;
 }
 
 .site-header__inner {
@@ -196,11 +192,11 @@ button {
   width: 1.75rem;
   height: 1.75rem;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--primary-container), #00668a);
+  background: #0f172a;
   display: grid;
   place-items: center;
-  font-size: 0.75rem;
-  color: var(--on-primary);
+  font-size: 0.68rem;
+  color: #ffffff;
 }
 
 .site-nav {
@@ -493,8 +489,8 @@ button {
 }
 
 .btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+  transform: none;
+  box-shadow: none;
 }
 
 .btn:active:not(:disabled) {
@@ -514,7 +510,7 @@ button {
   background: transparent;
   color: var(--on-surface-variant);
   box-shadow: none;
-  border: 1px solid var(--primary-container);
+  border: 1px solid #dbe3ea;
 }
 
 .btn--ghost:hover:not(:disabled) {
@@ -543,9 +539,9 @@ button {
   min-height: 48px;
   padding: 0.75rem 1rem;
   border-radius: var(--radius-md);
-  border: 1px solid var(--outline);
-  background: #0f172a;
-  color: var(--on-surface);
+  border: 1px solid #e7edf3;
+  background: #f8fafc;
+  color: #0f172a;
   font-family: var(--font-body);
   font-size: 0.95rem;
   transition: border-color var(--duration), box-shadow var(--duration);
@@ -555,7 +551,7 @@ button {
 .select:focus {
   outline: none;
   border-color: var(--primary-container);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
 }
 
 /* ─── Cards ──────────────────────────────────────────────────────────────── */
@@ -564,6 +560,7 @@ button {
   background: var(--surface-high);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-ambient);
   padding: 1rem;
   transition: border-color var(--duration), transform var(--duration), box-shadow var(--duration);
 }
@@ -575,9 +572,8 @@ button {
 }
 
 .card--glass {
-  background: rgba(34, 42, 61, 0.7);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--border-glass);
+  background: #ffffff;
+  border: 1px solid #e7edf3;
 }
 
 /* ─── Home: destinations + map ───────────────────────────────────────────── */
@@ -664,7 +660,7 @@ button {
   left: 1rem;
   padding: 0.35rem 0.75rem;
   border-radius: var(--radius-full);
-  background: rgba(11, 19, 38, 0.8);
+  background: #ffffff;
   border: 1px solid var(--border-glass);
   font-size: 0.75rem;
   font-weight: 600;
@@ -710,9 +706,7 @@ button {
 .property-card__visual {
   position: relative;
   height: 160px;
-  background:
-    linear-gradient(180deg, transparent 40%, rgba(11, 19, 38, 0.85)),
-    linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(34, 42, 61, 0.9));
+  background: linear-gradient(180deg, #f8fafc, #e8eef5);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -799,8 +793,7 @@ button {
 .popular-card__bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 30%, rgba(11, 19, 38, 0.9)),
-    linear-gradient(135deg, #222a3d, #131b2e);
+  background: linear-gradient(180deg, #f8fafc, #e8eef5);
 }
 
 .popular-card__label {
@@ -889,7 +882,7 @@ button {
 .alert--warn {
   background: var(--warn-bg);
   border: 1px solid rgba(234, 179, 8, 0.25);
-  color: #fde68a;
+  color: #92400e;
 }
 
 .alert--success {
@@ -1005,7 +998,7 @@ button {
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border-glass);
-  background: #0f172a;
+  background: #f6f7f9;
   box-shadow: var(--shadow-ambient);
 }
 
@@ -1119,7 +1112,7 @@ button {
   width: 100%;
   height: 120px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #222a3d, #131b2e);
+  background: linear-gradient(135deg, #e8eef5, #f8fafc);
   margin-bottom: 1rem;
 }
 
@@ -1362,7 +1355,7 @@ button {
   margin-top: auto;
   padding: 3rem 0 1.5rem;
   border-top: 1px solid var(--border-subtle);
-  background: rgba(6, 14, 32, 0.5);
+  background: #ffffff;
 }
 
 .site-footer__grid {
@@ -1602,8 +1595,7 @@ button {
   gap: 1rem;
   padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--border-subtle);
-  background: rgba(11, 19, 38, 0.6);
-  backdrop-filter: blur(8px);
+  background: #ffffff;
 }
 
 .merchant-topbar__breadcrumb,
@@ -1776,7 +1768,7 @@ button {
   width: 64px;
   height: 64px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #222a3d, #131b2e);
+  background: linear-gradient(135deg, #e8eef5, #f8fafc);
   flex-shrink: 0;
 }
 
@@ -2000,7 +1992,7 @@ button {
 
 .merchant-property-card__image {
   height: 140px;
-  background: linear-gradient(135deg, #222a3d, #131b2e);
+  background: linear-gradient(135deg, #e8eef5, #f8fafc);
 }
 
 .merchant-property-card__image--draft {
@@ -2090,7 +2082,7 @@ button {
 }
 
 .merchant-photo-slot--filled {
-  background: linear-gradient(135deg, #222a3d, #131b2e);
+  background: linear-gradient(135deg, #e8eef5, #f8fafc);
   border-style: solid;
 }
 
@@ -2169,7 +2161,7 @@ button {
   flex: 1;
   position: relative;
   min-height: 320px;
-  background: #0f172a;
+  background: #f6f7f9;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   display: flex;
@@ -2307,7 +2299,7 @@ button {
 .admin-doc-preview {
   height: 160px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #2d3449, #131b2e);
+  background: linear-gradient(135deg, #e8eef5, #f8fafc);
   border: 1px solid var(--border-subtle);
   margin: 0.75rem 0;
 }
@@ -2323,5 +2315,15 @@ button {
 
   .merchant-content {
     padding: 1rem;
+  }
+}
+
+.category-toggle--quad {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 640px) {
+  .category-toggle--quad {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

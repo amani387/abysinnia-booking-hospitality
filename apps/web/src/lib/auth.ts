@@ -1,11 +1,12 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { clearToken, getToken } from './api-client';
+import { clearToken, getToken, saveToken } from './api-client';
 
 export function saveSession(token: string, email: string) {
   if (typeof window === 'undefined') return;
-  localStorage.setItem('accessToken', token);
+  // api.login / verifyEmail already stored the session where "remember me" put it.
+  if (!getToken()) saveToken(token);
   localStorage.setItem('userEmail', email);
 }
 

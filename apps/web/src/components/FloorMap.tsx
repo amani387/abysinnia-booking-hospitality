@@ -5,14 +5,14 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 
 const STATUS_COLORS: Record<string, string> = {
-  available: '#1e293b',
+  available: '#3b82f6',
   booked: '#ef4444',
   pending: '#eab308',
-  offline: '#9ca3af',
+  offline: '#cbd5e1',
 };
 
-const SELECTED_FILL = 'rgba(56, 189, 248, 0.2)';
-const SELECTED_STROKE = '#38bdf8';
+const SELECTED_FILL = '#22c55e';
+const SELECTED_STROKE = '#15803d';
 
 interface FloorMapProps {
   svgContent: string;
@@ -35,6 +35,8 @@ export function FloorMap({ svgContent, rooms, selectedRoomId, onRoomSelect }: Fl
 
     svg.style.width = '100%';
     svg.style.height = 'auto';
+    svg.style.background = '#f6f7f9';
+    svg.querySelectorAll('text').forEach((label) => label.setAttribute('fill', '#0f172a'));
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', 'Interactive floor plan');
 
@@ -50,10 +52,10 @@ export function FloorMap({ svgContent, rooms, selectedRoomId, onRoomSelect }: Fl
         el.setAttribute('fill', SELECTED_FILL);
         el.setAttribute('stroke', SELECTED_STROKE);
         el.setAttribute('stroke-width', '2');
-        el.setAttribute('filter', 'drop-shadow(0 0 15px rgba(56, 189, 248, 0.4))');
+        el.setAttribute('filter', 'none');
       } else {
         el.setAttribute('fill', statusColor);
-        el.setAttribute('stroke', 'rgba(255,255,255,0.1)');
+        el.setAttribute('stroke', '#ffffff');
         el.setAttribute('stroke-width', '1');
         el.removeAttribute('filter');
       }
@@ -88,12 +90,12 @@ export function FloorMap({ svgContent, rooms, selectedRoomId, onRoomSelect }: Fl
               style={{
                 background:
                   status === 'available'
-                    ? '#22c55e'
+                    ? '#3b82f6'
                     : status === 'booked'
                       ? '#ef4444'
                       : status === 'pending'
                         ? '#eab308'
-                        : '#9ca3af',
+                        : '#cbd5e1',
               }}
             />
             {t(status)}

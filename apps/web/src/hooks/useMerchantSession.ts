@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import type { MeResponse, MerchantVerificationResponse } from '@ethiopia-booking/api-types';
-import { api, getToken } from '@/lib/api-client';
+import { ApiError, api, clearToken, getToken } from '@/lib/api-client';
 
 export type UserRole = MeResponse['role'];
 export type MerchantStatus = MerchantVerificationResponse['status'];
@@ -25,6 +25,12 @@ export function useMerchantSession() {
       setError(null);
     } catch (err) {
       setMe(null);
+      if (err instanceof ApiError && err.status === 401) {
+        // Expired or revoked session: treat it as signed out so gates send the user to sign in.
+        clearToken();
+        window.dispatchEvent(new Event('auth-changed'));
+        return;
+      }
       setError(err instanceof Error ? err.message : 'Could not load profile');
     } finally {
       setReady(true);

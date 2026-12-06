@@ -1,4 +1,6 @@
 import type {
+  AdminSummary,
+  AdminVerificationDetail,
   AdminVerificationRow,
   BookingDetail,
   BookingResponse,
@@ -6,9 +8,12 @@ import type {
   CancellationResponse,
   FloorPlanUpsertRequest,
   LockResponse,
+  LoginResponse,
   MeResponse,
   MerchantApplyRequest,
   MerchantBookingRow,
+  MerchantDocument,
+  MerchantDocumentUpload,
   MerchantDashboard,
   MerchantPropertyDetail,
   MerchantPropertyInput,
@@ -17,8 +22,10 @@ import type {
   PaymentInitiateResponse,
   PropertyDetail,
   PropertySummary,
+  RegisterRequest,
+  RegisterResponse,
   TokenResponse,
-  UserResponse,
+  VerificationChallenge,
 } from '@ethiopia-booking/api-types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
@@ -27,15 +34,49 @@ export class ApiError extends Error {
   constructor(
     public status: number,
     message: string,
+    /** Extra fields the API sent with the error, e.g. { code: 'ACCOUNT_LOCKED', lockedUntil }. */
+    public details: Record<string, unknown> = {},
   ) {
     super(message);
   }
+
+  get code(): string | undefined {
+    return typeof this.details.code === 'string' ? this.details.code : undefined;
+  }
+}
+
+let refreshing: Promise<string | null> | null = null;
+
+/** Trade the stored refresh token for a new access token once; concurrent 401s share one attempt. */
+function refreshAccessToken(): Promise<string | null> {
+  const refreshToken = typeof window === 'undefined' ? null : tokenStore().getItem('refreshToken');
+  if (!refreshToken) return Promise.resolve(null);
+  refreshing ??= fetch(`${API_URL}/v1/auth/refresh`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ refreshToken }),
+    cache: 'no-store',
+  })
+    .then(async (res) => {
+      if (!res.ok) return null;
+      const tokens = (await res.json()) as TokenResponse;
+      if (!tokens.accessToken) return null;
+      saveToken(tokens.accessToken);
+      if (tokens.refreshToken) tokenStore().setItem('refreshToken', tokens.refreshToken);
+      return tokens.accessToken;
+    })
+    .catch(() => null)
+    .finally(() => {
+      refreshing = null;
+    });
+  return refreshing;
 }
 
 async function request<T>(
   path: string,
   options: RequestInit = {},
   token?: string | null,
+  retried = false,
 ): Promise<T> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
@@ -43,30 +84,70 @@ async function request<T>(
   };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(`${API_URL}${path}`, { ...options, headers });
+  // Live data (queues, availability, review status): never answer from the browser cache.
+  const res = await fetch(`${API_URL}${path}`, { cache: 'no-store', ...options, headers });
+  // Access tokens last an hour: renew once with the refresh token, then retry the same call.
+  if (res.status === 401 && token && !retried) {
+    const renewed = await refreshAccessToken();
+    if (renewed) return request<T>(path, options, renewed, true);
+  }
   if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    throw new ApiError(res.status, body.message ?? res.statusText);
+    const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    const { message, ...details } = body;
+    throw new ApiError(res.status, typeof message === 'string' ? message : res.statusText, details);
   }
   if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
 }
 
 export const api = {
-  login: (email: string, password: string) =>
-    request<TokenResponse>('/v1/auth/login', {
+  /** Signs in; stores the session unless an admin authenticator step comes next (mfaRequired). */
+  login: async (
+    email: string,
+    password: string,
+    opts: { portal?: 'guest' | 'merchant' | 'admin'; remember?: boolean } = {},
+  ) => {
+    const result = await request<LoginResponse>('/v1/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, ...(opts.portal ? { portal: opts.portal } : {}) }),
+    });
+    if (result.accessToken) storeSession(result, opts.remember ?? true);
+    return result;
+  },
+
+  verifyMfa: async (challengeId: string, code: string, remember = true) => {
+    const tokens = await request<TokenResponse>('/v1/auth/mfa/verify', {
+      method: 'POST',
+      body: JSON.stringify({ challengeId, code }),
+    });
+    storeSession(tokens, remember);
+    return tokens;
+  },
+
+  register: (body: RegisterRequest) =>
+    request<RegisterResponse>('/v1/auth/register', { method: 'POST', body: JSON.stringify(body) }),
+
+  /** Confirms the email and signs the user in. */
+  verifyEmail: async (email: string, code: string) => {
+    const tokens = await request<TokenResponse>('/v1/auth/verify-email', {
+      method: 'POST',
+      body: JSON.stringify({ email, code }),
+    });
+    storeSession(tokens, true);
+    return tokens;
+  },
+
+  resendVerification: (email: string) =>
+    request<VerificationChallenge>('/v1/auth/verify-email/resend', { method: 'POST', body: JSON.stringify({ email }) }),
+
+  forgotPassword: (email: string, locale: string) =>
+    request<{ message?: string }>('/v1/auth/password/forgot', {
+      method: 'POST',
+      body: JSON.stringify({ email, locale: locale === 'am' ? 'am' : 'en' }),
     }),
 
-  register: (body: {
-    email: string;
-    password: string;
-    fullName: string;
-    role: 'guest' | 'merchant';
-    phone?: string;
-  }) =>
-    request<UserResponse>('/v1/auth/register', { method: 'POST', body: JSON.stringify(body) }),
+  resetPassword: (token: string, password: string) =>
+    request<void>('/v1/auth/password/reset', { method: 'POST', body: JSON.stringify({ token, password }) }),
 
   searchProperties: (params: Record<string, string>) => {
     const qs = new URLSearchParams(params).toString();
@@ -133,7 +214,7 @@ export const api = {
   getMerchantDashboard: (token: string) =>
     request<MerchantDashboard>('/v1/merchant/dashboard', {}, token),
 
-  listMerchantProperties: (token: string, filter?: 'all' | 'live' | 'draft' | 'pending') => {
+  listMerchantProperties: (token: string, filter?: 'all' | 'live' | 'draft' | 'pending' | 'changes_requested') => {
     const qs = filter && filter !== 'all' ? `?filter=${filter}` : '';
     return request<MerchantPropertySummary[]>(`/v1/merchant/properties${qs}`, {}, token);
   },
@@ -158,6 +239,9 @@ export const api = {
       method: 'POST',
     }, token),
 
+  discardFloorPlanDraft: (propertyId: string, token: string) =>
+    request<MerchantPropertyDetail>(`/v1/merchant/properties/${propertyId}/floor-plan/draft`, { method: 'DELETE' }, token),
+
   upsertFloorPlan: (propertyId: string, body: FloorPlanUpsertRequest, token: string) =>
     request<MerchantPropertyDetail>(`/v1/merchant/properties/${propertyId}/floor-plan`, {
       method: 'PUT',
@@ -175,40 +259,85 @@ export const api = {
     return request<MerchantBookingRow[]>(`/v1/merchant/bookings${qs ? `?${qs}` : ''}`, {}, token);
   },
 
-  listAdminVerifications: (token: string, status: 'pending' | 'approved' | 'rejected' = 'pending') =>
+  uploadMerchantDocument: (body: MerchantDocumentUpload, token: string) =>
+    request<MerchantDocument>('/v1/merchant/documents', { method: 'POST', body: JSON.stringify(body) }, token),
+
+  getAdminSummary: (token: string) => request<AdminSummary>('/v1/admin/summary', {}, token),
+
+  listAdminVerifications: (token: string, status: 'pending' | 'approved' | 'rejected' | 'all' = 'pending') =>
     request<AdminVerificationRow[]>(`/v1/admin/verifications?status=${status}`, {}, token),
 
-  approveVerification: (verificationId: string, token: string) =>
-    request<MerchantVerificationResponse>(`/v1/admin/verifications/${verificationId}/approve`, {
-      method: 'POST',
-    }, token),
+  getAdminVerification: (verificationId: string, token: string) =>
+    request<AdminVerificationDetail>(`/v1/admin/verifications/${verificationId}`, {}, token),
 
-  rejectVerification: (verificationId: string, token: string, reason?: string) =>
-    request<MerchantVerificationResponse>(`/v1/admin/verifications/${verificationId}/reject`, {
-      method: 'POST',
-      body: JSON.stringify({ reason }),
-    }, token),
+  approveVerification: (verificationId: string, token: string, note?: string) =>
+    request<MerchantVerificationResponse>(
+      `/v1/admin/verifications/${verificationId}/approve`,
+      { method: 'POST', body: JSON.stringify(note?.trim() ? { note: note.trim() } : {}) },
+      token,
+    ),
 
-  listPendingProperties: (token: string) =>
-    request<MerchantPropertySummary[]>('/v1/admin/properties', {}, token),
+  rejectVerification: (
+    verificationId: string,
+    reason: string,
+    token: string,
+    flaggedDocuments: Array<'tradeLicense' | 'tinCertificate' | 'ownerId'> = [],
+  ) =>
+    request<MerchantVerificationResponse>(
+      `/v1/admin/verifications/${verificationId}/reject`,
+      { method: 'POST', body: JSON.stringify({ reason, flaggedDocuments }) },
+      token,
+    ),
 
-  approveProperty: (propertyId: string, token: string) =>
-    request<MerchantPropertyDetail>(`/v1/admin/properties/${propertyId}/approve`, {
-      method: 'POST',
-    }, token),
+  listAdminProperties: (token: string, status: 'pending' | 'live' | 'changes_requested' = 'pending') =>
+    request<MerchantPropertySummary[]>(`/v1/admin/properties?status=${status}`, {}, token),
+
+  getAdminProperty: (propertyId: string, token: string) =>
+    request<MerchantPropertyDetail>(`/v1/admin/properties/${propertyId}`, {}, token),
+
+  approveProperty: (propertyId: string, token: string, note?: string) =>
+    request<MerchantPropertyDetail>(
+      `/v1/admin/properties/${propertyId}/approve`,
+      { method: 'POST', body: JSON.stringify(note?.trim() ? { note: note.trim() } : {}) },
+      token,
+    ),
+
+  rejectProperty: (propertyId: string, reason: string, token: string) =>
+    request<MerchantPropertyDetail>(
+      `/v1/admin/properties/${propertyId}/reject`,
+      { method: 'POST', body: JSON.stringify({ reason }) },
+      token,
+    ),
 };
 
+/** "Remember me" keeps the session in localStorage; otherwise it lives in this tab only (sessionStorage). */
+function tokenStore(): Storage {
+  return sessionStorage.getItem('accessToken') ? sessionStorage : localStorage;
+}
+
+export function storeSession(tokens: TokenResponse, remember: boolean) {
+  if (typeof window === 'undefined' || !tokens.accessToken) return;
+  clearToken();
+  const store = remember ? localStorage : sessionStorage;
+  store.setItem('accessToken', tokens.accessToken);
+  if (tokens.refreshToken) store.setItem('refreshToken', tokens.refreshToken);
+}
+
 export function saveToken(token: string) {
-  if (typeof window !== 'undefined') localStorage.setItem('accessToken', token);
+  if (typeof window !== 'undefined') tokenStore().setItem('accessToken', token);
 }
 
 export function getToken(): string | null {
   if (typeof window === 'undefined') return null;
-  return localStorage.getItem('accessToken');
+  return sessionStorage.getItem('accessToken') ?? localStorage.getItem('accessToken');
 }
 
 export function clearToken() {
-  if (typeof window !== 'undefined') localStorage.removeItem('accessToken');
+  if (typeof window === 'undefined') return;
+  for (const store of [localStorage, sessionStorage]) {
+    store.removeItem('accessToken');
+    store.removeItem('refreshToken');
+  }
 }
 
 export function defaultCheckInDate(): string {
