@@ -62,9 +62,18 @@ export function clockTime(iso: string): string {
 }
 
 /** Free cancellation ends 24 hours before check-in for flexible and moderate policies. */
+/** Last moment a cancellation gets a full refund (flexible: 24 h before check-in, moderate: 5 days); null if never. */
 export function freeCancellationUntil(checkIn: string, policy?: string): Date | null {
   if (policy === 'non_refundable') return null;
-  return new Date(Date.parse(checkIn) - DAY_MS);
+  return new Date(Date.parse(checkIn) - (policy === 'moderate' ? 5 : 1) * DAY_MS);
+}
+
+/** Share of the amount paid that comes back if cancelled now. Mirrors apps/api/src/lib/pricing.ts → refundShare. */
+export function refundShare(checkIn: string, policy?: string, now = Date.now()): number {
+  const hours = (Date.parse(checkIn) - now) / 3_600_000;
+  if (policy === 'non_refundable' || hours < 24) return 0;
+  if (policy === 'moderate') return hours >= 120 ? 1 : 0.5;
+  return 1;
 }
 
 export function directionsUrl(name?: string, area?: string, lat?: number, lng?: number): string {

@@ -1,4 +1,5 @@
 import { IntlProvider } from '@/components/IntlProvider';
+import { DialogProvider } from '@/components/system/Dialog';
 import { GeistSans } from 'geist/font/sans';
 import { notFound } from 'next/navigation';
 import { locales, type Locale } from '@/i18n/config';
@@ -31,7 +32,7 @@ export default async function LocaleLayout({
       </head>
       <body>
         <IntlProvider locale={locale} messages={messages}>
-          {children}
+          <DialogProvider>{children}</DialogProvider>
         </IntlProvider>
       </body>
     </html>

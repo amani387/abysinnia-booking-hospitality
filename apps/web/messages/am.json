@@ -579,7 +579,24 @@
       "saveDraft": "Save Draft",
       "submitReview": "Submit",
       "setupFloor": "Set up floor",
-      "floorNext": "After saving, you will set up your tables or rooms and beds on a 3D floor."
+      "floorNext": "After saving, you will set up your tables or rooms and beds on a 3D floor.",
+      "policy": {
+        "title": "የስረዛ ፖሊሲ",
+        "hint": "እንግዶች ከመክፈላቸው በፊት ይታያል። እንግዳ ሲሰርዝ ተመላሹ በራስ-ሰር ይሰላል።",
+        "flexible": {
+          "name": "ተለዋዋጭ",
+          "rule": "ከመግቢያ 24 ሰዓት በፊት ሙሉ ተመላሽ።"
+        },
+        "moderate": {
+          "name": "መካከለኛ",
+          "rule": "ከ5 ቀን በፊት ሙሉ ተመላሽ፤ ከ24 ሰዓት በፊት 50%።"
+        },
+        "non_refundable": {
+          "name": "ተመላሽ የሌለው",
+          "rule": "ከተያዘ በኋላ ተመላሽ የለም።"
+        },
+        "fees": "እንግዶች ከዋጋዎ በላይ 7% የአገልግሎት ክፍያና 15% ተ.እ.ታ ይከፍላሉ፤ ሁለቱም በአቢሲኒያ ቡኪንግ ይወሰናሉ።"
+      }
     },
     "floorPlan": {
       "title": "Floor Plan Manager",
@@ -1128,14 +1145,17 @@
         "started": "ረቂቅ ስሪት {version} ተጀምሯል። የቀጥታ ካርታው አልተቀየረም።",
         "discard": "ረቂቅ ስሪቱን ሰርዝ",
         "discardConfirm": "ይህን ረቂቅ ይሰርዙ? የቀጥታ የወለል ካርታው እንዳለ ይቆያል።",
-        "discarded": "ረቂቁ ተሰርዟል።"
+        "discarded": "ረቂቁ ተሰርዟል።",
+        "discardYes": "ረቂቁን ጣል"
       },
       "floors": {
         "ground": "የመሬት ወለል",
         "nth": "{n}ኛ ፎቅ",
         "add": "ፎቅ አክል",
         "rename": "የፎቅ ስም",
-        "renameHint": "ስም ለመቀየር ሁለቴ ይጫኑ"
+        "renameHint": "ስም ለመቀየር ሁለቴ ይጫኑ",
+        "renameTitle": "ወለሉን እንደገና ሰይም",
+        "renameSave": "ስም አስቀምጥ"
       },
       "zoom": {
         "label": "ማጉላትና እይታ",
@@ -1261,7 +1281,9 @@
         "floorName": "የፎቅ ስም",
         "cancel": "ሰርዝ",
         "create": "የወለል ካርታ ፍጠር",
-        "replaceConfirm": "የአሁኑን ካርታ በዚህ አብነት ይተኩ? በኋላ መቀልበስ ይችላሉ።"
+        "replaceConfirm": "የአሁኑን ካርታ በዚህ አብነት ይተኩ? በኋላ መቀልበስ ይችላሉ።",
+        "replaceTitle": "አሁን ያለውን ካርታ ይተኩ?",
+        "replaceYes": "ካርታውን ተካ"
       },
       "mobile": {
         "topDown": "{floor} · ከላይ እይታ",
@@ -2036,7 +2058,7 @@
       "signInToHold": "ለማስያዝ ይግቡ",
       "about": "ስለዚህ ቦታ",
       "policy": "ስረዛ",
-      "policyText": "{policy, select, non_refundable {ይህ ቦታ ተመላሽ አይደረግም።} moderate {ከመግቢያ 24 ሰዓት በፊት ከሰረዙ 50% ተመላሽ።} other {ከመግቢያ 24 ሰዓት በፊት በነጻ መሰረዝ ይቻላል።}}",
+      "policyText": "{policy, select, non_refundable {ይህ ቦታ ተመላሽ አይደረግም።} moderate {ከመግቢያ 5 ቀን በፊት ሙሉ ተመላሽ፣ 24 ሰዓት በፊት 50% ተመላሽ።} other {ከመግቢያ 24 ሰዓት በፊት በነጻ መሰረዝ ይቻላል።}}",
       "taken": "ይህ ቦታ አሁን ተይዟል። እባክዎ ሌላ ይምረጡ።",
       "notFound": "ይህ ቦታ አይገኝም።",
       "notFoundBody": "በግምገማ ላይ ሊሆን ወይም ከዝርዝር ሊወጣ ይችላል።",
@@ -2139,7 +2161,19 @@
         "confirmed": "ተረጋግጧል",
         "cancelled": "ተሰርዟል",
         "pending": "በሂደት ላይ"
-      }
+      },
+      "cancelTitle": "ይህን ቦታ ማስያዣ ይሰርዙ?",
+      "cancelFull": "{amount} ሙሉ በሙሉ ወደ ከፈሉበት ዘዴ ይመለስልዎታል።",
+      "cancelPartial": "በዚህ ቦታ መካከለኛ ፖሊሲ መሰረት {amount} (50%) ይመለስልዎታል።",
+      "cancelNone": "የተመላሽ ጊዜው አልፏል፤ ምንም ተመላሽ አይኖርም።",
+      "cancelPermanent": "ቦታዎ ለሌሎች እንግዶች ይለቀቃል። ይህ ሊቀለበስ አይችልም።",
+      "cancelYes": "አዎ፣ ሰርዝ",
+      "cancelKeep": "ቦታውን አቆይ",
+      "cancelledNoRefund": "ቦታ ማስያዣው ተሰርዟል። በቦታው ፖሊሲ መሰረት ተመላሽ የለም።",
+      "cancelFailed": "ቦታ ማስያዣውን መሰረዝ አልቻልንም። እንደገና ይሞክሩ።",
+      "offline": "አሁን አቢሲኒያ ቡኪንግን ማግኘት አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",
+      "halfUntil": "ከ{date} በፊት ከሰረዙ 50% ተመላሽ",
+      "refundEnded": "የተመላሽ ጊዜው አልፏል፤ አሁን ቢሰርዙ ተመላሽ የለም።"
     },
     "bookings": {
       "title": "ቦታ ማስያዣዎቼ",
@@ -2322,5 +2356,10 @@
       "retry": "እንደገና ሞክር",
       "back": "ተመልሰው መስመር ላይ ነዎት · ሁሉም ቦታ ማስያዣዎች ተመሳስለዋል"
     }
+  },
+  "dialog": {
+    "cancel": "ሰርዝ",
+    "confirm": "አረጋግጥ",
+    "ok": "እሺ"
   }
 }

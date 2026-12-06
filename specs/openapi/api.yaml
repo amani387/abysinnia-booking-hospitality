@@ -1862,6 +1862,9 @@ components:
           properties:
             description:
               type: string
+            cancellationPolicy:
+              type: string
+              enum: [flexible, moderate, non_refundable]
             images:
               type: array
               items:

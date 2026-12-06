@@ -583,7 +583,24 @@
       "saveDraft": "Save Draft",
       "submitReview": "Submit for Review",
       "setupFloor": "Set up floor",
-      "floorNext": "After saving, you will set up your tables or rooms and beds on a 3D floor."
+      "floorNext": "After saving, you will set up your tables or rooms and beds on a 3D floor.",
+      "policy": {
+        "title": "Cancellation policy",
+        "hint": "Shown to guests before they pay. Refunds are calculated automatically when a guest cancels.",
+        "flexible": {
+          "name": "Flexible",
+          "rule": "Full refund until 24 hours before check-in."
+        },
+        "moderate": {
+          "name": "Moderate",
+          "rule": "Full refund until 5 days before; 50% until 24 hours before."
+        },
+        "non_refundable": {
+          "name": "Non-refundable",
+          "rule": "No refund once booked."
+        },
+        "fees": "Guests also pay a 7% platform service fee and 15% VAT on top of your rate; both are set by Abyssinia Booking."
+      }
     },
     "floorPlan": {
       "title": "Floor Plan Manager",
@@ -1132,14 +1149,17 @@
         "started": "Draft version {version} started. The live map is unchanged.",
         "discard": "Discard draft version",
         "discardConfirm": "Discard this draft? The live floor map stays as it is.",
-        "discarded": "Draft discarded."
+        "discarded": "Draft discarded.",
+        "discardYes": "Discard draft"
       },
       "floors": {
         "ground": "Ground floor",
         "nth": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} floor",
         "add": "Add floor",
         "rename": "Floor name",
-        "renameHint": "Double-click to rename"
+        "renameHint": "Double-click to rename",
+        "renameTitle": "Rename floor",
+        "renameSave": "Save name"
       },
       "zoom": {
         "label": "Zoom and view",
@@ -1265,7 +1285,9 @@
         "floorName": "Floor name",
         "cancel": "Cancel",
         "create": "Create floor map",
-        "replaceConfirm": "Replace the current map with this template? You can undo afterwards."
+        "replaceConfirm": "Replace the current map with this template? You can undo afterwards.",
+        "replaceTitle": "Replace the current map?",
+        "replaceYes": "Replace map"
       },
       "mobile": {
         "topDown": "{floor} · Top-down",
@@ -2040,7 +2062,7 @@
       "signInToHold": "Sign in to book",
       "about": "About this venue",
       "policy": "Cancellation",
-      "policyText": "{policy, select, non_refundable {This booking can't be refunded.} moderate {Cancel up to 24 hours before check-in for a 50% refund.} other {Free cancellation until 24 hours before check-in.}}",
+      "policyText": "{policy, select, non_refundable {This booking can't be refunded.} moderate {Full refund up to 5 days before check-in, 50% up to 24 hours before.} other {Free cancellation until 24 hours before check-in.}}",
       "taken": "Someone just took this spot. Please choose another one.",
       "notFound": "This venue isn't available.",
       "notFoundBody": "It may be under review or no longer listed.",
@@ -2143,7 +2165,19 @@
         "confirmed": "Confirmed",
         "cancelled": "Cancelled",
         "pending": "Pending"
-      }
+      },
+      "cancelTitle": "Cancel this booking?",
+      "cancelFull": "You'll get a full refund of {amount} to your original payment method.",
+      "cancelPartial": "You'll get {amount} back (50%) under this venue's moderate policy.",
+      "cancelNone": "This booking is past its refund window, so no refund will be issued.",
+      "cancelPermanent": "Your spot will be released to other guests. This can't be undone.",
+      "cancelYes": "Yes, cancel booking",
+      "cancelKeep": "Keep booking",
+      "cancelledNoRefund": "Booking cancelled. No refund applies under the venue's policy.",
+      "cancelFailed": "We couldn't cancel this booking. Please try again.",
+      "offline": "Can't reach Abyssinia Booking right now. Check your connection and try again.",
+      "halfUntil": "50% refund if you cancel before {date}",
+      "refundEnded": "The refund window has passed; cancelling now gives no refund."
     },
     "bookings": {
       "title": "My Bookings",
@@ -2326,5 +2360,10 @@
       "retry": "Retry",
       "back": "Back online · All bookings synced"
     }
+  },
+  "dialog": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "ok": "OK"
   }
 }

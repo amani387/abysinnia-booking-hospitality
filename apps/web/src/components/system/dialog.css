@@ -1,0 +1,153 @@
+/* App dialogs (confirm / prompt / alert) — replaces the browser's native popups. */
+.dl-back {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(32, 26, 23, 0.45);
+  backdrop-filter: blur(2px);
+  animation: dl-fade 0.14s ease-out;
+}
+.dl-box {
+  width: min(440px, 100%);
+  padding: 24px;
+  border: 1px solid #e8d9cf;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(60, 30, 10, 0.22);
+  font-family: 'Inter', 'Noto Sans Ethiopic', system-ui, sans-serif;
+  color: #201a17;
+  animation: dl-pop 0.16s ease-out;
+}
+.dl-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border-radius: 999px;
+  background: #fde6d6;
+  color: #b45309;
+}
+.dl-icon .msi {
+  font-family: 'Material Symbols Outlined';
+  font-size: 22px;
+  line-height: 1;
+}
+.dl-box--danger .dl-icon {
+  background: #ffdad6;
+  color: #ba1a1a;
+}
+.dl-box h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+}
+.dl-body {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 22px;
+  color: #53433b;
+}
+.dl-body p {
+  margin: 0;
+}
+.dl-body p + p {
+  margin-top: 8px;
+}
+.dl-field {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dl-field input {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #d8c2b8;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  color: inherit;
+  outline: none;
+}
+.dl-field input:focus {
+  border-color: #b45309;
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.16);
+}
+.dl-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+.dl-btn {
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #b45309;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+.dl-btn:hover {
+  background: #9a4708;
+}
+.dl-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.dl-btn--ghost {
+  border-color: #d8c2b8;
+  background: #fff;
+  color: #201a17;
+}
+.dl-btn--ghost:hover {
+  background: #fbf2ec;
+}
+.dl-btn--danger {
+  background: #ba1a1a;
+}
+.dl-btn--danger:hover {
+  background: #93000a;
+}
+.dl-btn:focus-visible {
+  outline: 2px solid #b45309;
+  outline-offset: 2px;
+}
+@keyframes dl-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dl-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+@media (max-width: 480px) {
+  .dl-back {
+    align-items: end;
+    padding: 0;
+  }
+  .dl-box {
+    width: 100%;
+    border-radius: 16px 16px 0 0;
+  }
+  .dl-actions {
+    flex-direction: column-reverse;
+  }
+  .dl-btn {
+    width: 100%;
+    height: 44px;
+  }
+}

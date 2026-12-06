@@ -11,6 +11,9 @@ type PropertyType = 'hotel' | 'apartment' | 'guesthouse' | 'restaurant';
 
 const PROPERTY_TYPES: PropertyType[] = ['hotel', 'guesthouse', 'apartment', 'restaurant'];
 
+type Policy = 'flexible' | 'moderate' | 'non_refundable';
+const POLICIES: Policy[] = ['flexible', 'moderate', 'non_refundable'];
+
 function NewPropertyForm() {
   const t = useTranslations('merchant.newProperty');
   const { locale } = useParams<{ locale: string }>();
@@ -24,6 +27,7 @@ function NewPropertyForm() {
   const [specificArea, setSpecificArea] = useState('');
   const [description, setDescription] = useState('');
   const [priceFrom, setPriceFrom] = useState('');
+  const [policy, setPolicy] = useState<Policy>('flexible');
   const [propertyId, setPropertyId] = useState<string | null>(editId);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -38,6 +42,7 @@ function NewPropertyForm() {
       setSubcity(p.subcity ?? 'Bole');
       setDescription(p.description ?? '');
       setPriceFrom(p.priceFrom ? String(p.priceFrom) : '');
+      if (p.cancellationPolicy && POLICIES.includes(p.cancellationPolicy as Policy)) setPolicy(p.cancellationPolicy as Policy);
       setPropertyId(p.id ?? editId);
     }).catch(console.error);
   }, [editId]);
@@ -52,6 +57,7 @@ function NewPropertyForm() {
       specificArea: specificArea || undefined,
       description,
       priceFrom: priceFrom ? Number(priceFrom) : undefined,
+      cancellationPolicy: policy,
     };
     if (propertyId) {
       await api.updateMerchantProperty(propertyId, body, token);
@@ -150,6 +156,27 @@ function NewPropertyForm() {
             <label>Price from (ETB)</label>
             <input className="input" type="number" value={priceFrom} onChange={(e) => setPriceFrom(e.target.value)} />
           </div>
+
+          <fieldset className="field mt-2 policy-field">
+            <legend>{t('policy.title')}</legend>
+            <p className="text-muted" style={{ fontSize: '0.85rem', margin: '0 0 10px' }}>
+              {t('policy.hint')}
+            </p>
+            <div className="policy-options" role="radiogroup" aria-label={t('policy.title')}>
+              {POLICIES.map((p) => (
+                <label key={p} className={`policy-option${policy === p ? ' is-active' : ''}`}>
+                  <input type="radio" name="policy" value={p} checked={policy === p} onChange={() => setPolicy(p)} />
+                  <span>
+                    <strong>{t(`policy.${p}.name`)}</strong>
+                    <small>{t(`policy.${p}.rule`)}</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+            <p className="text-muted" style={{ fontSize: '0.8rem', marginTop: 10 }}>
+              {t('policy.fees')}
+            </p>
+          </fieldset>
         </section>
 
         <aside className="card card--glass merchant-preview">

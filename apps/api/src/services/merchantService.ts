@@ -536,6 +536,7 @@ function mapMerchantPropertyDetail(
     description?: string | null;
     submitted_at?: string | null;
     review_note?: string | null;
+    cancellation_policy?: string | null;
   },
   floorPlans: MerchantPropertyDetail['floorPlans'],
   rooms: RoomStatus[],
@@ -554,6 +555,7 @@ function mapMerchantPropertyDetail(
     submittedAt: business.submitted_at ?? undefined,
     reviewNote: business.review_note ?? undefined,
     description: business.description ?? '',
+    cancellationPolicy: (business.cancellation_policy ?? 'flexible') as MerchantPropertyDetail['cancellationPolicy'],
     images,
     floorPlans,
     rooms,

@@ -993,12 +993,14 @@
 .au-route h1 {
   margin: 8px 0 0;
   font-size: 36px;
+  line-height: 44px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 .au-route__lead {
   margin: 8px 0 32px;
   font-size: 16px;
+  line-height: 24px;
   color: var(--g-muted);
 }
 .au-rcard {
@@ -1047,6 +1049,7 @@
 .au-rcard h2 {
   margin: 20px 0 0;
   font-size: 20px;
+  line-height: 28px;
   font-weight: 600;
 }
 .au-rcard h2 em {
@@ -1140,5 +1143,6 @@
   }
   .au-route h1 {
     font-size: 28px;
+    line-height: 36px;
   }
 }

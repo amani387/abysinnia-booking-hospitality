@@ -9,6 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { bedLayout, nextTableName, newZoneId, spotsFromSvgRooms, tableLayout, type EditableSpot } from '@/components/dine/floorTemplates';
 import { spotKind } from '@/components/dine/tableLayout';
 import { Icon } from '@/components/guest/ui';
+import { useDialog } from '@/components/system/Dialog';
 import { api, getToken } from '@/lib/api-client';
 import { formatEthiopianRange } from '@/lib/ethiopianDate';
 import {
@@ -60,6 +61,7 @@ function useNarrow(query = '(max-width: 860px)') {
 
 export function FloorBuilder({ propertyId, initialProperty }: { propertyId: string; /** Skip loading (previews and tests). */ initialProperty?: MerchantPropertyDetail }) {
   const t = useTranslations('merchant.builder');
+  const dialog = useDialog();
   const { locale } = useParams<{ locale: string }>();
   const narrow = useNarrow();
 
@@ -464,9 +466,15 @@ export function FloorBuilder({ propertyId, initialProperty }: { propertyId: stri
     setSelection(null);
   }
 
-  function renameFloor(index: number) {
+  async function renameFloor(index: number) {
     if (!builder || readOnly) return;
-    const name = window.prompt(t('floors.rename'), builder.floors[index]);
+    const name = await dialog.prompt({
+      title: t('floors.renameTitle'),
+      label: t('floors.rename'),
+      defaultValue: builder.floors[index],
+      maxLength: 40,
+      confirmLabel: t('floors.renameSave'),
+    });
     if (!name?.trim()) return;
     change((b) => ({ ...b, floors: b.floors.map((f, i) => (i === index ? name.trim().slice(0, 40) : f)) }));
   }
@@ -509,7 +517,15 @@ export function FloorBuilder({ propertyId, initialProperty }: { propertyId: stri
 
   async function discardDraft() {
     const token = getToken();
-    if (!token || !window.confirm(t('version.discardConfirm'))) return;
+    if (!token) return;
+    const ok = await dialog.confirm({
+      tone: 'danger',
+      icon: 'delete',
+      title: t('version.discard'),
+      body: t('version.discardConfirm'),
+      confirmLabel: t('version.discardYes'),
+    });
+    if (!ok) return;
     try {
       const p = await api.discardFloorPlanDraft(propertyId, token);
       open(p);
@@ -774,7 +790,7 @@ export function FloorBuilder({ propertyId, initialProperty }: { propertyId: stri
                   setFloor(i);
                   setSelection(null);
                 }}
-                onDoubleClick={() => renameFloor(i)}
+                onDoubleClick={() => void renameFloor(i)}
                 title={readOnly ? undefined : t('floors.renameHint')}
               >
                 {name}
@@ -1422,6 +1438,7 @@ function TemplatePicker({
   const [width, setWidth] = useState(TEMPLATE_SIZES[picked][0]);
   const [depth, setDepth] = useState(TEMPLATE_SIZES[picked][1]);
   const [floorName, setFloorName] = useState(t('floors.ground'));
+  const dialog = useDialog();
 
   function pick(id: BuilderTemplateId) {
     setPicked(id);
@@ -1429,8 +1446,17 @@ function TemplatePicker({
     setDepth(TEMPLATE_SIZES[id][1]);
   }
 
-  function create() {
-    if (canCancel && !window.confirm(t('templates.replaceConfirm'))) return;
+  async function create() {
+    if (
+      canCancel &&
+      !(await dialog.confirm({
+        icon: 'grid_view',
+        title: t('templates.replaceTitle'),
+        body: t('templates.replaceConfirm'),
+        confirmLabel: t('templates.replaceYes'),
+      }))
+    )
+      return;
     onCreate(picked, Math.min(60, Math.max(4, width || 4)), Math.min(60, Math.max(4, depth || 4)), floorName.trim() || t('floors.ground'));
   }
 
@@ -1487,7 +1513,7 @@ function TemplatePicker({
               {t('templates.cancel')}
             </button>
           )}
-          <button type="button" className="g-btn" onClick={create}>
+          <button type="button" className="g-btn" onClick={() => void create()}>
             {t('templates.create')} →
           </button>
         </div>

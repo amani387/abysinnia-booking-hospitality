@@ -2327,3 +2327,47 @@ button {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Cancellation policy picker (merchant property form) */
+.policy-field {
+  border: 0;
+  padding: 0;
+  margin-inline: 0;
+}
+.policy-field legend {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.policy-options {
+  display: grid;
+  gap: 8px;
+}
+.policy-option {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid var(--outline-variant, #d8c2b8);
+  border-radius: 10px;
+  cursor: pointer;
+  background: #fff;
+}
+.policy-option.is-active {
+  border-color: #b45309;
+  background: #fff7f1;
+  box-shadow: 0 0 0 1px #b45309;
+}
+.policy-option input {
+  margin-top: 3px;
+  accent-color: #b45309;
+}
+.policy-option strong {
+  display: block;
+  font-size: 0.95rem;
+}
+.policy-option small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.82rem;
+  color: var(--on-surface-variant, #53433b);
+}

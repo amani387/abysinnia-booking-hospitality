@@ -20,3 +20,22 @@ test('dine spots are charged once whatever the time span', () => {
   assert.equal(p.units, 1);
   assert.equal(p.subtotal, 300);
 });
+
+test('flexible refunds in full until 24 h before check-in', async () => {
+  const { refundFor } = await import('../src/lib/pricing.js');
+  assert.equal(refundFor('flexible', 12305, 25), 12305);
+  assert.equal(refundFor('flexible', 12305, 23), 0);
+  assert.equal(refundFor(undefined, 1000, 48), 1000);
+});
+
+test('moderate refunds in full from 5 days out, half from 24 h', async () => {
+  const { refundFor } = await import('../src/lib/pricing.js');
+  assert.equal(refundFor('moderate', 1000, 130), 1000);
+  assert.equal(refundFor('moderate', 1000, 30), 500);
+  assert.equal(refundFor('moderate', 1000, 10), 0);
+});
+
+test('non-refundable never refunds', async () => {
+  const { refundFor } = await import('../src/lib/pricing.js');
+  assert.equal(refundFor('non_refundable', 1000, 500), 0);
+});

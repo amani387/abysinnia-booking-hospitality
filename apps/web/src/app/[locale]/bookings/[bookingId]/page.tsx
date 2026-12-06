@@ -7,10 +7,11 @@ import { useTranslations } from 'next-intl';
 import { Suspense, useEffect, useState } from 'react';
 import { GuestChrome } from '@/components/GuestChrome';
 import { EmptyState, Icon, PriceRows, VerifiedBadge } from '@/components/guest/ui';
-import { api, getToken } from '@/lib/api-client';
+import { useDialog } from '@/components/system/Dialog';
+import { ApiError, api, getToken } from '@/lib/api-client';
 import { useAuth } from '@/lib/auth';
 import { formatEthiopian } from '@/lib/ethiopianDate';
-import { bookingRef, clockTime, directionsUrl, etb, formatDate, freeCancellationUntil } from '@/lib/guestFormat';
+import { bookingRef, clockTime, directionsUrl, etb, formatDate, freeCancellationUntil, refundShare } from '@/lib/guestFormat';
 
 export default function BookingDetailPage() {
   return (
@@ -42,6 +43,7 @@ function BookingDetailContent() {
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
+  const dialog = useDialog();
 
   useEffect(() => {
     const token = getToken();
@@ -57,15 +59,39 @@ function BookingDetailContent() {
 
   async function cancel() {
     const token = getToken();
-    if (!token || !bookingId || !window.confirm(t('cancelConfirm'))) return;
+    if (!token || !bookingId || !booking) return;
+    const share = refundShare(booking.checkIn ?? '', booking.cancellationPolicy);
+    const refund = Math.round((booking.amount ?? 0) * share);
+    const ok = await dialog.confirm({
+      tone: 'danger',
+      icon: 'event_busy',
+      title: t('cancelTitle'),
+      body: (
+        <>
+          <p>
+            {share === 1
+              ? t('cancelFull', { amount: etb(refund) })
+              : share > 0
+                ? t('cancelPartial', { amount: etb(refund) })
+                : t('cancelNone')}
+          </p>
+          <p>{t('cancelPermanent')}</p>
+        </>
+      ),
+      confirmLabel: t('cancelYes'),
+      cancelLabel: t('cancelKeep'),
+    });
+    if (!ok) return;
     setCancelling(true);
     setError('');
+    setNotice('');
     try {
       const result = await api.cancelBooking(bookingId, token);
-      setNotice(t('refund', { amount: etb(result.refundAmount) }));
+      setNotice((result.refundAmount ?? 0) > 0 ? t('refund', { amount: etb(result.refundAmount) }) : t('cancelledNoRefund'));
       setBooking(await api.getBooking(bookingId, token));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Cancellation failed');
+      // fetch() rejects with a TypeError when the API cannot be reached at all.
+      setError(err instanceof ApiError ? err.message : err instanceof TypeError ? t('offline') : t('cancelFailed'));
     } finally {
       setCancelling(false);
     }
@@ -114,6 +140,17 @@ function BookingDetailContent() {
   const finished = !cancelled && Date.parse(checkOut) < Date.now();
   const started = Date.parse(checkIn) <= Date.now();
   const freeUntil = freeCancellationUntil(checkIn, booking.cancellationPolicy);
+  const shareNow = refundShare(checkIn, booking.cancellationPolicy);
+  const fmtDeadline = (d: Date) =>
+    d.toLocaleString(locale === 'am' ? 'am-ET' : 'en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
+  const policyHint =
+    booking.cancellationPolicy === 'non_refundable'
+      ? t('noRefund')
+      : freeUntil && freeUntil.getTime() > Date.now()
+        ? t('freeUntil', { date: fmtDeadline(freeUntil) })
+        : shareNow > 0
+          ? t('halfUntil', { date: fmtDeadline(new Date(Date.parse(checkIn) - 86_400_000)) })
+          : t('refundEnded');
   const methodName = booking.paymentMethod ? tc(`methods.${booking.paymentMethod}` as 'methods.telebirr') : '';
   const place = [booking.subcity, booking.specificArea].filter(Boolean).join(', ');
 
@@ -242,17 +279,7 @@ function BookingDetailContent() {
             {!cancelled && (
               <p className="g-hint" style={{ display: 'flex', gap: 6, alignItems: 'flex-start', marginTop: 14 }}>
                 <Icon name="info" />
-                {freeUntil
-                  ? t('freeUntil', {
-                      date: freeUntil.toLocaleString(locale === 'am' ? 'am-ET' : 'en-US', {
-                        month: 'short',
-                        day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                        timeZone: 'UTC',
-                      }),
-                    })
-                  : t('noRefund')}
+                {policyHint}
               </p>
             )}
           </section>

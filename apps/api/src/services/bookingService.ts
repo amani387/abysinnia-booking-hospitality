@@ -16,7 +16,7 @@ import { config } from '../config.js';
 import { relField, relName } from '../lib/params.js';
 import { badRequest, conflict, forbidden, notFound, unauthorized } from '../lib/errors.js';
 import { attachLayout, blockedDuring, mapFloorPlan, readLayout } from '../lib/floorPlan.js';
-import { DAY_MS, priceReservation } from '../lib/pricing.js';
+import { DAY_MS, priceReservation, refundFor } from '../lib/pricing.js';
 
 export { priceReservation };
 import { createAuthClient, getSupabase } from '../lib/supabase.js';
@@ -638,9 +638,7 @@ export async function cancelBooking(userId: string, bookingId: string): Promise<
   const amount = Number(relField(booking.payments, 'amount') || 0);
   const hoursUntilCheckIn = (new Date(booking.check_in).getTime() - Date.now()) / (1000 * 60 * 60);
 
-  let refundAmount = 0;
-  if (policy === 'flexible' && hoursUntilCheckIn >= 24) refundAmount = Math.max(amount - 10, 0);
-  else if (policy === 'moderate' && hoursUntilCheckIn >= 24) refundAmount = amount * 0.5;
+  const refundAmount = refundFor(policy, amount, hoursUntilCheckIn);
 
   const { data: cancelled } = await supabase
     .from('bookings')

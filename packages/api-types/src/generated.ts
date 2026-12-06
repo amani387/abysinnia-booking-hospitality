@@ -2290,6 +2290,8 @@ export interface components {
         };
         MerchantPropertyDetail: components["schemas"]["MerchantPropertySummary"] & {
             description?: string;
+            /** @enum {string} */
+            cancellationPolicy?: "flexible" | "moderate" | "non_refundable";
             images?: string[];
             floorPlans?: components["schemas"]["FloorPlan"][];
             rooms?: components["schemas"]["RoomStatus"][];
